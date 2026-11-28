@@ -779,6 +779,8 @@ docs/ConnectKlaviyoCredentialsRequest.md
 docs/ConnectLineCredentials200Response.md
 docs/ConnectLineCredentials200ResponseWebhook.md
 docs/ConnectLineCredentialsRequest.md
+docs/ConnectMailchimpCredentials200Response.md
+docs/ConnectMailchimpCredentialsRequest.md
 docs/ConnectOpenAIAdsCredentials200Response.md
 docs/ConnectOpenAIAdsCredentialsRequest.md
 docs/ConnectOutbrainAdsCredentials200Response.md
@@ -5187,6 +5189,8 @@ lib/zernio-sdk/models/connect_klaviyo_credentials_request.rb
 lib/zernio-sdk/models/connect_line_credentials200_response.rb
 lib/zernio-sdk/models/connect_line_credentials200_response_webhook.rb
 lib/zernio-sdk/models/connect_line_credentials_request.rb
+lib/zernio-sdk/models/connect_mailchimp_credentials200_response.rb
+lib/zernio-sdk/models/connect_mailchimp_credentials_request.rb
 lib/zernio-sdk/models/connect_open_ai_ads_credentials200_response.rb
 lib/zernio-sdk/models/connect_open_ai_ads_credentials_request.rb
 lib/zernio-sdk/models/connect_outbrain_ads_credentials200_response.rb
@@ -9524,6 +9528,8 @@ spec/models/connect_klaviyo_credentials_request_spec.rb
 spec/models/connect_line_credentials200_response_spec.rb
 spec/models/connect_line_credentials200_response_webhook_spec.rb
 spec/models/connect_line_credentials_request_spec.rb
+spec/models/connect_mailchimp_credentials200_response_spec.rb
+spec/models/connect_mailchimp_credentials_request_spec.rb
 spec/models/connect_open_ai_ads_credentials200_response_spec.rb
 spec/models/connect_open_ai_ads_credentials_request_spec.rb
 spec/models/connect_outbrain_ads_credentials200_response_spec.rb

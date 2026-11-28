@@ -19,6 +19,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**connect_impact_credentials**](ConnectApi.md#connect_impact_credentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program |
 | [**connect_klaviyo_credentials**](ConnectApi.md#connect_klaviyo_credentials) | **POST** /v1/connect/klaviyo/credentials | Connect a Klaviyo account |
 | [**connect_line_credentials**](ConnectApi.md#connect_line_credentials) | **POST** /v1/connect/line/credentials | Connect LINE Official Account |
+| [**connect_mailchimp_credentials**](ConnectApi.md#connect_mailchimp_credentials) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account |
 | [**connect_open_ai_ads_credentials**](ConnectApi.md#connect_open_ai_ads_credentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account |
 | [**connect_outbrain_ads_credentials**](ConnectApi.md#connect_outbrain_ads_credentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer |
 | [**connect_shopify_with_token**](ConnectApi.md#connect_shopify_with_token) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token |
@@ -1191,6 +1192,75 @@ end
 ### Return type
 
 [**ConnectLineCredentials200Response**](ConnectLineCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_mailchimp_credentials
+
+> <ConnectMailchimpCredentials200Response> connect_mailchimp_credentials(connect_mailchimp_credentials_request)
+
+Connect a Mailchimp account
+
+Connect Mailchimp with an API key (Profile, Extras, API keys). The key ends with its data center, such as `-us6`.  Zernio reads the key's account once to check it. Connecting the same account again replaces its key.  Each event you forward to one of its audiences (`POST /v1/events`, forwarding rules) adds the email as a transactional contact when it is new (an existing member keeps its status), tags it with the event name and records the event on it.  Requires the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_mailchimp_credentials_request = Zernio::ConnectMailchimpCredentialsRequest.new({api_key: 'api_key_example', profile_id: 'profile_id_example'}) # ConnectMailchimpCredentialsRequest | 
+
+begin
+  # Connect a Mailchimp account
+  result = api_instance.connect_mailchimp_credentials(connect_mailchimp_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_mailchimp_credentials: #{e}"
+end
+```
+
+#### Using the connect_mailchimp_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectMailchimpCredentials200Response>, Integer, Hash)> connect_mailchimp_credentials_with_http_info(connect_mailchimp_credentials_request)
+
+```ruby
+begin
+  # Connect a Mailchimp account
+  data, status_code, headers = api_instance.connect_mailchimp_credentials_with_http_info(connect_mailchimp_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectMailchimpCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_mailchimp_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_mailchimp_credentials_request** | [**ConnectMailchimpCredentialsRequest**](ConnectMailchimpCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectMailchimpCredentials200Response**](ConnectMailchimpCredentials200Response.md)
 
 ### Authorization
 
