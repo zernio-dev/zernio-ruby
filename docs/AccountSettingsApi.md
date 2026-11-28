@@ -19,6 +19,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_messenger_menu**](AccountSettingsApi.md#get_messenger_menu) | **GET** /v1/accounts/{accountId}/messenger-menu | Get persistent menu |
 | [**get_telegram_commands**](AccountSettingsApi.md#get_telegram_commands) | **GET** /v1/accounts/{accountId}/telegram-commands | Get TG bot commands |
 | [**get_wechat_server_config**](AccountSettingsApi.md#get_wechat_server_config) | **GET** /v1/accounts/{accountId}/wechat-server-config | Get WeChat server config |
+| [**list_facebook_albums**](AccountSettingsApi.md#list_facebook_albums) | **GET** /v1/accounts/{accountId}/facebook-albums | List a Facebook Page&#39;s photo albums |
 | [**list_facebook_blocked_users**](AccountSettingsApi.md#list_facebook_blocked_users) | **GET** /v1/accounts/{accountId}/facebook-blocked-users | List the people blocked on a Facebook Page |
 | [**set_instagram_ice_breakers**](AccountSettingsApi.md#set_instagram_ice_breakers) | **PUT** /v1/accounts/{accountId}/instagram-ice-breakers | Set IG ice breakers |
 | [**set_messenger_get_started**](AccountSettingsApi.md#set_messenger_get_started) | **PUT** /v1/accounts/{accountId}/messenger-get-started | Set FB Get Started button |
@@ -1053,6 +1054,81 @@ end
 ### Return type
 
 [**GetWechatServerConfig200Response**](GetWechatServerConfig200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_facebook_albums
+
+> <ListFacebookAlbums200Response> list_facebook_albums(account_id, opts)
+
+List a Facebook Page's photo albums
+
+Returns the photo albums of the Page selected on a `facebook` account, as Meta returns them from the Page's `albums` edge.  Cursor-paginated: pass `nextCursor` from the previous response as `cursor` to read the next page. `nextCursor` is null when there are no more pages. Meta does not say whether a page is the last one, so the final page can come back empty with `nextCursor` null. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountSettingsApi.new
+account_id = 'account_id_example' # String | The ID of a connected Facebook account.
+opts = {
+  limit: 56, # Integer | Page size.
+  cursor: 'cursor_example' # String | The `nextCursor` of the previous page.
+}
+
+begin
+  # List a Facebook Page's photo albums
+  result = api_instance.list_facebook_albums(account_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountSettingsApi->list_facebook_albums: #{e}"
+end
+```
+
+#### Using the list_facebook_albums_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListFacebookAlbums200Response>, Integer, Hash)> list_facebook_albums_with_http_info(account_id, opts)
+
+```ruby
+begin
+  # List a Facebook Page's photo albums
+  data, status_code, headers = api_instance.list_facebook_albums_with_http_info(account_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListFacebookAlbums200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountSettingsApi->list_facebook_albums_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ID of a connected Facebook account. |  |
+| **limit** | **Integer** | Page size. | [optional][default to 25] |
+| **cursor** | **String** | The &#x60;nextCursor&#x60; of the previous page. | [optional] |
+
+### Return type
+
+[**ListFacebookAlbums200Response**](ListFacebookAlbums200Response.md)
 
 ### Authorization
 

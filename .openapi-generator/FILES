@@ -1474,6 +1474,7 @@ docs/ExternalPostMediaItem.md
 docs/ExternalPostSummary.md
 docs/ExternalPostSummaryAnalytics.md
 docs/ExternalPostWebhookPost.md
+docs/FacebookAlbum.md
 docs/FacebookBlockedUser.md
 docs/FacebookBlockedUserRef.md
 docs/FacebookOrInstagramPost.md
@@ -2557,6 +2558,7 @@ docs/ListEventNames200ResponseNamesInner.md
 docs/ListEvents200Response.md
 docs/ListEvents200ResponseEventsInner.md
 docs/ListEvents200ResponseEventsInnerAllOfDeliveriesInner.md
+docs/ListFacebookAlbums200Response.md
 docs/ListFacebookBlockedUsers200Response.md
 docs/ListFacebookPages200Response.md
 docs/ListFacebookPages200ResponsePagesInner.md
@@ -5875,6 +5877,7 @@ lib/zernio-sdk/models/external_post_media_item.rb
 lib/zernio-sdk/models/external_post_summary.rb
 lib/zernio-sdk/models/external_post_summary_analytics.rb
 lib/zernio-sdk/models/external_post_webhook_post.rb
+lib/zernio-sdk/models/facebook_album.rb
 lib/zernio-sdk/models/facebook_blocked_user.rb
 lib/zernio-sdk/models/facebook_blocked_user_ref.rb
 lib/zernio-sdk/models/facebook_or_instagram_post.rb
@@ -6941,6 +6944,7 @@ lib/zernio-sdk/models/list_event_names200_response_names_inner.rb
 lib/zernio-sdk/models/list_events200_response.rb
 lib/zernio-sdk/models/list_events200_response_events_inner.rb
 lib/zernio-sdk/models/list_events200_response_events_inner_all_of_deliveries_inner.rb
+lib/zernio-sdk/models/list_facebook_albums200_response.rb
 lib/zernio-sdk/models/list_facebook_blocked_users200_response.rb
 lib/zernio-sdk/models/list_facebook_pages200_response.rb
 lib/zernio-sdk/models/list_facebook_pages200_response_pages_inner.rb
@@ -10214,6 +10218,7 @@ spec/models/external_post_media_item_spec.rb
 spec/models/external_post_summary_analytics_spec.rb
 spec/models/external_post_summary_spec.rb
 spec/models/external_post_webhook_post_spec.rb
+spec/models/facebook_album_spec.rb
 spec/models/facebook_blocked_user_ref_spec.rb
 spec/models/facebook_blocked_user_spec.rb
 spec/models/facebook_or_instagram_post_spec.rb
@@ -11280,6 +11285,7 @@ spec/models/list_event_names200_response_spec.rb
 spec/models/list_events200_response_events_inner_all_of_deliveries_inner_spec.rb
 spec/models/list_events200_response_events_inner_spec.rb
 spec/models/list_events200_response_spec.rb
+spec/models/list_facebook_albums200_response_spec.rb
 spec/models/list_facebook_blocked_users200_response_spec.rb
 spec/models/list_facebook_pages200_response_pages_inner_spec.rb
 spec/models/list_facebook_pages200_response_spec.rb
