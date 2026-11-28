@@ -17,6 +17,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_instagram_follow_status**](AccountsApi.md#get_instagram_follow_status) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account |
 | [**get_salesforce_settings**](AccountsApi.md#get_salesforce_settings) | **GET** /v1/accounts/{accountId}/salesforce-settings | Get Salesforce account settings |
 | [**get_slack_settings**](AccountsApi.md#get_slack_settings) | **GET** /v1/accounts/{accountId}/slack-settings | Get Slack account settings |
+| [**get_store_settings**](AccountsApi.md#get_store_settings) | **GET** /v1/accounts/{accountId}/store-settings | Get Shopify or WooCommerce store settings |
 | [**get_stripe_settings**](AccountsApi.md#get_stripe_settings) | **GET** /v1/accounts/{accountId}/stripe-settings | Get Stripe account settings |
 | [**get_tik_tok_creator_info**](AccountsApi.md#get_tik_tok_creator_info) | **GET** /v1/accounts/{accountId}/tiktok/creator-info | Get TikTok creator info |
 | [**grant_business_partner**](AccountsApi.md#grant_business_partner) | **POST** /v1/accounts/{accountId}/business-partners | Share the Page with a partner business |
@@ -37,6 +38,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**update_hub_spot_settings**](AccountsApi.md#update_hub_spot_settings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings |
 | [**update_salesforce_settings**](AccountsApi.md#update_salesforce_settings) | **PATCH** /v1/accounts/{accountId}/salesforce-settings | Update Salesforce account settings |
 | [**update_slack_settings**](AccountsApi.md#update_slack_settings) | **PATCH** /v1/accounts/{accountId}/slack-settings | Update Slack account settings |
+| [**update_store_settings**](AccountsApi.md#update_store_settings) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings |
 | [**update_stripe_settings**](AccountsApi.md#update_stripe_settings) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings |
 | [**verify_gohighlevel_funnel_tracking**](AccountsApi.md#verify_gohighlevel_funnel_tracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page |
 
@@ -959,6 +961,75 @@ end
 ### Return type
 
 [**GetSlackSettings200Response**](GetSlackSettings200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_store_settings
+
+> <GetStoreSettings200Response> get_store_settings(account_id)
+
+Get Shopify or WooCommerce store settings
+
+Read whether a connected Shopify store's or WordPress (WooCommerce) site's orders go to the ad platforms.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+
+begin
+  # Get Shopify or WooCommerce store settings
+  result = api_instance.get_store_settings(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_store_settings: #{e}"
+end
+```
+
+#### Using the get_store_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetStoreSettings200Response>, Integer, Hash)> get_store_settings_with_http_info(account_id)
+
+```ruby
+begin
+  # Get Shopify or WooCommerce store settings
+  data, status_code, headers = api_instance.get_store_settings_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetStoreSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_store_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+
+### Return type
+
+[**GetStoreSettings200Response**](GetStoreSettings200Response.md)
 
 ### Authorization
 
@@ -2407,6 +2478,77 @@ end
 ### Return type
 
 nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_store_settings
+
+> <UpdateStoreSettings200Response> update_store_settings(account_id, update_store_settings_request)
+
+Update Shopify or WooCommerce store settings
+
+Turn sending a store's paid orders to the ad platforms on or off. Orders are always stored and counted in campaign results; this only decides whether they are also forwarded. Meta and TikTok get them only from a forwarding rule whose sources list the store (`shopify` or `woocommerce`).
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+update_store_settings_request = Zernio::UpdateStoreSettingsRequest.new({forward_orders: false}) # UpdateStoreSettingsRequest | 
+
+begin
+  # Update Shopify or WooCommerce store settings
+  result = api_instance.update_store_settings(account_id, update_store_settings_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_store_settings: #{e}"
+end
+```
+
+#### Using the update_store_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateStoreSettings200Response>, Integer, Hash)> update_store_settings_with_http_info(account_id, update_store_settings_request)
+
+```ruby
+begin
+  # Update Shopify or WooCommerce store settings
+  data, status_code, headers = api_instance.update_store_settings_with_http_info(account_id, update_store_settings_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateStoreSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_store_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+| **update_store_settings_request** | [**UpdateStoreSettingsRequest**](UpdateStoreSettingsRequest.md) |  |  |
+
+### Return type
+
+[**UpdateStoreSettings200Response**](UpdateStoreSettings200Response.md)
 
 ### Authorization
 

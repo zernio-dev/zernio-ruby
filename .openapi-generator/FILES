@@ -1978,6 +1978,7 @@ docs/GetSmsRegistration200ResponseCampaignContent.md
 docs/GetSmsUsage200Response.md
 docs/GetSmsUsage200ResponseGroupsInner.md
 docs/GetSmsUsage200ResponseTotals.md
+docs/GetStoreSettings200Response.md
 docs/GetStripeConnectUrl200Response.md
 docs/GetStripeSettings200Response.md
 docs/GetSubredditRules200Response.md
@@ -3478,6 +3479,7 @@ docs/StartWhatsAppCallerIdVerification200Response.md
 docs/StartWhatsAppCallerIdVerificationRequest.md
 docs/StorePixelInstall.md
 docs/StorePixelInstallTagsInner.md
+docs/StoreSettings.md
 docs/StoredEvent.md
 docs/StoredEventAd.md
 docs/StoredEventCampaign.md
@@ -3841,6 +3843,8 @@ docs/UpdateSequenceRequest.md
 docs/UpdateSequenceRequestStepsInner.md
 docs/UpdateSequenceRequestStepsInnerTemplate.md
 docs/UpdateSlackSettingsRequest.md
+docs/UpdateStoreSettings200Response.md
+docs/UpdateStoreSettingsRequest.md
 docs/UpdateStripeSettings200Response.md
 docs/UpdateStripeSettingsRequest.md
 docs/UpdateTrackingLinkRequest.md
@@ -6363,6 +6367,7 @@ lib/zernio-sdk/models/get_sms_registration200_response_campaign_content.rb
 lib/zernio-sdk/models/get_sms_usage200_response.rb
 lib/zernio-sdk/models/get_sms_usage200_response_groups_inner.rb
 lib/zernio-sdk/models/get_sms_usage200_response_totals.rb
+lib/zernio-sdk/models/get_store_settings200_response.rb
 lib/zernio-sdk/models/get_stripe_connect_url200_response.rb
 lib/zernio-sdk/models/get_stripe_settings200_response.rb
 lib/zernio-sdk/models/get_subreddit_rules200_response.rb
@@ -7837,6 +7842,7 @@ lib/zernio-sdk/models/start_whats_app_caller_id_verification200_response.rb
 lib/zernio-sdk/models/start_whats_app_caller_id_verification_request.rb
 lib/zernio-sdk/models/store_pixel_install.rb
 lib/zernio-sdk/models/store_pixel_install_tags_inner.rb
+lib/zernio-sdk/models/store_settings.rb
 lib/zernio-sdk/models/stored_event.rb
 lib/zernio-sdk/models/stored_event_ad.rb
 lib/zernio-sdk/models/stored_event_campaign.rb
@@ -8195,6 +8201,8 @@ lib/zernio-sdk/models/update_sequence_request.rb
 lib/zernio-sdk/models/update_sequence_request_steps_inner.rb
 lib/zernio-sdk/models/update_sequence_request_steps_inner_template.rb
 lib/zernio-sdk/models/update_slack_settings_request.rb
+lib/zernio-sdk/models/update_store_settings200_response.rb
+lib/zernio-sdk/models/update_store_settings_request.rb
 lib/zernio-sdk/models/update_stripe_settings200_response.rb
 lib/zernio-sdk/models/update_stripe_settings_request.rb
 lib/zernio-sdk/models/update_tracking_link_request.rb
@@ -10696,6 +10704,7 @@ spec/models/get_sms_registration200_response_spec.rb
 spec/models/get_sms_usage200_response_groups_inner_spec.rb
 spec/models/get_sms_usage200_response_spec.rb
 spec/models/get_sms_usage200_response_totals_spec.rb
+spec/models/get_store_settings200_response_spec.rb
 spec/models/get_stripe_connect_url200_response_spec.rb
 spec/models/get_stripe_settings200_response_spec.rb
 spec/models/get_subreddit_rules200_response_rules_inner_spec.rb
@@ -12170,6 +12179,7 @@ spec/models/start_whats_app_caller_id_verification200_response_spec.rb
 spec/models/start_whats_app_caller_id_verification_request_spec.rb
 spec/models/store_pixel_install_spec.rb
 spec/models/store_pixel_install_tags_inner_spec.rb
+spec/models/store_settings_spec.rb
 spec/models/stored_event_ad_spec.rb
 spec/models/stored_event_campaign_spec.rb
 spec/models/stored_event_click_ids_spec.rb
@@ -12528,6 +12538,8 @@ spec/models/update_sequence_request_spec.rb
 spec/models/update_sequence_request_steps_inner_spec.rb
 spec/models/update_sequence_request_steps_inner_template_spec.rb
 spec/models/update_slack_settings_request_spec.rb
+spec/models/update_store_settings200_response_spec.rb
+spec/models/update_store_settings_request_spec.rb
 spec/models/update_stripe_settings200_response_spec.rb
 spec/models/update_stripe_settings_request_spec.rb
 spec/models/update_tracking_link_request_spec.rb
