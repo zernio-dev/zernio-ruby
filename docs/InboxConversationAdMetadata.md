@@ -15,6 +15,7 @@
 | **ctwa_video_url** | **String** | WhatsApp only. Video of the ad creative at click time (video ads). | [optional] |
 | **ctwa_thumbnail_url** | **String** | WhatsApp only. Thumbnail of the ad video at click time (video ads). | [optional] |
 | **ctwa_captured_at** | **Time** | WhatsApp only. When Zernio stored this referral. Always present when a WhatsApp referral was captured. | [optional] |
+| **ctwa_message_id** | **String** | WhatsApp only. The wamid of the inbound message the referral arrived on, the &#x60;id&#x60; of that message in the messages list. When only a Meta automatic event supplied the click id, the message Meta flagged. | [optional] |
 | **meta_ad_id** | **String** | Instagram and Facebook only. The Meta ad ID the user clicked. Present for ad clicks; absent when the capture came from an ig.me / m.me ref link. | [optional] |
 | **meta_ad_source** | **String** | Instagram and Facebook only. Meta-supplied source identifier: ADS for ad clicks; SHORTLINK, SHORTLINKS or IGME-SOURCE-LINK for ref links (treat as opaque). | [optional] |
 | **meta_ad_type** | **String** | Instagram and Facebook only. Meta-supplied referral type, for example OPEN_THREAD. | [optional] |
@@ -44,6 +45,7 @@ instance = Zernio::InboxConversationAdMetadata.new(
   ctwa_video_url: null,
   ctwa_thumbnail_url: null,
   ctwa_captured_at: null,
+  ctwa_message_id: null,
   meta_ad_id: null,
   meta_ad_source: null,
   meta_ad_type: null,

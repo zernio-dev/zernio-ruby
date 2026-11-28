@@ -2122,7 +2122,7 @@ end
 
 List conversion events
 
-Returns the most recent conversion events sent through `POST /v1/whatsapp/conversions` for the given WhatsApp account.  It is sourced from delivery logs (Axiom `late` dataset), so the visible window is bounded by log retention (about 30 days). Useful for rendering a \"recent activity\" panel on the conversions setup tab without standing up a parallel persistence layer.  ### Per-event payload  It mirrors the structured log we write on every successful send:  - `eventName` - `conversationId` - `eventsReceived` - `eventsFailed` - `traceId` - `durationMs` - the wall-clock `timestamp` 
+Returns the most recent conversion events sent through `POST /v1/whatsapp/conversions` for the given WhatsApp account.  It is sourced from delivery logs (Axiom `late` dataset), so the visible window is bounded by log retention (about 30 days). Useful for rendering a \"recent activity\" panel on the conversions setup tab without standing up a parallel persistence layer.  ### Per-event payload  It mirrors the structured log we write on every successful send:  - `eventName` - `eventId` - `hasClickId` - `conversationId` - `eventsReceived` - `eventsFailed` - `traceId` - `durationMs` - the wall-clock `timestamp` 
 
 ### Examples
 
@@ -2629,7 +2629,7 @@ end
 
 ## send_whats_app_conversion
 
-> <SendWhatsAppConversion200Response> send_whats_app_conversion(send_whats_app_conversion_request)
+> <SendWhatsAppConversion200Response> send_whats_app_conversion(send_whats_app_conversion_request, opts)
 
 Send WhatsApp conversion event
 
@@ -2648,10 +2648,13 @@ end
 
 api_instance = Zernio::WhatsAppApi.new
 send_whats_app_conversion_request = Zernio::SendWhatsAppConversionRequest.new({account_id: 'account_id_example', event_name: 'LeadSubmitted', event_id: 'event_id_example'}) # SendWhatsAppConversionRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago. 
+}
 
 begin
   # Send WhatsApp conversion event
-  result = api_instance.send_whats_app_conversion(send_whats_app_conversion_request)
+  result = api_instance.send_whats_app_conversion(send_whats_app_conversion_request, opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling WhatsAppApi->send_whats_app_conversion: #{e}"
@@ -2662,12 +2665,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SendWhatsAppConversion200Response>, Integer, Hash)> send_whats_app_conversion_with_http_info(send_whats_app_conversion_request)
+> <Array(<SendWhatsAppConversion200Response>, Integer, Hash)> send_whats_app_conversion_with_http_info(send_whats_app_conversion_request, opts)
 
 ```ruby
 begin
   # Send WhatsApp conversion event
-  data, status_code, headers = api_instance.send_whats_app_conversion_with_http_info(send_whats_app_conversion_request)
+  data, status_code, headers = api_instance.send_whats_app_conversion_with_http_info(send_whats_app_conversion_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <SendWhatsAppConversion200Response>
@@ -2681,6 +2684,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **send_whats_app_conversion_request** | [**SendWhatsAppConversionRequest**](SendWhatsAppConversionRequest.md) |  |  |
+| **idempotency_key** | **String** | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  | [optional] |
 
 ### Return type
 
