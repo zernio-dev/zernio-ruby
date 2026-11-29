@@ -1246,6 +1246,7 @@ docs/CreatorCampaignAdResultsTotals.md
 docs/CreatorCampaignAutoPayout.md
 docs/CreatorCampaignBranding.md
 docs/CreatorCampaignCaps.md
+docs/CreatorCampaignCapsInput.md
 docs/CreatorCampaignCommissionTerms.md
 docs/CreatorCampaignEconomics.md
 docs/CreatorCampaignEconomicsAdPerformance.md
@@ -5654,6 +5655,7 @@ lib/zernio-sdk/models/creator_campaign_ad_results_totals.rb
 lib/zernio-sdk/models/creator_campaign_auto_payout.rb
 lib/zernio-sdk/models/creator_campaign_branding.rb
 lib/zernio-sdk/models/creator_campaign_caps.rb
+lib/zernio-sdk/models/creator_campaign_caps_input.rb
 lib/zernio-sdk/models/creator_campaign_commission_terms.rb
 lib/zernio-sdk/models/creator_campaign_economics.rb
 lib/zernio-sdk/models/creator_campaign_economics_ad_performance.rb
@@ -9993,6 +9995,7 @@ spec/models/creator_campaign_ad_results_submissions_inner_spec.rb
 spec/models/creator_campaign_ad_results_totals_spec.rb
 spec/models/creator_campaign_auto_payout_spec.rb
 spec/models/creator_campaign_branding_spec.rb
+spec/models/creator_campaign_caps_input_spec.rb
 spec/models/creator_campaign_caps_spec.rb
 spec/models/creator_campaign_commission_terms_spec.rb
 spec/models/creator_campaign_economics_ad_performance_spec.rb
