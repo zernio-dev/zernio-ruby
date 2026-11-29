@@ -33,6 +33,9 @@
 | **store_account_id** | **String** | The connected store (Shopify or WooCommerce) whose orders pay commission and whose products creators can ask as samples. Null when the campaign has neither. |  |
 | **sample_products** | [**Array&lt;CreatorCampaignSampleProduct&gt;**](CreatorCampaignSampleProduct.md) | Products creators can ask a free sample of. |  |
 | **sample_content_due_days** | **Integer** | Days after a sample is approved before a creator with no post since shows as owing content (&#x60;contentOwed&#x60;). |  |
+| **creator_return_origins** | **Array&lt;String&gt;** | Origins (&#x60;https://brand.com&#x60;) the creator portal endpoints may send a creator back to with &#x60;returnUrl&#x60;. |  |
+| **hosted_join_page** | **Boolean** | False when you run your own creator area: our join pages then only point creators to &#x60;creatorPortalUrl&#x60;. |  |
+| **creator_portal_url** | **String** | Your creator area, linked from our join pages while &#x60;hostedJoinPage&#x60; is false. |  |
 | **created_at** | **Time** |  |  |
 | **updated_at** | **Time** |  |  |
 | **has_open_invite** | **Boolean** | True once an open invite link was created. The link itself is returned only when it is created. |  |
@@ -82,6 +85,9 @@ instance = Zernio::CreatorCampaign.new(
   store_account_id: null,
   sample_products: null,
   sample_content_due_days: null,
+  creator_return_origins: null,
+  hosted_join_page: null,
+  creator_portal_url: null,
   created_at: null,
   updated_at: null,
   has_open_invite: null,
