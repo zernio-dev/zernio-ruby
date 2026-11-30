@@ -2121,6 +2121,8 @@ docs/GohighlevelFunnelTracking.md
 docs/GohighlevelFunnelTrackingFunnelsInner.md
 docs/GohighlevelFunnelTrackingVerified.md
 docs/GohighlevelSettings.md
+docs/GohighlevelSettingsAdsSetup.md
+docs/GohighlevelSettingsAdsSetupAdAccountsToChooseInner.md
 docs/GoogleAdLabel.md
 docs/GoogleAdLabelAssignments.md
 docs/GoogleAdsAccessRole.md
@@ -6526,6 +6528,8 @@ lib/zernio-sdk/models/gohighlevel_funnel_tracking.rb
 lib/zernio-sdk/models/gohighlevel_funnel_tracking_funnels_inner.rb
 lib/zernio-sdk/models/gohighlevel_funnel_tracking_verified.rb
 lib/zernio-sdk/models/gohighlevel_settings.rb
+lib/zernio-sdk/models/gohighlevel_settings_ads_setup.rb
+lib/zernio-sdk/models/gohighlevel_settings_ads_setup_ad_accounts_to_choose_inner.rb
 lib/zernio-sdk/models/google_ad_label.rb
 lib/zernio-sdk/models/google_ad_label_assignments.rb
 lib/zernio-sdk/models/google_ads_access_role.rb
@@ -10878,6 +10882,8 @@ spec/models/gohighlevel_audience_sync_spec.rb
 spec/models/gohighlevel_funnel_tracking_funnels_inner_spec.rb
 spec/models/gohighlevel_funnel_tracking_spec.rb
 spec/models/gohighlevel_funnel_tracking_verified_spec.rb
+spec/models/gohighlevel_settings_ads_setup_ad_accounts_to_choose_inner_spec.rb
+spec/models/gohighlevel_settings_ads_setup_spec.rb
 spec/models/gohighlevel_settings_spec.rb
 spec/models/google_ad_label_assignments_spec.rb
 spec/models/google_ad_label_spec.rb
