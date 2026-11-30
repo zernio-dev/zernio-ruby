@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account** | [**PaddleSettings**](PaddleSettings.md) |  | [optional] |
+| **account** | [**SalesSettings**](SalesSettings.md) |  | [optional] |
 
 ## Example
 

@@ -766,6 +766,8 @@ docs/ConnectAwinCredentials200Response.md
 docs/ConnectAwinCredentialsRequest.md
 docs/ConnectBlueskyCredentials200Response.md
 docs/ConnectBlueskyCredentialsRequest.md
+docs/ConnectChargebeeCredentials200Response.md
+docs/ConnectChargebeeCredentialsRequest.md
 docs/ConnectCustomDomain.md
 docs/ConnectCustomDomainRecordsInner.md
 docs/ConnectDiscordChannelRequest.md
@@ -2917,7 +2919,6 @@ docs/OwnedPhoneNumber.md
 docs/OwnedPhoneNumberFeatures.md
 docs/OwnedPhoneNumberProfileId.md
 docs/OwnedPhoneNumberProfileIdOneOf.md
-docs/PaddleSettings.md
 docs/Pagination.md
 docs/PauseWorkflow200Response.md
 docs/PayoutBatch.md
@@ -3209,6 +3210,7 @@ docs/RunGoogleAnalyticsRealtimeReportRequestAllOfMinuteRangesInner.md
 docs/RunGoogleAnalyticsReportRequest.md
 docs/RunGoogleAnalyticsReportRequestAllOfDateRangesInner.md
 docs/SMSApi.md
+docs/SalesSettings.md
 docs/SalesforceSettings.md
 docs/SalesforceSettingsSyncIssue.md
 docs/SavedTargetingAudience.md
@@ -3730,6 +3732,7 @@ docs/UpdateCampaignTargetingRequestTargetingLocations.md
 docs/UpdateCampaignTargetingRequestTargetingLocationsOneOf.md
 docs/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInner.md
 docs/UpdateCampaignTargetingRequestTargetingLocationsOneOfRegionsInnerOneOf.md
+docs/UpdateChargebeeSettingsRequest.md
 docs/UpdateCommentAutomation200Response.md
 docs/UpdateCommentAutomation200ResponseAutomation.md
 docs/UpdateCommentAutomationRequest.md
@@ -3880,6 +3883,7 @@ docs/UpdateWhatsAppTemplateById200Response.md
 docs/UpdateWhatsAppTemplateById200ResponseTemplate.md
 docs/UpdateWhatsAppTemplateByIdRequest.md
 docs/UpdateWhatsAppTemplateRequest.md
+docs/UpdateWhopSettingsRequest.md
 docs/UpdateWorkflow200Response.md
 docs/UpdateWorkflow200ResponseWorkflow.md
 docs/UpdateWorkflowRequest.md
@@ -5186,6 +5190,8 @@ lib/zernio-sdk/models/connect_awin_credentials200_response.rb
 lib/zernio-sdk/models/connect_awin_credentials_request.rb
 lib/zernio-sdk/models/connect_bluesky_credentials200_response.rb
 lib/zernio-sdk/models/connect_bluesky_credentials_request.rb
+lib/zernio-sdk/models/connect_chargebee_credentials200_response.rb
+lib/zernio-sdk/models/connect_chargebee_credentials_request.rb
 lib/zernio-sdk/models/connect_custom_domain.rb
 lib/zernio-sdk/models/connect_custom_domain_records_inner.rb
 lib/zernio-sdk/models/connect_discord_channel_request.rb
@@ -7305,7 +7311,6 @@ lib/zernio-sdk/models/owned_phone_number.rb
 lib/zernio-sdk/models/owned_phone_number_features.rb
 lib/zernio-sdk/models/owned_phone_number_profile_id.rb
 lib/zernio-sdk/models/owned_phone_number_profile_id_one_of.rb
-lib/zernio-sdk/models/paddle_settings.rb
 lib/zernio-sdk/models/pagination.rb
 lib/zernio-sdk/models/pause_workflow200_response.rb
 lib/zernio-sdk/models/payout_batch.rb
@@ -7586,6 +7591,7 @@ lib/zernio-sdk/models/run_google_analytics_realtime_report_request.rb
 lib/zernio-sdk/models/run_google_analytics_realtime_report_request_all_of_minute_ranges_inner.rb
 lib/zernio-sdk/models/run_google_analytics_report_request.rb
 lib/zernio-sdk/models/run_google_analytics_report_request_all_of_date_ranges_inner.rb
+lib/zernio-sdk/models/sales_settings.rb
 lib/zernio-sdk/models/salesforce_settings.rb
 lib/zernio-sdk/models/salesforce_settings_sync_issue.rb
 lib/zernio-sdk/models/saved_targeting_audience.rb
@@ -8100,6 +8106,7 @@ lib/zernio-sdk/models/update_campaign_targeting_request_targeting_locations.rb
 lib/zernio-sdk/models/update_campaign_targeting_request_targeting_locations_one_of.rb
 lib/zernio-sdk/models/update_campaign_targeting_request_targeting_locations_one_of_regions_inner.rb
 lib/zernio-sdk/models/update_campaign_targeting_request_targeting_locations_one_of_regions_inner_one_of.rb
+lib/zernio-sdk/models/update_chargebee_settings_request.rb
 lib/zernio-sdk/models/update_comment_automation200_response.rb
 lib/zernio-sdk/models/update_comment_automation200_response_automation.rb
 lib/zernio-sdk/models/update_comment_automation_request.rb
@@ -8250,6 +8257,7 @@ lib/zernio-sdk/models/update_whats_app_template_by_id200_response.rb
 lib/zernio-sdk/models/update_whats_app_template_by_id200_response_template.rb
 lib/zernio-sdk/models/update_whats_app_template_by_id_request.rb
 lib/zernio-sdk/models/update_whats_app_template_request.rb
+lib/zernio-sdk/models/update_whop_settings_request.rb
 lib/zernio-sdk/models/update_workflow200_response.rb
 lib/zernio-sdk/models/update_workflow200_response_workflow.rb
 lib/zernio-sdk/models/update_workflow_request.rb
@@ -9535,6 +9543,8 @@ spec/models/connect_awin_credentials200_response_spec.rb
 spec/models/connect_awin_credentials_request_spec.rb
 spec/models/connect_bluesky_credentials200_response_spec.rb
 spec/models/connect_bluesky_credentials_request_spec.rb
+spec/models/connect_chargebee_credentials200_response_spec.rb
+spec/models/connect_chargebee_credentials_request_spec.rb
 spec/models/connect_custom_domain_records_inner_spec.rb
 spec/models/connect_custom_domain_spec.rb
 spec/models/connect_discord_channel_request_spec.rb
@@ -11654,7 +11664,6 @@ spec/models/owned_phone_number_features_spec.rb
 spec/models/owned_phone_number_profile_id_one_of_spec.rb
 spec/models/owned_phone_number_profile_id_spec.rb
 spec/models/owned_phone_number_spec.rb
-spec/models/paddle_settings_spec.rb
 spec/models/pagination_spec.rb
 spec/models/pause_workflow200_response_spec.rb
 spec/models/payout_batch_item_creator_spec.rb
@@ -11935,6 +11944,7 @@ spec/models/run_google_analytics_realtime_report_request_all_of_minute_ranges_in
 spec/models/run_google_analytics_realtime_report_request_spec.rb
 spec/models/run_google_analytics_report_request_all_of_date_ranges_inner_spec.rb
 spec/models/run_google_analytics_report_request_spec.rb
+spec/models/sales_settings_spec.rb
 spec/models/salesforce_settings_spec.rb
 spec/models/salesforce_settings_sync_issue_spec.rb
 spec/models/saved_targeting_audience_spec.rb
@@ -12449,6 +12459,7 @@ spec/models/update_campaign_targeting_request_targeting_locations_one_of_regions
 spec/models/update_campaign_targeting_request_targeting_locations_one_of_spec.rb
 spec/models/update_campaign_targeting_request_targeting_locations_spec.rb
 spec/models/update_campaign_targeting_request_targeting_spec.rb
+spec/models/update_chargebee_settings_request_spec.rb
 spec/models/update_comment_automation200_response_automation_spec.rb
 spec/models/update_comment_automation200_response_spec.rb
 spec/models/update_comment_automation_request_spec.rb
@@ -12599,6 +12610,7 @@ spec/models/update_whats_app_template_by_id200_response_spec.rb
 spec/models/update_whats_app_template_by_id200_response_template_spec.rb
 spec/models/update_whats_app_template_by_id_request_spec.rb
 spec/models/update_whats_app_template_request_spec.rb
+spec/models/update_whop_settings_request_spec.rb
 spec/models/update_workflow200_response_spec.rb
 spec/models/update_workflow200_response_workflow_spec.rb
 spec/models/update_workflow_request_spec.rb

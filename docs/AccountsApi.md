@@ -10,6 +10,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_account_posts**](AccountsApi.md#get_account_posts) | **GET** /v1/accounts/{accountId}/posts | List posts published on the platform |
 | [**get_all_accounts_health**](AccountsApi.md#get_all_accounts_health) | **GET** /v1/accounts/health | Check accounts health |
 | [**get_bluesky_settings**](AccountsApi.md#get_bluesky_settings) | **GET** /v1/accounts/{accountId}/bluesky-settings | Get Bluesky account settings |
+| [**get_chargebee_settings**](AccountsApi.md#get_chargebee_settings) | **GET** /v1/accounts/{accountId}/chargebee-settings | Get Chargebee sales settings |
 | [**get_follower_stats**](AccountsApi.md#get_follower_stats) | **GET** /v1/accounts/follower-stats | Get follower stats |
 | [**get_gohighlevel_funnel_tracking**](AccountsApi.md#get_gohighlevel_funnel_tracking) | **GET** /v1/accounts/{accountId}/gohighlevel-funnel-tracking | Get HighLevel funnel tracking |
 | [**get_gohighlevel_settings**](AccountsApi.md#get_gohighlevel_settings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings |
@@ -21,6 +22,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_store_settings**](AccountsApi.md#get_store_settings) | **GET** /v1/accounts/{accountId}/store-settings | Get Shopify or WooCommerce store settings |
 | [**get_stripe_settings**](AccountsApi.md#get_stripe_settings) | **GET** /v1/accounts/{accountId}/stripe-settings | Get Stripe account settings |
 | [**get_tik_tok_creator_info**](AccountsApi.md#get_tik_tok_creator_info) | **GET** /v1/accounts/{accountId}/tiktok/creator-info | Get TikTok creator info |
+| [**get_whop_settings**](AccountsApi.md#get_whop_settings) | **GET** /v1/accounts/{accountId}/whop-settings | Get Whop sales settings |
 | [**grant_business_partner**](AccountsApi.md#grant_business_partner) | **POST** /v1/accounts/{accountId}/business-partners | Share the Page with a partner business |
 | [**list_accounts**](AccountsApi.md#list_accounts) | **GET** /v1/accounts | List accounts |
 | [**list_business_partners**](AccountsApi.md#list_business_partners) | **GET** /v1/accounts/{accountId}/business-partners | List partner businesses of the Page |
@@ -35,6 +37,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**stop_gohighlevel_audience_sync**](AccountsApi.md#stop_gohighlevel_audience_sync) | **DELETE** /v1/accounts/{accountId}/gohighlevel-audiences/{syncId} | Stop a HighLevel tag audience sync |
 | [**update_account**](AccountsApi.md#update_account) | **PUT** /v1/accounts/{accountId} | Update account |
 | [**update_bluesky_settings**](AccountsApi.md#update_bluesky_settings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings |
+| [**update_chargebee_settings**](AccountsApi.md#update_chargebee_settings) | **PATCH** /v1/accounts/{accountId}/chargebee-settings | Update Chargebee sales settings |
 | [**update_gohighlevel_settings**](AccountsApi.md#update_gohighlevel_settings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings |
 | [**update_hub_spot_settings**](AccountsApi.md#update_hub_spot_settings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings |
 | [**update_paddle_settings**](AccountsApi.md#update_paddle_settings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings |
@@ -42,6 +45,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**update_slack_settings**](AccountsApi.md#update_slack_settings) | **PATCH** /v1/accounts/{accountId}/slack-settings | Update Slack account settings |
 | [**update_store_settings**](AccountsApi.md#update_store_settings) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings |
 | [**update_stripe_settings**](AccountsApi.md#update_stripe_settings) | **PATCH** /v1/accounts/{accountId}/stripe-settings | Update Stripe account settings |
+| [**update_whop_settings**](AccountsApi.md#update_whop_settings) | **PATCH** /v1/accounts/{accountId}/whop-settings | Update Whop sales settings |
 | [**verify_gohighlevel_funnel_tracking**](AccountsApi.md#verify_gohighlevel_funnel_tracking) | **POST** /v1/accounts/{accountId}/gohighlevel-funnel-tracking/verify | Check the Zernio tag on a HighLevel funnel page |
 
 
@@ -460,6 +464,75 @@ end
 ### Return type
 
 [**GetBlueskySettings200Response**](GetBlueskySettings200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_chargebee_settings
+
+> <GetPaddleSettings200Response> get_chargebee_settings(account_id)
+
+Get Chargebee sales settings
+
+Read whether a connected Chargebee account's sales go to the ad platforms, and since when.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+
+begin
+  # Get Chargebee sales settings
+  result = api_instance.get_chargebee_settings(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_chargebee_settings: #{e}"
+end
+```
+
+#### Using the get_chargebee_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPaddleSettings200Response>, Integer, Hash)> get_chargebee_settings_with_http_info(account_id)
+
+```ruby
+begin
+  # Get Chargebee sales settings
+  data, status_code, headers = api_instance.get_chargebee_settings_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPaddleSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_chargebee_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+
+### Return type
+
+[**GetPaddleSettings200Response**](GetPaddleSettings200Response.md)
 
 ### Authorization
 
@@ -1243,6 +1316,75 @@ end
 ### Return type
 
 [**GetTikTokCreatorInfo200Response**](GetTikTokCreatorInfo200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_whop_settings
+
+> <GetPaddleSettings200Response> get_whop_settings(account_id)
+
+Get Whop sales settings
+
+Read whether a connected Whop account's sales go to the ad platforms, and since when. The account is the Whop connection (platform `whopads`).
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+
+begin
+  # Get Whop sales settings
+  result = api_instance.get_whop_settings(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_whop_settings: #{e}"
+end
+```
+
+#### Using the get_whop_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPaddleSettings200Response>, Integer, Hash)> get_whop_settings_with_http_info(account_id)
+
+```ruby
+begin
+  # Get Whop sales settings
+  data, status_code, headers = api_instance.get_whop_settings_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPaddleSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_whop_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+
+### Return type
+
+[**GetPaddleSettings200Response**](GetPaddleSettings200Response.md)
 
 ### Authorization
 
@@ -2277,6 +2419,77 @@ nil (empty response body)
 - **Accept**: application/json
 
 
+## update_chargebee_settings
+
+> <UpdatePaddleSettings200Response> update_chargebee_settings(account_id, update_chargebee_settings_request)
+
+Update Chargebee sales settings
+
+Turn sending a Chargebee account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+update_chargebee_settings_request = Zernio::UpdateChargebeeSettingsRequest.new({forward_sales: false}) # UpdateChargebeeSettingsRequest | 
+
+begin
+  # Update Chargebee sales settings
+  result = api_instance.update_chargebee_settings(account_id, update_chargebee_settings_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_chargebee_settings: #{e}"
+end
+```
+
+#### Using the update_chargebee_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdatePaddleSettings200Response>, Integer, Hash)> update_chargebee_settings_with_http_info(account_id, update_chargebee_settings_request)
+
+```ruby
+begin
+  # Update Chargebee sales settings
+  data, status_code, headers = api_instance.update_chargebee_settings_with_http_info(account_id, update_chargebee_settings_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdatePaddleSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_chargebee_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+| **update_chargebee_settings_request** | [**UpdateChargebeeSettingsRequest**](UpdateChargebeeSettingsRequest.md) |  |  |
+
+### Return type
+
+[**UpdatePaddleSettings200Response**](UpdatePaddleSettings200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## update_gohighlevel_settings
 
 > <UpdateGohighlevelSettings200Response> update_gohighlevel_settings(account_id, update_gohighlevel_settings_request)
@@ -2762,6 +2975,77 @@ end
 ### Return type
 
 [**UpdateStripeSettings200Response**](UpdateStripeSettings200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_whop_settings
+
+> <UpdatePaddleSettings200Response> update_whop_settings(account_id, update_whop_settings_request)
+
+Update Whop sales settings
+
+Turn sending a Whop account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+update_whop_settings_request = Zernio::UpdateWhopSettingsRequest.new({forward_sales: false}) # UpdateWhopSettingsRequest | 
+
+begin
+  # Update Whop sales settings
+  result = api_instance.update_whop_settings(account_id, update_whop_settings_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_whop_settings: #{e}"
+end
+```
+
+#### Using the update_whop_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdatePaddleSettings200Response>, Integer, Hash)> update_whop_settings_with_http_info(account_id, update_whop_settings_request)
+
+```ruby
+begin
+  # Update Whop sales settings
+  data, status_code, headers = api_instance.update_whop_settings_with_http_info(account_id, update_whop_settings_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdatePaddleSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_whop_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+| **update_whop_settings_request** | [**UpdateWhopSettingsRequest**](UpdateWhopSettingsRequest.md) |  |  |
+
+### Return type
+
+[**UpdatePaddleSettings200Response**](UpdatePaddleSettings200Response.md)
 
 ### Authorization
 
