@@ -12,6 +12,7 @@
 | **meta_app_secret** | **String** | Instagram only: the secret of that Meta app. Never returned. | [optional] |
 | **slack_signing_secret** | **String** | Slack only: the signing secret from the app&#39;s Basic Information page. Needed to receive events from your Slack app; any other platform is a 400. | [optional] |
 | **scope_areas** | **Array&lt;String&gt;** | Areas this app requests. Defaults to every area the platform supports; an area the platform cannot request separately is a 400. | [optional] |
+| **callback_on_connect_domain** | **Boolean** | Put the OAuth callback on your active connect domain, so the platform can verify your brand. Allow the returned &#x60;redirectUri&#x60; in your app&#39;s settings. | [optional][default to false] |
 
 ## Example
 
@@ -26,7 +27,8 @@ instance = Zernio::CreateOAuthAppRequest.new(
   meta_app_id: null,
   meta_app_secret: null,
   slack_signing_secret: null,
-  scope_areas: null
+  scope_areas: null,
+  callback_on_connect_domain: null
 )
 ```
 
