@@ -16,6 +16,8 @@
 | **display_name** | **String** |  | [optional] |
 | **failure_reason** | **String** |  | [optional] |
 | **account_id** | **String** | The messaging account created at activation | [optional] |
+| **call_forwarding_available** | **Boolean** | Whether callForwardingNumber can be set: true on phone senders ordered through Zernio, false on email senders and senders registered from your own provider account. | [optional] |
+| **call_forwarding_number** | **String** | E.164 number that calls to this sender are forwarded to; null when forwarding is off. | [optional] |
 | **created_at** | **Time** |  | [optional] |
 
 ## Example
@@ -36,6 +38,8 @@ instance = Zernio::ImessageSenderLifecycle.new(
   display_name: null,
   failure_reason: null,
   account_id: null,
+  call_forwarding_available: null,
+  call_forwarding_number: null,
   created_at: null
 )
 ```
