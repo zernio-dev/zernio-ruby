@@ -15,6 +15,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_gohighlevel_settings**](AccountsApi.md#get_gohighlevel_settings) | **GET** /v1/accounts/{accountId}/gohighlevel-settings | Get HighLevel account settings |
 | [**get_hub_spot_settings**](AccountsApi.md#get_hub_spot_settings) | **GET** /v1/accounts/{accountId}/hubspot-settings | Get HubSpot account settings |
 | [**get_instagram_follow_status**](AccountsApi.md#get_instagram_follow_status) | **GET** /v1/accounts/{accountId}/follow-status/{userId} | Check whether an Instagram user follows the account |
+| [**get_paddle_settings**](AccountsApi.md#get_paddle_settings) | **GET** /v1/accounts/{accountId}/paddle-settings | Get Paddle sales settings |
 | [**get_salesforce_settings**](AccountsApi.md#get_salesforce_settings) | **GET** /v1/accounts/{accountId}/salesforce-settings | Get Salesforce account settings |
 | [**get_slack_settings**](AccountsApi.md#get_slack_settings) | **GET** /v1/accounts/{accountId}/slack-settings | Get Slack account settings |
 | [**get_store_settings**](AccountsApi.md#get_store_settings) | **GET** /v1/accounts/{accountId}/store-settings | Get Shopify or WooCommerce store settings |
@@ -36,6 +37,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**update_bluesky_settings**](AccountsApi.md#update_bluesky_settings) | **PATCH** /v1/accounts/{accountId}/bluesky-settings | Update Bluesky account settings |
 | [**update_gohighlevel_settings**](AccountsApi.md#update_gohighlevel_settings) | **PATCH** /v1/accounts/{accountId}/gohighlevel-settings | Update HighLevel account settings |
 | [**update_hub_spot_settings**](AccountsApi.md#update_hub_spot_settings) | **PATCH** /v1/accounts/{accountId}/hubspot-settings | Update HubSpot account settings |
+| [**update_paddle_settings**](AccountsApi.md#update_paddle_settings) | **PATCH** /v1/accounts/{accountId}/paddle-settings | Update Paddle sales settings |
 | [**update_salesforce_settings**](AccountsApi.md#update_salesforce_settings) | **PATCH** /v1/accounts/{accountId}/salesforce-settings | Update Salesforce account settings |
 | [**update_slack_settings**](AccountsApi.md#update_slack_settings) | **PATCH** /v1/accounts/{accountId}/slack-settings | Update Slack account settings |
 | [**update_store_settings**](AccountsApi.md#update_store_settings) | **PATCH** /v1/accounts/{accountId}/store-settings | Update Shopify or WooCommerce store settings |
@@ -823,6 +825,75 @@ end
 ### Return type
 
 [**GetInstagramFollowStatus200Response**](GetInstagramFollowStatus200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_paddle_settings
+
+> <GetPaddleSettings200Response> get_paddle_settings(account_id)
+
+Get Paddle sales settings
+
+Read whether a connected Paddle account's sales go to the ad platforms, and since when.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+
+begin
+  # Get Paddle sales settings
+  result = api_instance.get_paddle_settings(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_paddle_settings: #{e}"
+end
+```
+
+#### Using the get_paddle_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPaddleSettings200Response>, Integer, Hash)> get_paddle_settings_with_http_info(account_id)
+
+```ruby
+begin
+  # Get Paddle sales settings
+  data, status_code, headers = api_instance.get_paddle_settings_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPaddleSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->get_paddle_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+
+### Return type
+
+[**GetPaddleSettings200Response**](GetPaddleSettings200Response.md)
 
 ### Authorization
 
@@ -2337,6 +2408,77 @@ end
 ### Return type
 
 [**UpdateHubSpotSettings200Response**](UpdateHubSpotSettings200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_paddle_settings
+
+> <UpdatePaddleSettings200Response> update_paddle_settings(account_id, update_paddle_settings_request)
+
+Update Paddle sales settings
+
+Turn sending a Paddle account's sales to the ad platforms on or off. Sales are always stored and counted in campaign results; this only decides whether they are also forwarded.  Turning it on sends only sales paid from then on: one-off sales as `Purchase` and a subscription's first payment as `Subscribe`. Renewals and refunds are never sent.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountsApi.new
+account_id = 'account_id_example' # String | 
+update_paddle_settings_request = Zernio::UpdatePaddleSettingsRequest.new({forward_sales: false}) # UpdatePaddleSettingsRequest | 
+
+begin
+  # Update Paddle sales settings
+  result = api_instance.update_paddle_settings(account_id, update_paddle_settings_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_paddle_settings: #{e}"
+end
+```
+
+#### Using the update_paddle_settings_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdatePaddleSettings200Response>, Integer, Hash)> update_paddle_settings_with_http_info(account_id, update_paddle_settings_request)
+
+```ruby
+begin
+  # Update Paddle sales settings
+  data, status_code, headers = api_instance.update_paddle_settings_with_http_info(account_id, update_paddle_settings_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdatePaddleSettings200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountsApi->update_paddle_settings_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+| **update_paddle_settings_request** | [**UpdatePaddleSettingsRequest**](UpdatePaddleSettingsRequest.md) |  |  |
+
+### Return type
+
+[**UpdatePaddleSettings200Response**](UpdatePaddleSettings200Response.md)
 
 ### Authorization
 

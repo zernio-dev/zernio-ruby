@@ -13,6 +13,7 @@
 | **reason** | **String** | Human-readable reason for the disconnection |  |
 | **reason_code** | **String** | IMAP mailboxes: why polling stopped, or replaced when a Google or Microsoft account took over the mailbox. Shopify stores: app_uninstalled when the merchant uninstalled the Zernio app. | [optional] |
 | **reconnect_url** | **String** | IMAP mailboxes only: a hosted link, valid seven days, that reconnects the same account in place. Send it to the user. | [optional] |
+| **provider_error** | [**AuthProviderError**](AuthProviderError.md) |  | [optional] |
 
 ## Example
 
@@ -28,7 +29,8 @@ instance = Zernio::WebhookPayloadAccountDisconnectedAccount.new(
   disconnection_type: null,
   reason: null,
   reason_code: null,
-  reconnect_url: null
+  reconnect_url: null,
+  provider_error: null
 )
 ```
 

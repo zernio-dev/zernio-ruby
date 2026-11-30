@@ -22,6 +22,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**connect_mailchimp_credentials**](ConnectApi.md#connect_mailchimp_credentials) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account |
 | [**connect_open_ai_ads_credentials**](ConnectApi.md#connect_open_ai_ads_credentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account |
 | [**connect_outbrain_ads_credentials**](ConnectApi.md#connect_outbrain_ads_credentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer |
+| [**connect_paddle_credentials**](ConnectApi.md#connect_paddle_credentials) | **POST** /v1/connect/paddle/credentials | Connect a Paddle account |
 | [**connect_shopify_with_token**](ConnectApi.md#connect_shopify_with_token) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token |
 | [**connect_slack_channel**](ConnectApi.md#connect_slack_channel) | **POST** /v1/connect/slack | Connect a Slack channel |
 | [**connect_snapchat_ads_credentials**](ConnectApi.md#connect_snapchat_ads_credentials) | **POST** /v1/connect/snapchat-ads/credentials | Connect a Snapchat Ads pixel |
@@ -1399,6 +1400,75 @@ end
 ### Return type
 
 [**ConnectOutbrainAdsCredentials200Response**](ConnectOutbrainAdsCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_paddle_credentials
+
+> <ConnectPaddleCredentials200Response> connect_paddle_credentials(connect_paddle_credentials_request)
+
+Connect a Paddle account
+
+Connect Paddle Billing with an API key (Developer tools, Authentication) that has the Notification settings (write), Transactions (read) and Customers (read) permissions. A sandbox key connects the sandbox account.  Zernio checks the key, then registers its own webhook on the account and keeps the key and the webhook's signing secret encrypted. Disconnecting removes the webhook; connecting the same account again replaces both.  Paid sales and refunds are stored as `Purchase` events (source `paddle`) and counted in campaign results. They go to the ad platforms only once forwarding is turned on (`PATCH /v1/accounts/{accountId}/paddle-settings`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_paddle_credentials_request = Zernio::ConnectPaddleCredentialsRequest.new({api_key: 'api_key_example', profile_id: 'profile_id_example'}) # ConnectPaddleCredentialsRequest | 
+
+begin
+  # Connect a Paddle account
+  result = api_instance.connect_paddle_credentials(connect_paddle_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_paddle_credentials: #{e}"
+end
+```
+
+#### Using the connect_paddle_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectPaddleCredentials200Response>, Integer, Hash)> connect_paddle_credentials_with_http_info(connect_paddle_credentials_request)
+
+```ruby
+begin
+  # Connect a Paddle account
+  data, status_code, headers = api_instance.connect_paddle_credentials_with_http_info(connect_paddle_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectPaddleCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_paddle_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_paddle_credentials_request** | [**ConnectPaddleCredentialsRequest**](ConnectPaddleCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectPaddleCredentials200Response**](ConnectPaddleCredentials200Response.md)
 
 ### Authorization
 

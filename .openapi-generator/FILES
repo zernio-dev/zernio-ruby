@@ -300,6 +300,7 @@ docs/AttachNumberToSipTrunk200Response.md
 docs/AttachNumberToSipTrunkRequest.md
 docs/AudienceUploadUser.md
 docs/AudienceUploadUserConsent.md
+docs/AuthProviderError.md
 docs/AutoRecharge.md
 docs/AutocompleteContacts200Response.md
 docs/AutocompleteContacts200ResponseDataInner.md
@@ -785,6 +786,8 @@ docs/ConnectOpenAIAdsCredentials200Response.md
 docs/ConnectOpenAIAdsCredentialsRequest.md
 docs/ConnectOutbrainAdsCredentials200Response.md
 docs/ConnectOutbrainAdsCredentialsRequest.md
+docs/ConnectPaddleCredentials200Response.md
+docs/ConnectPaddleCredentialsRequest.md
 docs/ConnectShopifyWithToken200Response.md
 docs/ConnectShopifyWithToken200ResponseAccount.md
 docs/ConnectShopifyWithTokenRequest.md
@@ -1928,6 +1931,7 @@ docs/GetMessengerGreeting200Response.md
 docs/GetMessengerIceBreakers200Response.md
 docs/GetMessengerMenu200Response.md
 docs/GetMetaSavedAudience200Response.md
+docs/GetPaddleSettings200Response.md
 docs/GetPageWebhookSubscription200Response.md
 docs/GetPayoutBatch200Response.md
 docs/GetPendingOAuthData200Response.md
@@ -2913,6 +2917,7 @@ docs/OwnedPhoneNumber.md
 docs/OwnedPhoneNumberFeatures.md
 docs/OwnedPhoneNumberProfileId.md
 docs/OwnedPhoneNumberProfileIdOneOf.md
+docs/PaddleSettings.md
 docs/Pagination.md
 docs/PauseWorkflow200Response.md
 docs/PayoutBatch.md
@@ -3826,6 +3831,8 @@ docs/UpdateLinkedInOrganization200Response.md
 docs/UpdateLinkedInOrganizationRequest.md
 docs/UpdateOAuthAppRequest.md
 docs/UpdateOrgConnectionRequest.md
+docs/UpdatePaddleSettings200Response.md
+docs/UpdatePaddleSettingsRequest.md
 docs/UpdatePinterestBoardsRequest.md
 docs/UpdatePostMetadata200Response.md
 docs/UpdatePostMetadataRequest.md
@@ -4727,6 +4734,7 @@ lib/zernio-sdk/models/attach_number_to_sip_trunk200_response.rb
 lib/zernio-sdk/models/attach_number_to_sip_trunk_request.rb
 lib/zernio-sdk/models/audience_upload_user.rb
 lib/zernio-sdk/models/audience_upload_user_consent.rb
+lib/zernio-sdk/models/auth_provider_error.rb
 lib/zernio-sdk/models/auto_recharge.rb
 lib/zernio-sdk/models/autocomplete_contacts200_response.rb
 lib/zernio-sdk/models/autocomplete_contacts200_response_data_inner.rb
@@ -5198,6 +5206,8 @@ lib/zernio-sdk/models/connect_open_ai_ads_credentials200_response.rb
 lib/zernio-sdk/models/connect_open_ai_ads_credentials_request.rb
 lib/zernio-sdk/models/connect_outbrain_ads_credentials200_response.rb
 lib/zernio-sdk/models/connect_outbrain_ads_credentials_request.rb
+lib/zernio-sdk/models/connect_paddle_credentials200_response.rb
+lib/zernio-sdk/models/connect_paddle_credentials_request.rb
 lib/zernio-sdk/models/connect_shopify_with_token200_response.rb
 lib/zernio-sdk/models/connect_shopify_with_token200_response_account.rb
 lib/zernio-sdk/models/connect_shopify_with_token_request.rb
@@ -6322,6 +6332,7 @@ lib/zernio-sdk/models/get_messenger_greeting200_response.rb
 lib/zernio-sdk/models/get_messenger_ice_breakers200_response.rb
 lib/zernio-sdk/models/get_messenger_menu200_response.rb
 lib/zernio-sdk/models/get_meta_saved_audience200_response.rb
+lib/zernio-sdk/models/get_paddle_settings200_response.rb
 lib/zernio-sdk/models/get_page_webhook_subscription200_response.rb
 lib/zernio-sdk/models/get_payout_batch200_response.rb
 lib/zernio-sdk/models/get_pending_o_auth_data200_response.rb
@@ -7294,6 +7305,7 @@ lib/zernio-sdk/models/owned_phone_number.rb
 lib/zernio-sdk/models/owned_phone_number_features.rb
 lib/zernio-sdk/models/owned_phone_number_profile_id.rb
 lib/zernio-sdk/models/owned_phone_number_profile_id_one_of.rb
+lib/zernio-sdk/models/paddle_settings.rb
 lib/zernio-sdk/models/pagination.rb
 lib/zernio-sdk/models/pause_workflow200_response.rb
 lib/zernio-sdk/models/payout_batch.rb
@@ -8189,6 +8201,8 @@ lib/zernio-sdk/models/update_linked_in_organization200_response.rb
 lib/zernio-sdk/models/update_linked_in_organization_request.rb
 lib/zernio-sdk/models/update_o_auth_app_request.rb
 lib/zernio-sdk/models/update_org_connection_request.rb
+lib/zernio-sdk/models/update_paddle_settings200_response.rb
+lib/zernio-sdk/models/update_paddle_settings_request.rb
 lib/zernio-sdk/models/update_pinterest_boards_request.rb
 lib/zernio-sdk/models/update_post_metadata200_response.rb
 lib/zernio-sdk/models/update_post_metadata_request.rb
@@ -9069,6 +9083,7 @@ spec/models/attach_number_to_sip_trunk200_response_spec.rb
 spec/models/attach_number_to_sip_trunk_request_spec.rb
 spec/models/audience_upload_user_consent_spec.rb
 spec/models/audience_upload_user_spec.rb
+spec/models/auth_provider_error_spec.rb
 spec/models/auto_recharge_spec.rb
 spec/models/autocomplete_contacts200_response_data_inner_spec.rb
 spec/models/autocomplete_contacts200_response_meta_sources_inner_spec.rb
@@ -9540,6 +9555,8 @@ spec/models/connect_open_ai_ads_credentials200_response_spec.rb
 spec/models/connect_open_ai_ads_credentials_request_spec.rb
 spec/models/connect_outbrain_ads_credentials200_response_spec.rb
 spec/models/connect_outbrain_ads_credentials_request_spec.rb
+spec/models/connect_paddle_credentials200_response_spec.rb
+spec/models/connect_paddle_credentials_request_spec.rb
 spec/models/connect_shopify_with_token200_response_account_spec.rb
 spec/models/connect_shopify_with_token200_response_spec.rb
 spec/models/connect_shopify_with_token_request_spec.rb
@@ -10664,6 +10681,7 @@ spec/models/get_messenger_greeting200_response_spec.rb
 spec/models/get_messenger_ice_breakers200_response_spec.rb
 spec/models/get_messenger_menu200_response_spec.rb
 spec/models/get_meta_saved_audience200_response_spec.rb
+spec/models/get_paddle_settings200_response_spec.rb
 spec/models/get_page_webhook_subscription200_response_spec.rb
 spec/models/get_payout_batch200_response_spec.rb
 spec/models/get_pending_o_auth_data200_response_organizations_inner_spec.rb
@@ -11636,6 +11654,7 @@ spec/models/owned_phone_number_features_spec.rb
 spec/models/owned_phone_number_profile_id_one_of_spec.rb
 spec/models/owned_phone_number_profile_id_spec.rb
 spec/models/owned_phone_number_spec.rb
+spec/models/paddle_settings_spec.rb
 spec/models/pagination_spec.rb
 spec/models/pause_workflow200_response_spec.rb
 spec/models/payout_batch_item_creator_spec.rb
@@ -12531,6 +12550,8 @@ spec/models/update_linked_in_organization200_response_spec.rb
 spec/models/update_linked_in_organization_request_spec.rb
 spec/models/update_o_auth_app_request_spec.rb
 spec/models/update_org_connection_request_spec.rb
+spec/models/update_paddle_settings200_response_spec.rb
+spec/models/update_paddle_settings_request_spec.rb
 spec/models/update_pinterest_boards_request_spec.rb
 spec/models/update_post_metadata200_response_spec.rb
 spec/models/update_post_metadata_request_spec.rb
