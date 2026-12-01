@@ -17,6 +17,7 @@
 | **zip** | **String** |  | [optional] |
 | **country** | **String** | ISO 3166-1 alpha-2 code. | [optional] |
 | **external_id** | **String** | Your own id for the person. Meta only. | [optional] |
+| **x_handle** | **String** | The person&#39;s X @handle (with or without the @), or SHA-256 of it without the @ and lowercased. X only. | [optional] |
 | **region** | **String** | Where the person is (ISO country, or US-CA). With no granted consent, EEA, UK and CH people are dropped before upload. | [optional] |
 | **consent** | [**AudienceUploadUserConsent**](AudienceUploadUserConsent.md) |  | [optional] |
 
@@ -39,6 +40,7 @@ instance = Zernio::AudienceUploadUser.new(
   zip: null,
   country: null,
   external_id: null,
+  x_handle: null,
   region: null,
   consent: null
 )
