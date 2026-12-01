@@ -1636,6 +1636,11 @@ docs/GetAdReview200ResponseReviewReviewFeedback.md
 docs/GetAdRuleHourlyWindows200Response.md
 docs/GetAdSetDetails200Response.md
 docs/GetAdSetTargeting200Response.md
+docs/GetAdSetTargeting200ResponseCreativesInner.md
+docs/GetAdSetTargeting200ResponseCreativesInnerCreative.md
+docs/GetAdSetTargeting200ResponseUnmappedTargeting.md
+docs/GetAdSetTargeting200ResponseUnmappedTargetingInclude.md
+docs/GetAdSetTargeting200ResponseUnmappedTargetingIncludeAndInner.md
 docs/GetAdTrackingTags200Response.md
 docs/GetAdTree202Response.md
 docs/GetAdVideoStatus200Response.md
@@ -6064,6 +6069,11 @@ lib/zernio-sdk/models/get_ad_review200_response_review_review_feedback.rb
 lib/zernio-sdk/models/get_ad_rule_hourly_windows200_response.rb
 lib/zernio-sdk/models/get_ad_set_details200_response.rb
 lib/zernio-sdk/models/get_ad_set_targeting200_response.rb
+lib/zernio-sdk/models/get_ad_set_targeting200_response_creatives_inner.rb
+lib/zernio-sdk/models/get_ad_set_targeting200_response_creatives_inner_creative.rb
+lib/zernio-sdk/models/get_ad_set_targeting200_response_unmapped_targeting.rb
+lib/zernio-sdk/models/get_ad_set_targeting200_response_unmapped_targeting_include.rb
+lib/zernio-sdk/models/get_ad_set_targeting200_response_unmapped_targeting_include_and_inner.rb
 lib/zernio-sdk/models/get_ad_tracking_tags200_response.rb
 lib/zernio-sdk/models/get_ad_tree202_response.rb
 lib/zernio-sdk/models/get_ad_video_status200_response.rb
@@ -10439,7 +10449,12 @@ spec/models/get_ad_review200_response_review_spec.rb
 spec/models/get_ad_review200_response_spec.rb
 spec/models/get_ad_rule_hourly_windows200_response_spec.rb
 spec/models/get_ad_set_details200_response_spec.rb
+spec/models/get_ad_set_targeting200_response_creatives_inner_creative_spec.rb
+spec/models/get_ad_set_targeting200_response_creatives_inner_spec.rb
 spec/models/get_ad_set_targeting200_response_spec.rb
+spec/models/get_ad_set_targeting200_response_unmapped_targeting_include_and_inner_spec.rb
+spec/models/get_ad_set_targeting200_response_unmapped_targeting_include_spec.rb
+spec/models/get_ad_set_targeting200_response_unmapped_targeting_spec.rb
 spec/models/get_ad_tracking_tags200_response_spec.rb
 spec/models/get_ad_tree202_response_spec.rb
 spec/models/get_ad_video_status200_response_spec.rb
