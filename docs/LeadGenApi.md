@@ -9,6 +9,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**create_lead**](LeadGenApi.md#create_lead) | **POST** /v1/leads | Create a lead from your own form |
 | [**create_lead_form**](LeadGenApi.md#create_lead_form) | **POST** /v1/ads/lead-forms | Create a lead form |
 | [**create_test_lead**](LeadGenApi.md#create_test_lead) | **POST** /v1/ads/lead-forms/{formId}/test-leads | Create a test lead |
+| [**delete_lead**](LeadGenApi.md#delete_lead) | **DELETE** /v1/ads/leads/{id} | Delete a Meta lead |
 | [**delete_test_lead**](LeadGenApi.md#delete_test_lead) | **DELETE** /v1/ads/lead-forms/{formId}/test-leads | Delete a test lead |
 | [**get_lead_form**](LeadGenApi.md#get_lead_form) | **GET** /v1/ads/lead-forms/{formId} | Get a lead form |
 | [**list_form_leads**](LeadGenApi.md#list_form_leads) | **GET** /v1/ads/lead-forms/{formId}/leads | List leads for a single form |
@@ -371,6 +372,79 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## delete_lead
+
+> <DeleteLead200Response> delete_lead(id, opts)
+
+Delete a Meta lead
+
+Permanently erases one Meta lead from Zernio, with its answers, consent responses and status, and asks Meta to delete it too. Use it for a data erasure request.  Zernio's copy is erased whatever Meta answers. `metaDeletion` says what happened on Meta:  - `deleted`: Meta removed the lead. - `not_found`: Meta no longer has the lead, or the connection can no longer read it. - `kept`: Meta refused and still holds the lead. Meta deletes test leads through the API but can keep real ones until its own retention expires them. Delete it in Meta's Leads Center too. Until then, a lead among the form's newest can be stored again by the next lead sync. - `failed`: Meta could not be reached (an expired token or a disconnected Page, for example). `metaError` carries the reason. The lead may still be on Meta, so a later lead sync can store it again, as with `kept`.  Contacts, conversations and conversion events created from the lead are not erased. `lead.received` webhooks already delivered stay with their receiver.  `{id}` is the Zernio lead id or the Meta `leadgenId` together with the `accountId` query parameter. Only Meta leads (`platform: facebook`) can be deleted; any other lead is a 400. Requires the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::LeadGenApi.new
+id = 'id_example' # String | Zernio lead id, or the Meta leadgenId (then accountId is required).
+opts = {
+  account_id: 'account_id_example' # String | Required when `{id}` is a Meta leadgenId: the facebook or metaads account that received the lead.
+}
+
+begin
+  # Delete a Meta lead
+  result = api_instance.delete_lead(id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling LeadGenApi->delete_lead: #{e}"
+end
+```
+
+#### Using the delete_lead_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeleteLead200Response>, Integer, Hash)> delete_lead_with_http_info(id, opts)
+
+```ruby
+begin
+  # Delete a Meta lead
+  data, status_code, headers = api_instance.delete_lead_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeleteLead200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling LeadGenApi->delete_lead_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | Zernio lead id, or the Meta leadgenId (then accountId is required). |  |
+| **account_id** | **String** | Required when &#x60;{id}&#x60; is a Meta leadgenId: the facebook or metaads account that received the lead. | [optional] |
+
+### Return type
+
+[**DeleteLead200Response**](DeleteLead200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
