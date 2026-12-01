@@ -4,6 +4,7 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**delete_campaign_result_metric**](AdCampaignResultsApi.md#delete_campaign_result_metric) | **DELETE** /v1/ads/campaign-results/metrics/{key} | Delete a formula |
 | [**get_campaign_result_events**](AdCampaignResultsApi.md#get_campaign_result_events) | **GET** /v1/ads/campaign-results/events | List the events that count as campaign results |
 | [**get_campaign_result_profit**](AdCampaignResultsApi.md#get_campaign_result_profit) | **GET** /v1/ads/campaign-results/profit | Get your profit setting |
 | [**get_campaign_results_totals**](AdCampaignResultsApi.md#get_campaign_results_totals) | **GET** /v1/ads/campaign-results/totals | Get your results totals |
@@ -16,6 +17,74 @@ All URIs are relative to *https://zernio.com/api*
 | [**set_campaign_result_profit**](AdCampaignResultsApi.md#set_campaign_result_profit) | **PUT** /v1/ads/campaign-results/profit | Set your margin and cost per order |
 | [**set_tag_new_ads**](AdCampaignResultsApi.md#set_tag_new_ads) | **PUT** /v1/ads/campaign-results/tag-new-ads | Turn Tag new ads on or off |
 | [**upload_campaign_results**](AdCampaignResultsApi.md#upload_campaign_results) | **POST** /v1/ads/campaign-results | Upload your results per campaign |
+
+
+## delete_campaign_result_metric
+
+> delete_campaign_result_metric(key)
+
+Delete a formula
+
+Deletes a formula your team defined with `PUT /v1/ads/campaign-results/metrics/{key}`. It leaves the Campaigns table, reports and `GET /v1/ads/campaign-results`. Ad rules that read it get no value.  If the key is a built-in formula's (such as `cost_per_sale`), the built-in comes back with its default formula.  A metric you send is not a formula and answers 404: its next upload would create it again. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCampaignResultsApi.new
+key = 'key_example' # String | 
+
+begin
+  # Delete a formula
+  api_instance.delete_campaign_result_metric(key)
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCampaignResultsApi->delete_campaign_result_metric: #{e}"
+end
+```
+
+#### Using the delete_campaign_result_metric_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> delete_campaign_result_metric_with_http_info(key)
+
+```ruby
+begin
+  # Delete a formula
+  data, status_code, headers = api_instance.delete_campaign_result_metric_with_http_info(key)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCampaignResultsApi->delete_campaign_result_metric_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **key** | **String** |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 
 ## get_campaign_result_events

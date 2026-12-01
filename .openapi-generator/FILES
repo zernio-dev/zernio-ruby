@@ -1601,6 +1601,7 @@ docs/GetAdAccountLiveEntities200ResponseAdSetsInnerBudget.md
 docs/GetAdAccountLiveEntities200ResponseAdSetsInnerSchedule.md
 docs/GetAdAccountLiveEntities200ResponseCampaignsInner.md
 docs/GetAdAccountLiveEntities200ResponseCampaignsInnerBudget.md
+docs/GetAdAccountLiveEntities200ResponseCampaignsInnerSchedule.md
 docs/GetAdAccountLiveEntities200ResponsePaging.md
 docs/GetAdAnalytics202Response.md
 docs/GetAdAudience200Response.md
@@ -2852,6 +2853,7 @@ docs/MetaLeadFormPlatformDataCustomDisclaimer.md
 docs/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md
 docs/MetaLeadFormQuestionsInner.md
 docs/MetaLeadFormThankYouPage.md
+docs/MetaMessageExtensionsInner.md
 docs/MetaPageOwnership.md
 docs/MetaPageOwnershipBusiness.md
 docs/MetaPageOwnershipInstagramBusinessAccount.md
@@ -3557,6 +3559,7 @@ docs/TestAutomation200Response.md
 docs/TestAutomationRequest.md
 docs/TestWebhookRequest.md
 docs/ThreadsPlatformData.md
+docs/TikTokAdsPlatformData.md
 docs/TikTokAdsPlatformQueryBody.md
 docs/TikTokDryRunVerdict.md
 docs/TikTokDryRunVerdictTiktokInner.md
@@ -6026,6 +6029,7 @@ lib/zernio-sdk/models/get_ad_account_live_entities200_response_ad_sets_inner_bud
 lib/zernio-sdk/models/get_ad_account_live_entities200_response_ad_sets_inner_schedule.rb
 lib/zernio-sdk/models/get_ad_account_live_entities200_response_campaigns_inner.rb
 lib/zernio-sdk/models/get_ad_account_live_entities200_response_campaigns_inner_budget.rb
+lib/zernio-sdk/models/get_ad_account_live_entities200_response_campaigns_inner_schedule.rb
 lib/zernio-sdk/models/get_ad_account_live_entities200_response_paging.rb
 lib/zernio-sdk/models/get_ad_analytics202_response.rb
 lib/zernio-sdk/models/get_ad_audience200_response.rb
@@ -7265,6 +7269,7 @@ lib/zernio-sdk/models/meta_lead_form_platform_data_custom_disclaimer.rb
 lib/zernio-sdk/models/meta_lead_form_platform_data_custom_disclaimer_checkboxes_inner.rb
 lib/zernio-sdk/models/meta_lead_form_questions_inner.rb
 lib/zernio-sdk/models/meta_lead_form_thank_you_page.rb
+lib/zernio-sdk/models/meta_message_extensions_inner.rb
 lib/zernio-sdk/models/meta_page_ownership.rb
 lib/zernio-sdk/models/meta_page_ownership_business.rb
 lib/zernio-sdk/models/meta_page_ownership_instagram_business_account.rb
@@ -7955,6 +7960,7 @@ lib/zernio-sdk/models/test_automation200_response.rb
 lib/zernio-sdk/models/test_automation_request.rb
 lib/zernio-sdk/models/test_webhook_request.rb
 lib/zernio-sdk/models/threads_platform_data.rb
+lib/zernio-sdk/models/tik_tok_ads_platform_data.rb
 lib/zernio-sdk/models/tik_tok_ads_platform_query_body.rb
 lib/zernio-sdk/models/tik_tok_dry_run_verdict.rb
 lib/zernio-sdk/models/tik_tok_dry_run_verdict_tiktok_inner.rb
@@ -10397,6 +10403,7 @@ spec/models/get_ad_account_live_entities200_response_ad_sets_inner_budget_spec.r
 spec/models/get_ad_account_live_entities200_response_ad_sets_inner_schedule_spec.rb
 spec/models/get_ad_account_live_entities200_response_ad_sets_inner_spec.rb
 spec/models/get_ad_account_live_entities200_response_campaigns_inner_budget_spec.rb
+spec/models/get_ad_account_live_entities200_response_campaigns_inner_schedule_spec.rb
 spec/models/get_ad_account_live_entities200_response_campaigns_inner_spec.rb
 spec/models/get_ad_account_live_entities200_response_paging_spec.rb
 spec/models/get_ad_account_live_entities200_response_spec.rb
@@ -11638,6 +11645,7 @@ spec/models/meta_lead_form_platform_data_spec.rb
 spec/models/meta_lead_form_questions_inner_spec.rb
 spec/models/meta_lead_form_spec.rb
 spec/models/meta_lead_form_thank_you_page_spec.rb
+spec/models/meta_message_extensions_inner_spec.rb
 spec/models/meta_page_ownership_business_spec.rb
 spec/models/meta_page_ownership_instagram_business_account_spec.rb
 spec/models/meta_page_ownership_spec.rb
@@ -12328,6 +12336,7 @@ spec/models/test_automation200_response_spec.rb
 spec/models/test_automation_request_spec.rb
 spec/models/test_webhook_request_spec.rb
 spec/models/threads_platform_data_spec.rb
+spec/models/tik_tok_ads_platform_data_spec.rb
 spec/models/tik_tok_ads_platform_query_body_spec.rb
 spec/models/tik_tok_dry_run_verdict_spec.rb
 spec/models/tik_tok_dry_run_verdict_tiktok_inner_spec.rb

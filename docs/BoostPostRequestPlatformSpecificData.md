@@ -15,7 +15,8 @@ Zernio::BoostPostRequestPlatformSpecificData.openapi_one_of
 # =>
 # [
 #   :'LinkedInAdsPlatformData',
-#   :'MetaAdsPlatformData'
+#   :'MetaAdsPlatformData',
+#   :'TikTokAdsPlatformData'
 # ]
 ```
 
@@ -45,5 +46,6 @@ Zernio::BoostPostRequestPlatformSpecificData.build(data_that_doesnt_match)
 
 - `LinkedInAdsPlatformData`
 - `MetaAdsPlatformData`
+- `TikTokAdsPlatformData`
 - `nil` (if no type matches)
 
