@@ -2519,6 +2519,8 @@ docs/ListCampaignOrders200ResponseReferralsInner.md
 docs/ListCampaignParticipants200Response.md
 docs/ListCampaignPayables200Response.md
 docs/ListCampaignPayoutBatches200Response.md
+docs/ListCampaignResultConversionActions200Response.md
+docs/ListCampaignResultConversionActions200ResponseConversionActionsInner.md
 docs/ListCampaignResultMetrics200Response.md
 docs/ListCampaignResults200Response.md
 docs/ListCampaignResults200ResponseCampaignsInner.md
@@ -6947,6 +6949,8 @@ lib/zernio-sdk/models/list_campaign_orders200_response_referrals_inner.rb
 lib/zernio-sdk/models/list_campaign_participants200_response.rb
 lib/zernio-sdk/models/list_campaign_payables200_response.rb
 lib/zernio-sdk/models/list_campaign_payout_batches200_response.rb
+lib/zernio-sdk/models/list_campaign_result_conversion_actions200_response.rb
+lib/zernio-sdk/models/list_campaign_result_conversion_actions200_response_conversion_actions_inner.rb
 lib/zernio-sdk/models/list_campaign_result_metrics200_response.rb
 lib/zernio-sdk/models/list_campaign_results200_response.rb
 lib/zernio-sdk/models/list_campaign_results200_response_campaigns_inner.rb
@@ -11330,6 +11334,8 @@ spec/models/list_campaign_orders200_response_spec.rb
 spec/models/list_campaign_participants200_response_spec.rb
 spec/models/list_campaign_payables200_response_spec.rb
 spec/models/list_campaign_payout_batches200_response_spec.rb
+spec/models/list_campaign_result_conversion_actions200_response_conversion_actions_inner_spec.rb
+spec/models/list_campaign_result_conversion_actions200_response_spec.rb
 spec/models/list_campaign_result_metrics200_response_spec.rb
 spec/models/list_campaign_results200_response_campaigns_inner_spec.rb
 spec/models/list_campaign_results200_response_spec.rb
