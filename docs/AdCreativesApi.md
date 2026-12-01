@@ -7,8 +7,10 @@ All URIs are relative to *https://zernio.com/api*
 | [**approve_partnership_creator**](AdCreativesApi.md#approve_partnership_creator) | **POST** /v1/ads/partnership-approved-creators | Approve a creator |
 | [**check_partnership_approved_creators**](AdCreativesApi.md#check_partnership_approved_creators) | **GET** /v1/ads/partnership-approved-creators | Check approved creators |
 | [**create_ad_creative**](AdCreativesApi.md#create_ad_creative) | **POST** /v1/ads/creatives | Create a standalone creative |
+| [**create_partnership_ad_code**](AdCreativesApi.md#create_partnership_ad_code) | **POST** /v1/ads/partnership-ad-codes | Create a partnership ad code |
 | [**delete_ad_creative**](AdCreativesApi.md#delete_ad_creative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative |
 | [**delete_ad_video**](AdCreativesApi.md#delete_ad_video) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video |
+| [**delete_partnership_ad_code**](AdCreativesApi.md#delete_partnership_ad_code) | **DELETE** /v1/ads/partnership-ad-codes | Delete a partnership ad code |
 | [**generate_ad_previews**](AdCreativesApi.md#generate_ad_previews) | **POST** /v1/ads/preview | Render pre-create ad previews |
 | [**get_ad_creative**](AdCreativesApi.md#get_ad_creative) | **GET** /v1/ads/creatives/{creativeId} | Creative details |
 | [**get_ad_media**](AdCreativesApi.md#get_ad_media) | **GET** /v1/ads/{adId}/media | Direct video and image URLs for an ad |
@@ -20,8 +22,11 @@ All URIs are relative to *https://zernio.com/api*
 | [**list_ads_tik_tok_identities**](AdCreativesApi.md#list_ads_tik_tok_identities) | **GET** /v1/ads/tiktok-identities | List TikTok ad identities |
 | [**list_partnership_ad_content**](AdCreativesApi.md#list_partnership_ad_content) | **GET** /v1/ads/partnership-content | List partnership ad content |
 | [**list_partnership_ad_permissions**](AdCreativesApi.md#list_partnership_ad_permissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions |
+| [**list_partnership_boost_access**](AdCreativesApi.md#list_partnership_boost_access) | **GET** /v1/ads/partnership-boost-access | List brands allowed to boost a post |
+| [**list_partnership_creator_posts**](AdCreativesApi.md#list_partnership_creator_posts) | **GET** /v1/ads/partnership-creator-posts | List creator posts |
 | [**remove_partnership_approved_creator**](AdCreativesApi.md#remove_partnership_approved_creator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator |
 | [**set_partnership_ad_permission**](AdCreativesApi.md#set_partnership_ad_permission) | **POST** /v1/ads/partnership-permissions | Set partnership permission |
+| [**set_partnership_boost_access**](AdCreativesApi.md#set_partnership_boost_access) | **POST** /v1/ads/partnership-boost-access | Allow or stop a brand boosting a post |
 | [**update_ad_creative**](AdCreativesApi.md#update_ad_creative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative |
 | [**upload_ad_image**](AdCreativesApi.md#upload_ad_image) | **POST** /v1/ads/images | Upload an ad image from base64 |
 | [**upload_ad_video**](AdCreativesApi.md#upload_ad_video) | **POST** /v1/ads/videos | Upload an ad video |
@@ -236,6 +241,75 @@ end
 - **Accept**: application/json
 
 
+## create_partnership_ad_code
+
+> <CreatePartnershipAdCode201Response> create_partnership_ad_code(create_partnership_ad_code_request)
+
+Create a partnership ad code
+
+Creates a partnership ad code for one of the creator's Instagram posts (private beta).  The creator shares the code with a brand, which can then run the post as a Partnership Ad. Instagram shows the code only when it is created. Requires instagram_branded_content_creator permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+create_partnership_ad_code_request = Zernio::CreatePartnershipAdCodeRequest.new({account_id: 'account_id_example', media_id: 'media_id_example'}) # CreatePartnershipAdCodeRequest | 
+
+begin
+  # Create a partnership ad code
+  result = api_instance.create_partnership_ad_code(create_partnership_ad_code_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->create_partnership_ad_code: #{e}"
+end
+```
+
+#### Using the create_partnership_ad_code_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreatePartnershipAdCode201Response>, Integer, Hash)> create_partnership_ad_code_with_http_info(create_partnership_ad_code_request)
+
+```ruby
+begin
+  # Create a partnership ad code
+  data, status_code, headers = api_instance.create_partnership_ad_code_with_http_info(create_partnership_ad_code_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreatePartnershipAdCode201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->create_partnership_ad_code_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_partnership_ad_code_request** | [**CreatePartnershipAdCodeRequest**](CreatePartnershipAdCodeRequest.md) |  |  |
+
+### Return type
+
+[**CreatePartnershipAdCode201Response**](CreatePartnershipAdCode201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## delete_ad_creative
 
 > <DeleteAdCreative200Response> delete_ad_creative(creative_id, account_id, opts)
@@ -377,6 +451,77 @@ end
 ### Return type
 
 [**DeleteAdVideo200Response**](DeleteAdVideo200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_partnership_ad_code
+
+> <DeletePartnershipAdCode200Response> delete_partnership_ad_code(account_id, media_id)
+
+Delete a partnership ad code
+
+Deletes the partnership ad code of one of the creator's Instagram posts, so brands can no longer use it for new ads (private beta).  Requires instagram_branded_content_creator permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+account_id = 'account_id_example' # String | Zernio SocialAccount ID.
+media_id = 'media_id_example' # String | Instagram media ID of one of the creator account posts.
+
+begin
+  # Delete a partnership ad code
+  result = api_instance.delete_partnership_ad_code(account_id, media_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->delete_partnership_ad_code: #{e}"
+end
+```
+
+#### Using the delete_partnership_ad_code_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeletePartnershipAdCode200Response>, Integer, Hash)> delete_partnership_ad_code_with_http_info(account_id, media_id)
+
+```ruby
+begin
+  # Delete a partnership ad code
+  data, status_code, headers = api_instance.delete_partnership_ad_code_with_http_info(account_id, media_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeletePartnershipAdCode200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->delete_partnership_ad_code_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio SocialAccount ID. |  |
+| **media_id** | **String** | Instagram media ID of one of the creator account posts. |  |
+
+### Return type
+
+[**DeletePartnershipAdCode200Response**](DeletePartnershipAdCode200Response.md)
 
 ### Authorization
 
@@ -1215,6 +1360,146 @@ end
 - **Accept**: application/json
 
 
+## list_partnership_boost_access
+
+> <ListPartnershipBoostAccess200Response> list_partnership_boost_access(account_id, media_id)
+
+List brands allowed to boost a post
+
+Lists the brands a creator allows to boost one of their branded content posts (private beta).  Brands come back as Instagram account IDs. Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+account_id = 'account_id_example' # String | Zernio SocialAccount ID.
+media_id = 'media_id_example' # String | Instagram media ID of one of the creator account posts.
+
+begin
+  # List brands allowed to boost a post
+  result = api_instance.list_partnership_boost_access(account_id, media_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->list_partnership_boost_access: #{e}"
+end
+```
+
+#### Using the list_partnership_boost_access_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListPartnershipBoostAccess200Response>, Integer, Hash)> list_partnership_boost_access_with_http_info(account_id, media_id)
+
+```ruby
+begin
+  # List brands allowed to boost a post
+  data, status_code, headers = api_instance.list_partnership_boost_access_with_http_info(account_id, media_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListPartnershipBoostAccess200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->list_partnership_boost_access_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio SocialAccount ID. |  |
+| **media_id** | **String** | Instagram media ID of one of the creator account posts. |  |
+
+### Return type
+
+[**ListPartnershipBoostAccess200Response**](ListPartnershipBoostAccess200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_partnership_creator_posts
+
+> <ListPartnershipCreatorPosts200Response> list_partnership_creator_posts(account_id)
+
+List creator posts
+
+Lists the latest posts of a creator's own Instagram account, to pick the one a brand may run as a Partnership Ad (private beta).  Returns up to 25 posts, newest first. Use a post id with the ad code and boost access endpoints. Requires instagram_branded_content_creator permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+account_id = 'account_id_example' # String | Zernio SocialAccount ID.
+
+begin
+  # List creator posts
+  result = api_instance.list_partnership_creator_posts(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->list_partnership_creator_posts: #{e}"
+end
+```
+
+#### Using the list_partnership_creator_posts_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListPartnershipCreatorPosts200Response>, Integer, Hash)> list_partnership_creator_posts_with_http_info(account_id)
+
+```ruby
+begin
+  # List creator posts
+  data, status_code, headers = api_instance.list_partnership_creator_posts_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListPartnershipCreatorPosts200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->list_partnership_creator_posts_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio SocialAccount ID. |  |
+
+### Return type
+
+[**ListPartnershipCreatorPosts200Response**](ListPartnershipCreatorPosts200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## remove_partnership_approved_creator
 
 > <ApprovePartnershipCreator201Response> remove_partnership_approved_creator(account_id, creator_username)
@@ -1344,6 +1629,75 @@ end
 ### Return type
 
 [**SetPartnershipAdPermission200Response**](SetPartnershipAdPermission200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## set_partnership_boost_access
+
+> <SetPartnershipBoostAccess200Response> set_partnership_boost_access(set_partnership_boost_access_request)
+
+Allow or stop a brand boosting a post
+
+Lets a creator allow a brand to boost one of their branded content posts, or withdraw that (private beta).  Applies to posts that carry the paid partnership label. Requires instagram_branded_content_creator permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+set_partnership_boost_access_request = Zernio::SetPartnershipBoostAccessRequest.new({account_id: 'account_id_example', media_id: 'media_id_example', brand_username: 'brand_username_example', allowed: false}) # SetPartnershipBoostAccessRequest | 
+
+begin
+  # Allow or stop a brand boosting a post
+  result = api_instance.set_partnership_boost_access(set_partnership_boost_access_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->set_partnership_boost_access: #{e}"
+end
+```
+
+#### Using the set_partnership_boost_access_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetPartnershipBoostAccess200Response>, Integer, Hash)> set_partnership_boost_access_with_http_info(set_partnership_boost_access_request)
+
+```ruby
+begin
+  # Allow or stop a brand boosting a post
+  data, status_code, headers = api_instance.set_partnership_boost_access_with_http_info(set_partnership_boost_access_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetPartnershipBoostAccess200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->set_partnership_boost_access_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **set_partnership_boost_access_request** | [**SetPartnershipBoostAccessRequest**](SetPartnershipBoostAccessRequest.md) |  |  |
+
+### Return type
+
+[**SetPartnershipBoostAccess200Response**](SetPartnershipBoostAccess200Response.md)
 
 ### Authorization
 
