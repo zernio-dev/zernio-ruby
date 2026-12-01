@@ -21,6 +21,8 @@
 | **updated_at** | **Time** |  |  |
 | **template** | [**AutomationRecordTemplate**](AutomationRecordTemplate.md) |  | [optional] |
 | **graph** | [**AutomationGraph**](AutomationGraph.md) |  | [optional] |
+| **timezone** | **String** | The IANA timezone &#x60;trigger.times&#x60; and &#x60;trigger.quietHours&#x60; run in. &#x60;UTC&#x60; when the ad account has no stored timezone. Null when the trigger has neither (an interval alone). |  |
+| **timezone_source** | **String** | &#x60;ad_account&#x60; when &#x60;timezone&#x60; is the ad account&#39;s own timezone, &#x60;default_utc&#x60; when the ad account has none stored so the schedule runs in UTC. Null with a null &#x60;timezone&#x60;. |  |
 
 ## Example
 
@@ -44,7 +46,9 @@ instance = Zernio::AutomationOneOf.new(
   created_at: null,
   updated_at: null,
   template: null,
-  graph: null
+  graph: null,
+  timezone: America/Los_Angeles,
+  timezone_source: null
 )
 ```
 
