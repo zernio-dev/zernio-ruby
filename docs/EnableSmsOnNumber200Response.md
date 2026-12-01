@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **enabled** | **Boolean** |  | [optional] |
-| **id** | **String** | The SMS account ID (present when enabled). | [optional] |
+| **id** | **String** | The SMS account ID (present when enabled or pending). | [optional] |
 | **phone_number** | **String** |  | [optional] |
 | **is_active** | **Boolean** | False for US numbers until their registration is approved. | [optional] |
 | **country** | **String** |  | [optional] |
@@ -13,6 +13,7 @@
 | **mms_capable** | **Boolean** |  | [optional] |
 | **domestic_only** | **Boolean** |  | [optional] |
 | **not_ready** | **Boolean** | Number is still provisioning at the carrier; retry shortly. | [optional] |
+| **pending** | **Boolean** | The carrier refused to enable messaging on the number for now. SMS turns on automatically once it allows it. | [optional] |
 | **needs_registration** | **Boolean** | US only; a carrier registration is required before delivery. | [optional] |
 | **already_registered** | **Boolean** | A prior non-rejected registration already covers this number; no re-submit needed. | [optional] |
 | **registration_status** | **String** |  | [optional] |
@@ -34,6 +35,7 @@ instance = Zernio::EnableSmsOnNumber200Response.new(
   mms_capable: null,
   domestic_only: null,
   not_ready: null,
+  pending: null,
   needs_registration: null,
   already_registered: null,
   registration_status: null,
