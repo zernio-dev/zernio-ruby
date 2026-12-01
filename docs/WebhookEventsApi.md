@@ -126,6 +126,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**on_post_external_updated**](WebhookEventsApi.md#on_post_external_updated) | **POST** /post.external.updated | External post updated event |
 | [**on_post_failed**](WebhookEventsApi.md#on_post_failed) | **POST** /post.failed | Post failed event |
 | [**on_post_partial**](WebhookEventsApi.md#on_post_partial) | **POST** /post.partial | Post partial event |
+| [**on_post_pending_approval**](WebhookEventsApi.md#on_post_pending_approval) | **POST** /post.pending_approval | Post pending approval event |
 | [**on_post_platform_deleted**](WebhookEventsApi.md#on_post_platform_deleted) | **POST** /post.platform.deleted | Post platform deleted event |
 | [**on_post_platform_failed**](WebhookEventsApi.md#on_post_platform_failed) | **POST** /post.platform.failed | Post platform failed event |
 | [**on_post_platform_published**](WebhookEventsApi.md#on_post_platform_published) | **POST** /post.platform.published | Post platform published event |
@@ -8468,6 +8469,74 @@ nil (empty response body)
 - **Accept**: Not defined
 
 
+## on_post_pending_approval
+
+> on_post_pending_approval(webhook_payload_post)
+
+Post pending approval event
+
+A post was saved waiting for approval.  ### When it fires  Created with `requiresApproval: true`, or a draft updated with `requiresApproval: true`. A post rejected back to draft and submitted again fires it again.  ### What follows  `POST /v1/posts/{postId}/review` decides it: approving fires `post.scheduled`, rejecting moves it back to `draft` and fires nothing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_post =  # WebhookPayloadPost | 
+
+begin
+  # Post pending approval event
+  api_instance.on_post_pending_approval(webhook_payload_post)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_post_pending_approval: #{e}"
+end
+```
+
+#### Using the on_post_pending_approval_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_post_pending_approval_with_http_info(webhook_payload_post)
+
+```ruby
+begin
+  # Post pending approval event
+  data, status_code, headers = api_instance.on_post_pending_approval_with_http_info(webhook_payload_post)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_post_pending_approval_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_post** | [**WebhookPayloadPost**](WebhookPayloadPost.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
 ## on_post_platform_deleted
 
 > on_post_platform_deleted(webhook_payload_post_platform)
@@ -8814,7 +8883,7 @@ nil (empty response body)
 
 Post scheduled event
 
-A post entered the scheduled state.  ### When it fires  Created with a schedule (with `publishNow`, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with `requiresApproval: true` fires it on approval, not at creation. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
+A post entered the scheduled state.  ### When it fires  Created with a schedule (with `publishNow`, accepted and queued), promoted from draft, added to a queue, retried after failing, or created as a recycled clone.  ### Approval and repeats  A post saved with `requiresApproval: true` fires `post.pending_approval` at creation and this event on approval. One post can emit it more than once.  ### When it does not fire  Editing or moving an already-scheduled post to another time does not fire it. 
 
 ### Examples
 
