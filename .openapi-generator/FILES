@@ -275,6 +275,8 @@ docs/ApplyGoogleRecommendationsRequestRecommendationsInner.md
 docs/ApproveCampaignDraft200Response.md
 docs/ApproveCampaignSample200Response.md
 docs/ApproveCampaignSubmission200Response.md
+docs/ApprovePartnershipCreator201Response.md
+docs/ApprovePartnershipCreatorRequest.md
 docs/ApproveWhatsAppGroupJoinRequestsRequest.md
 docs/ArchiveLeadForm200Response.md
 docs/AskSupportQuestion202Response.md
@@ -646,6 +648,8 @@ docs/ChannelPicker.md
 docs/ChannelPickerChannelsInner.md
 docs/ChannelPickerTeam.md
 docs/ChannelType.md
+docs/CheckPartnershipApprovedCreators200Response.md
+docs/CheckPartnershipApprovedCreators200ResponseCreatorsInner.md
 docs/CheckPhoneNumberAvailability200Response.md
 docs/CheckPhoneNumberAvailability200ResponseAreaAvailability.md
 docs/CheckPhoneNumberAvailability200ResponseAreaAvailabilityInStockInner.md
@@ -4716,6 +4720,8 @@ lib/zernio-sdk/models/apply_google_recommendations_request_recommendations_inner
 lib/zernio-sdk/models/approve_campaign_draft200_response.rb
 lib/zernio-sdk/models/approve_campaign_sample200_response.rb
 lib/zernio-sdk/models/approve_campaign_submission200_response.rb
+lib/zernio-sdk/models/approve_partnership_creator201_response.rb
+lib/zernio-sdk/models/approve_partnership_creator_request.rb
 lib/zernio-sdk/models/approve_whats_app_group_join_requests_request.rb
 lib/zernio-sdk/models/archive_lead_form200_response.rb
 lib/zernio-sdk/models/ask_support_question202_response.rb
@@ -5077,6 +5083,8 @@ lib/zernio-sdk/models/channel_picker.rb
 lib/zernio-sdk/models/channel_picker_channels_inner.rb
 lib/zernio-sdk/models/channel_picker_team.rb
 lib/zernio-sdk/models/channel_type.rb
+lib/zernio-sdk/models/check_partnership_approved_creators200_response.rb
+lib/zernio-sdk/models/check_partnership_approved_creators200_response_creators_inner.rb
 lib/zernio-sdk/models/check_phone_number_availability200_response.rb
 lib/zernio-sdk/models/check_phone_number_availability200_response_area_availability.rb
 lib/zernio-sdk/models/check_phone_number_availability200_response_area_availability_in_stock_inner.rb
@@ -9072,6 +9080,8 @@ spec/models/apply_google_recommendations_request_spec.rb
 spec/models/approve_campaign_draft200_response_spec.rb
 spec/models/approve_campaign_sample200_response_spec.rb
 spec/models/approve_campaign_submission200_response_spec.rb
+spec/models/approve_partnership_creator201_response_spec.rb
+spec/models/approve_partnership_creator_request_spec.rb
 spec/models/approve_whats_app_group_join_requests_request_spec.rb
 spec/models/archive_lead_form200_response_spec.rb
 spec/models/ask_support_question202_response_spec.rb
@@ -9433,6 +9443,8 @@ spec/models/channel_picker_channels_inner_spec.rb
 spec/models/channel_picker_spec.rb
 spec/models/channel_picker_team_spec.rb
 spec/models/channel_type_spec.rb
+spec/models/check_partnership_approved_creators200_response_creators_inner_spec.rb
+spec/models/check_partnership_approved_creators200_response_spec.rb
 spec/models/check_phone_number_availability200_response_area_availability_in_stock_inner_spec.rb
 spec/models/check_phone_number_availability200_response_area_availability_out_of_stock_inner_spec.rb
 spec/models/check_phone_number_availability200_response_area_availability_pre_order_inner_spec.rb

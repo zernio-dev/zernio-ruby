@@ -4,6 +4,8 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**approve_partnership_creator**](AdCreativesApi.md#approve_partnership_creator) | **POST** /v1/ads/partnership-approved-creators | Approve a creator |
+| [**check_partnership_approved_creators**](AdCreativesApi.md#check_partnership_approved_creators) | **GET** /v1/ads/partnership-approved-creators | Check approved creators |
 | [**create_ad_creative**](AdCreativesApi.md#create_ad_creative) | **POST** /v1/ads/creatives | Create a standalone creative |
 | [**delete_ad_creative**](AdCreativesApi.md#delete_ad_creative) | **DELETE** /v1/ads/creatives/{creativeId} | Delete a creative |
 | [**delete_ad_video**](AdCreativesApi.md#delete_ad_video) | **DELETE** /v1/ads/videos/{videoId} | Delete an ad video |
@@ -18,10 +20,151 @@ All URIs are relative to *https://zernio.com/api*
 | [**list_ads_tik_tok_identities**](AdCreativesApi.md#list_ads_tik_tok_identities) | **GET** /v1/ads/tiktok-identities | List TikTok ad identities |
 | [**list_partnership_ad_content**](AdCreativesApi.md#list_partnership_ad_content) | **GET** /v1/ads/partnership-content | List partnership ad content |
 | [**list_partnership_ad_permissions**](AdCreativesApi.md#list_partnership_ad_permissions) | **GET** /v1/ads/partnership-permissions | List partnership permissions |
+| [**remove_partnership_approved_creator**](AdCreativesApi.md#remove_partnership_approved_creator) | **DELETE** /v1/ads/partnership-approved-creators | Remove an approved creator |
 | [**set_partnership_ad_permission**](AdCreativesApi.md#set_partnership_ad_permission) | **POST** /v1/ads/partnership-permissions | Set partnership permission |
 | [**update_ad_creative**](AdCreativesApi.md#update_ad_creative) | **PUT** /v1/ads/creatives/{creativeId} | Rename a creative |
 | [**upload_ad_image**](AdCreativesApi.md#upload_ad_image) | **POST** /v1/ads/images | Upload an ad image from base64 |
 | [**upload_ad_video**](AdCreativesApi.md#upload_ad_video) | **POST** /v1/ads/videos | Upload an ad video |
+
+
+## approve_partnership_creator
+
+> <ApprovePartnershipCreator201Response> approve_partnership_creator(approve_partnership_creator_request)
+
+Approve a creator
+
+Adds a creator to your Instagram account's approved creators list, so they can tag your brand in branded content (private beta).  Requires instagram_branded_content_brand permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+approve_partnership_creator_request = Zernio::ApprovePartnershipCreatorRequest.new({account_id: 'account_id_example', creator_username: 'creator_username_example'}) # ApprovePartnershipCreatorRequest | 
+
+begin
+  # Approve a creator
+  result = api_instance.approve_partnership_creator(approve_partnership_creator_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->approve_partnership_creator: #{e}"
+end
+```
+
+#### Using the approve_partnership_creator_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ApprovePartnershipCreator201Response>, Integer, Hash)> approve_partnership_creator_with_http_info(approve_partnership_creator_request)
+
+```ruby
+begin
+  # Approve a creator
+  data, status_code, headers = api_instance.approve_partnership_creator_with_http_info(approve_partnership_creator_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ApprovePartnershipCreator201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->approve_partnership_creator_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **approve_partnership_creator_request** | [**ApprovePartnershipCreatorRequest**](ApprovePartnershipCreatorRequest.md) |  |  |
+
+### Return type
+
+[**ApprovePartnershipCreator201Response**](ApprovePartnershipCreator201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## check_partnership_approved_creators
+
+> <CheckPartnershipApprovedCreators200Response> check_partnership_approved_creators(account_id, creator_usernames)
+
+Check approved creators
+
+Tells which of the given creators are on your Instagram account's approved creators list, the creators allowed to tag your brand in branded content (private beta).  Instagram answers only about the creators you name, so the whole list cannot be read. A creator Instagram cannot find (private, personal or nonexistent account) comes back with a null id. Requires instagram_branded_content_brand permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+account_id = 'account_id_example' # String | Zernio SocialAccount ID.
+creator_usernames = 'creator_usernames_example' # String | Comma-separated creator usernames, between 1 and 25.
+
+begin
+  # Check approved creators
+  result = api_instance.check_partnership_approved_creators(account_id, creator_usernames)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->check_partnership_approved_creators: #{e}"
+end
+```
+
+#### Using the check_partnership_approved_creators_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CheckPartnershipApprovedCreators200Response>, Integer, Hash)> check_partnership_approved_creators_with_http_info(account_id, creator_usernames)
+
+```ruby
+begin
+  # Check approved creators
+  data, status_code, headers = api_instance.check_partnership_approved_creators_with_http_info(account_id, creator_usernames)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CheckPartnershipApprovedCreators200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->check_partnership_approved_creators_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio SocialAccount ID. |  |
+| **creator_usernames** | **String** | Comma-separated creator usernames, between 1 and 25. |  |
+
+### Return type
+
+[**CheckPartnershipApprovedCreators200Response**](CheckPartnershipApprovedCreators200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 
 ## create_ad_creative
@@ -1061,6 +1204,77 @@ end
 ### Return type
 
 [**ListPartnershipAdPermissions200Response**](ListPartnershipAdPermissions200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## remove_partnership_approved_creator
+
+> <ApprovePartnershipCreator201Response> remove_partnership_approved_creator(account_id, creator_username)
+
+Remove an approved creator
+
+Removes a creator from your Instagram account's approved creators list (private beta).  Requires instagram_branded_content_brand permission. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdCreativesApi.new
+account_id = 'account_id_example' # String | Zernio SocialAccount ID.
+creator_username = 'creator_username_example' # String | Username of the creator to remove.
+
+begin
+  # Remove an approved creator
+  result = api_instance.remove_partnership_approved_creator(account_id, creator_username)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->remove_partnership_approved_creator: #{e}"
+end
+```
+
+#### Using the remove_partnership_approved_creator_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ApprovePartnershipCreator201Response>, Integer, Hash)> remove_partnership_approved_creator_with_http_info(account_id, creator_username)
+
+```ruby
+begin
+  # Remove an approved creator
+  data, status_code, headers = api_instance.remove_partnership_approved_creator_with_http_info(account_id, creator_username)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ApprovePartnershipCreator201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdCreativesApi->remove_partnership_approved_creator_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio SocialAccount ID. |  |
+| **creator_username** | **String** | Username of the creator to remove. |  |
+
+### Return type
+
+[**ApprovePartnershipCreator201Response**](ApprovePartnershipCreator201Response.md)
 
 ### Authorization
 
