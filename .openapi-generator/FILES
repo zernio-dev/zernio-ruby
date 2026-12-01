@@ -191,7 +191,6 @@ docs/AddUsersToAdAudienceRequest.md
 docs/AddWhatsAppGroupParticipantsRequest.md
 docs/AdjustConversions200Response.md
 docs/AdjustConversions200ResponseFailuresInner.md
-docs/AdjustConversions200ResponseFailuresInnerCode.md
 docs/AdjustConversionsRequest.md
 docs/AdjustConversionsRequestAdjustmentsInner.md
 docs/AdjustConversionsRequestAdjustmentsInnerUser.md
@@ -1625,6 +1624,7 @@ docs/GetAdMedia200ResponseMediaInner.md
 docs/GetAdNegativeKeywordList200Response.md
 docs/GetAdNegativeKeywordList200ResponseList.md
 docs/GetAdPreviews200Response.md
+docs/GetAdPreviews200ResponsePreviewsInner.md
 docs/GetAdReview200Response.md
 docs/GetAdReview200ResponseReview.md
 docs/GetAdReview200ResponseReviewAssetGroup.md
@@ -3318,6 +3318,8 @@ docs/SendCommerceDraftOrderInvoiceRequest.md
 docs/SendConversions200Response.md
 docs/SendConversions200ResponseFailuresInner.md
 docs/SendConversions200ResponseFailuresInnerCode.md
+docs/SendConversions200ResponseQueuedInner.md
+docs/SendConversions200ResponseQueuedInnerCode.md
 docs/SendConversionsRequest.md
 docs/SendDiscordDirectMessage200Response.md
 docs/SendDiscordDirectMessage200ResponseAccount.md
@@ -4648,7 +4650,6 @@ lib/zernio-sdk/models/add_users_to_ad_audience_request.rb
 lib/zernio-sdk/models/add_whats_app_group_participants_request.rb
 lib/zernio-sdk/models/adjust_conversions200_response.rb
 lib/zernio-sdk/models/adjust_conversions200_response_failures_inner.rb
-lib/zernio-sdk/models/adjust_conversions200_response_failures_inner_code.rb
 lib/zernio-sdk/models/adjust_conversions_request.rb
 lib/zernio-sdk/models/adjust_conversions_request_adjustments_inner.rb
 lib/zernio-sdk/models/adjust_conversions_request_adjustments_inner_user.rb
@@ -6048,6 +6049,7 @@ lib/zernio-sdk/models/get_ad_media200_response_media_inner.rb
 lib/zernio-sdk/models/get_ad_negative_keyword_list200_response.rb
 lib/zernio-sdk/models/get_ad_negative_keyword_list200_response_list.rb
 lib/zernio-sdk/models/get_ad_previews200_response.rb
+lib/zernio-sdk/models/get_ad_previews200_response_previews_inner.rb
 lib/zernio-sdk/models/get_ad_review200_response.rb
 lib/zernio-sdk/models/get_ad_review200_response_review.rb
 lib/zernio-sdk/models/get_ad_review200_response_review_asset_group.rb
@@ -7717,6 +7719,8 @@ lib/zernio-sdk/models/send_commerce_draft_order_invoice_request.rb
 lib/zernio-sdk/models/send_conversions200_response.rb
 lib/zernio-sdk/models/send_conversions200_response_failures_inner.rb
 lib/zernio-sdk/models/send_conversions200_response_failures_inner_code.rb
+lib/zernio-sdk/models/send_conversions200_response_queued_inner.rb
+lib/zernio-sdk/models/send_conversions200_response_queued_inner_code.rb
 lib/zernio-sdk/models/send_conversions_request.rb
 lib/zernio-sdk/models/send_discord_direct_message200_response.rb
 lib/zernio-sdk/models/send_discord_direct_message200_response_account.rb
@@ -9017,7 +9021,6 @@ spec/models/add_tracking_tag_shared_account_request_spec.rb
 spec/models/add_users_to_ad_audience200_response_spec.rb
 spec/models/add_users_to_ad_audience_request_spec.rb
 spec/models/add_whats_app_group_participants_request_spec.rb
-spec/models/adjust_conversions200_response_failures_inner_code_spec.rb
 spec/models/adjust_conversions200_response_failures_inner_spec.rb
 spec/models/adjust_conversions200_response_spec.rb
 spec/models/adjust_conversions_request_adjustments_inner_spec.rb
@@ -10418,6 +10421,7 @@ spec/models/get_ad_media200_response_media_inner_spec.rb
 spec/models/get_ad_media200_response_spec.rb
 spec/models/get_ad_negative_keyword_list200_response_list_spec.rb
 spec/models/get_ad_negative_keyword_list200_response_spec.rb
+spec/models/get_ad_previews200_response_previews_inner_spec.rb
 spec/models/get_ad_previews200_response_spec.rb
 spec/models/get_ad_review200_response_review_asset_group_assets_inner_spec.rb
 spec/models/get_ad_review200_response_review_asset_group_spec.rb
@@ -12087,6 +12091,8 @@ spec/models/send_business_agent_test_message_request_spec.rb
 spec/models/send_commerce_draft_order_invoice_request_spec.rb
 spec/models/send_conversions200_response_failures_inner_code_spec.rb
 spec/models/send_conversions200_response_failures_inner_spec.rb
+spec/models/send_conversions200_response_queued_inner_code_spec.rb
+spec/models/send_conversions200_response_queued_inner_spec.rb
 spec/models/send_conversions200_response_spec.rb
 spec/models/send_conversions_request_spec.rb
 spec/models/send_discord_direct_message200_response_account_spec.rb

@@ -1,4 +1,4 @@
-# Zernio::AdjustConversions200ResponseFailuresInnerCode
+# Zernio::SendConversions200ResponseQueuedInnerCode
 
 ## Class instance methods
 
@@ -11,7 +11,7 @@ Returns the list of classes defined in oneOf.
 ```ruby
 require 'zernio-sdk'
 
-Zernio::AdjustConversions200ResponseFailuresInnerCode.openapi_one_of
+Zernio::SendConversions200ResponseQueuedInnerCode.openapi_one_of
 # =>
 # [
 #   :'Integer',
@@ -28,10 +28,10 @@ Find the appropriate object from the `openapi_one_of` list and casts the data in
 ```ruby
 require 'zernio-sdk'
 
-Zernio::AdjustConversions200ResponseFailuresInnerCode.build(data)
+Zernio::SendConversions200ResponseQueuedInnerCode.build(data)
 # => #<Integer:0x00007fdd4aab02a0>
 
-Zernio::AdjustConversions200ResponseFailuresInnerCode.build(data_that_doesnt_match)
+Zernio::SendConversions200ResponseQueuedInnerCode.build(data_that_doesnt_match)
 # => nil
 ```
 

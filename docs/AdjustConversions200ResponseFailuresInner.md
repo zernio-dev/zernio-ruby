@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **adjustment_index** | **Integer** | Index into the submitted adjustments array. | [optional] |
 | **message** | **String** |  | [optional] |
-| **code** | [**AdjustConversions200ResponseFailuresInnerCode**](AdjustConversions200ResponseFailuresInnerCode.md) |  | [optional] |
+| **code** | [**SendConversions200ResponseQueuedInnerCode**](SendConversions200ResponseQueuedInnerCode.md) |  | [optional] |
 
 ## Example
 
