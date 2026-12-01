@@ -144,7 +144,7 @@ end
 api_instance = Zernio::AnalyticsApi.new
 opts = {
   post_id: 'post_id_example', # String | Returns analytics for a single post. Accepts Zernio Post IDs, External Post IDs and the platform's native post ID. Zernio IDs are auto-resolved to External Post analytics.
-  platform: 'platform_example', # String | Filter by platform (default \"all\")
+  platform: 'platform_example', # String | Filter by platform (default \"all\"). Send one platform or a comma-separated list, such as instagram,twitter,linkedin.
   profile_id: 'profile_id_example', # String | Filter by profile ID (default \"all\"). With a native postId, selects that profile's copy of the post.
   account_id: 'account_id_example', # String | Filter by account ID. With a native postId, selects that account's copy of the post.
   source: 'all', # String | Filter by post source: late (posted via Zernio API), external (synced from platform), all (default)
@@ -190,7 +190,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **post_id** | **String** | Returns analytics for a single post. Accepts Zernio Post IDs, External Post IDs and the platform&#39;s native post ID. Zernio IDs are auto-resolved to External Post analytics. | [optional] |
-| **platform** | **String** | Filter by platform (default \&quot;all\&quot;) | [optional] |
+| **platform** | **String** | Filter by platform (default \&quot;all\&quot;). Send one platform or a comma-separated list, such as instagram,twitter,linkedin. | [optional] |
 | **profile_id** | **String** | Filter by profile ID (default \&quot;all\&quot;). With a native postId, selects that profile&#39;s copy of the post. | [optional] |
 | **account_id** | **String** | Filter by account ID. With a native postId, selects that account&#39;s copy of the post. | [optional] |
 | **source** | **String** | Filter by post source: late (posted via Zernio API), external (synced from platform), all (default) | [optional][default to &#39;all&#39;] |

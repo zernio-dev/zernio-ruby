@@ -408,7 +408,7 @@ opts = {
   external_id: 'cms-article-8812', # String | Only posts whose `externalId` equals this value exactly (case-sensitive). Returns every matching post, since `externalId` is not unique.  Combines with the other filters. Not available with `source=external`.  Values stored in `metadata` cannot be filtered: set `externalId` on create or update to look a post up by your own id. 
   source: 'zernio', # String | Which collection to read. `zernio` (default) returns posts authored through Zernio. `external` returns posts synced from the platform (existing/historical posts that were published outside Zernio). Combine with `accountId` and paginate via `page`/`limit` to walk the full synced history (we keep up to the last ~12 months per account).
   status: 'draft', # String | 
-  platform: 'twitter', # String | 
+  platform: 'instagram,twitter,linkedin', # String | Filter posts to those with at least one destination on one of these platforms. Send one platform or a comma-separated list. Unknown platform names are ignored; when none is known the list is empty.
   profile_id: 'profile_id_example', # String | Filter posts to a specific profile (24-char hex ObjectId), including drafts filed under it without platforms. Omit it, or send `all` or an empty value, to list posts across every profile.
   created_by: 'created_by_example', # String | Filter posts to those created by a specific team user (24-char hex ObjectId).
   from_date: Date.parse('2013-10-20'), # Date | Zero-padded YYYY-MM-DD, or a full ISO 8601 datetime. An empty value means no date filter; any other malformed value returns 400. The same name the other date-window filters use (ads, analytics).
@@ -463,7 +463,7 @@ end
 | **external_id** | **String** | Only posts whose &#x60;externalId&#x60; equals this value exactly (case-sensitive). Returns every matching post, since &#x60;externalId&#x60; is not unique.  Combines with the other filters. Not available with &#x60;source&#x3D;external&#x60;.  Values stored in &#x60;metadata&#x60; cannot be filtered: set &#x60;externalId&#x60; on create or update to look a post up by your own id.  | [optional] |
 | **source** | **String** | Which collection to read. &#x60;zernio&#x60; (default) returns posts authored through Zernio. &#x60;external&#x60; returns posts synced from the platform (existing/historical posts that were published outside Zernio). Combine with &#x60;accountId&#x60; and paginate via &#x60;page&#x60;/&#x60;limit&#x60; to walk the full synced history (we keep up to the last ~12 months per account). | [optional][default to &#39;zernio&#39;] |
 | **status** | **String** |  | [optional] |
-| **platform** | **String** |  | [optional] |
+| **platform** | **String** | Filter posts to those with at least one destination on one of these platforms. Send one platform or a comma-separated list. Unknown platform names are ignored; when none is known the list is empty. | [optional] |
 | **profile_id** | **String** | Filter posts to a specific profile (24-char hex ObjectId), including drafts filed under it without platforms. Omit it, or send &#x60;all&#x60; or an empty value, to list posts across every profile. | [optional] |
 | **created_by** | **String** | Filter posts to those created by a specific team user (24-char hex ObjectId). | [optional] |
 | **from_date** | **Date** | Zero-padded YYYY-MM-DD, or a full ISO 8601 datetime. An empty value means no date filter; any other malformed value returns 400. The same name the other date-window filters use (ads, analytics). | [optional] |
