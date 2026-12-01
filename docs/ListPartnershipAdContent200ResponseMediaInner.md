@@ -7,10 +7,11 @@
 | **id** | **String** |  | [optional] |
 | **permalink** | **String** |  | [optional] |
 | **owner_id** | **String** |  | [optional] |
-| **has_permission_for_partnership_ad** | **Boolean** |  | [optional] |
-| **is_creator_allowlisted** | **Boolean** |  | [optional] |
-| **eligibility_errors** | **Array&lt;String&gt;** |  | [optional] |
-| **recommended_campaign_objectives** | **Array&lt;String&gt;** |  | [optional] |
+| **has_permission_for_partnership_ad** | **Boolean** | True when Meta reports the post as AD_READY or NEEDS_ATTENTION. | [optional] |
+| **ad_eligibility** | **String** | Meta&#39;s eligibility for the post: AD_READY, NEEDS_ATTENTION, INELIGIBLE or EXCLUDED. | [optional] |
+| **permission_type** | **String** | Meta&#39;s permission type for the post, passed through. | [optional] |
+| **permission_status** | **String** | Meta&#39;s permission status for the post, passed through. | [optional] |
+| **eligibility_errors** | **Array&lt;String&gt;** | Why Meta will not run the post, or what needs attention. | [optional] |
 
 ## Example
 
@@ -22,9 +23,10 @@ instance = Zernio::ListPartnershipAdContent200ResponseMediaInner.new(
   permalink: null,
   owner_id: null,
   has_permission_for_partnership_ad: null,
-  is_creator_allowlisted: null,
-  eligibility_errors: null,
-  recommended_campaign_objectives: null
+  ad_eligibility: null,
+  permission_type: null,
+  permission_status: null,
+  eligibility_errors: null
 )
 ```
 

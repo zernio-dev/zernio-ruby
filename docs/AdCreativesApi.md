@@ -928,7 +928,7 @@ end
 
 List partnership ad content
 
-Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account. 
+Lists a creator's Instagram posts you can run as Partnership Ads, looked up by creator or post link (private beta).  Lists creator Instagram posts available to the advertiser for Partnership Ads. Supply creatorUsername or postUrl. Requires instagram_branded_content_ads_brand permission and an advertiser Instagram Business Account whose Facebook Page belongs to a Meta business portfolio. Returns up to 50 posts. 
 
 ### Examples
 
@@ -946,7 +946,7 @@ account_id = 'account_id_example' # String | Zernio SocialAccount ID.
 opts = {
   creator_username: 'creator_username_example', # String | Creator username. Required unless postUrl is supplied.
   post_url: 'post_url_example', # String | Instagram post permalink. Required unless creatorUsername is supplied.
-  only_allowlisted: true # Boolean | Return only creators with account-level permission.
+  only_allowlisted: true # Boolean | With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl.
 }
 
 begin
@@ -983,7 +983,7 @@ end
 | **account_id** | **String** | Zernio SocialAccount ID. |  |
 | **creator_username** | **String** | Creator username. Required unless postUrl is supplied. | [optional] |
 | **post_url** | **String** | Instagram post permalink. Required unless creatorUsername is supplied. | [optional] |
-| **only_allowlisted** | **Boolean** | Return only creators with account-level permission. | [optional] |
+| **only_allowlisted** | **Boolean** | With creatorUsername, return only posts that are ready to run as ads. Ignored with postUrl. | [optional] |
 
 ### Return type
 
