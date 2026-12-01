@@ -857,7 +857,7 @@ api_instance = Zernio::AccountsApi.new
 account_id = 'account_id_example' # String | Instagram account ID
 user_id = 'user_id_example' # String | Instagram-scoped user id (IGSID) from a webhook payload
 opts = {
-  refresh: true # Boolean | Bypass the cache and re-query Meta
+  refresh: true # Boolean | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live.
 }
 
 begin
@@ -893,7 +893,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **account_id** | **String** | Instagram account ID |  |
 | **user_id** | **String** | Instagram-scoped user id (IGSID) from a webhook payload |  |
-| **refresh** | **Boolean** | Bypass the cache and re-query Meta | [optional] |
+| **refresh** | **Boolean** | Re-query Meta even when it could not resolve this user in the last 2 minutes. A known follow status is always re-checked live. | [optional] |
 
 ### Return type
 
