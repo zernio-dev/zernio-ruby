@@ -482,6 +482,7 @@ docs/BoostPostRequestTargeting.md
 docs/BoostPostRequestTargetingAdvantageAudience.md
 docs/BoostPostRequestTargetingCitiesInner.md
 docs/BoostPostRequestTargetingCustomLocationsInner.md
+docs/BoostPostRequestTargetingInterestsInner.md
 docs/BoostPostRequestTracking.md
 docs/BoostPostRequestTrackingUrlTagsInner.md
 docs/BrandedCallingAddress.md
@@ -3691,6 +3692,7 @@ docs/UpdateAdRequestTargetingAdvantageAudience.md
 docs/UpdateAdRequestTargetingDevicesInner.md
 docs/UpdateAdRequestTargetingDevicesInnerOneOf.md
 docs/UpdateAdRequestTargetingInterestsInner.md
+docs/UpdateAdRequestTargetingInterestsInnerOneOf.md
 docs/UpdateAdRequestTargetingKeywordsInner.md
 docs/UpdateAdRequestTargetingKeywordsInnerOneOf.md
 docs/UpdateAdRequestTargetingLocations.md
@@ -4946,6 +4948,7 @@ lib/zernio-sdk/models/boost_post_request_targeting.rb
 lib/zernio-sdk/models/boost_post_request_targeting_advantage_audience.rb
 lib/zernio-sdk/models/boost_post_request_targeting_cities_inner.rb
 lib/zernio-sdk/models/boost_post_request_targeting_custom_locations_inner.rb
+lib/zernio-sdk/models/boost_post_request_targeting_interests_inner.rb
 lib/zernio-sdk/models/boost_post_request_tracking.rb
 lib/zernio-sdk/models/boost_post_request_tracking_url_tags_inner.rb
 lib/zernio-sdk/models/branded_calling_address.rb
@@ -8093,6 +8096,7 @@ lib/zernio-sdk/models/update_ad_request_targeting_advantage_audience.rb
 lib/zernio-sdk/models/update_ad_request_targeting_devices_inner.rb
 lib/zernio-sdk/models/update_ad_request_targeting_devices_inner_one_of.rb
 lib/zernio-sdk/models/update_ad_request_targeting_interests_inner.rb
+lib/zernio-sdk/models/update_ad_request_targeting_interests_inner_one_of.rb
 lib/zernio-sdk/models/update_ad_request_targeting_keywords_inner.rb
 lib/zernio-sdk/models/update_ad_request_targeting_keywords_inner_one_of.rb
 lib/zernio-sdk/models/update_ad_request_targeting_locations.rb
@@ -9326,6 +9330,7 @@ spec/models/boost_post_request_spec.rb
 spec/models/boost_post_request_targeting_advantage_audience_spec.rb
 spec/models/boost_post_request_targeting_cities_inner_spec.rb
 spec/models/boost_post_request_targeting_custom_locations_inner_spec.rb
+spec/models/boost_post_request_targeting_interests_inner_spec.rb
 spec/models/boost_post_request_targeting_spec.rb
 spec/models/boost_post_request_tracking_spec.rb
 spec/models/boost_post_request_tracking_url_tags_inner_spec.rb
@@ -12472,6 +12477,7 @@ spec/models/update_ad_request_spec.rb
 spec/models/update_ad_request_targeting_advantage_audience_spec.rb
 spec/models/update_ad_request_targeting_devices_inner_one_of_spec.rb
 spec/models/update_ad_request_targeting_devices_inner_spec.rb
+spec/models/update_ad_request_targeting_interests_inner_one_of_spec.rb
 spec/models/update_ad_request_targeting_interests_inner_spec.rb
 spec/models/update_ad_request_targeting_keywords_inner_one_of_spec.rb
 spec/models/update_ad_request_targeting_keywords_inner_spec.rb

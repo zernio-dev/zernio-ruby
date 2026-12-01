@@ -1,20 +1,49 @@
 # Zernio::UpdateAdRequestTargetingInterestsInner
 
-## Properties
+## Class instance methods
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **id** | **String** |  |  |
-| **name** | **String** |  |  |
+### `openapi_one_of`
 
-## Example
+Returns the list of classes defined in oneOf.
+
+#### Example
 
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::UpdateAdRequestTargetingInterestsInner.new(
-  id: null,
-  name: null
-)
+Zernio::UpdateAdRequestTargetingInterestsInner.openapi_one_of
+# =>
+# [
+#   :'String',
+#   :'UpdateAdRequestTargetingInterestsInnerOneOf'
+# ]
 ```
+
+### build
+
+Find the appropriate object from the `openapi_one_of` list and casts the data into it.
+
+#### Example
+
+```ruby
+require 'zernio-sdk'
+
+Zernio::UpdateAdRequestTargetingInterestsInner.build(data)
+# => #<String:0x00007fdd4aab02a0>
+
+Zernio::UpdateAdRequestTargetingInterestsInner.build(data_that_doesnt_match)
+# => nil
+```
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| **data** | **Mixed** | data to be matched against the list of oneOf items |
+
+#### Return type
+
+- `String`
+- `UpdateAdRequestTargetingInterestsInnerOneOf`
+- `nil` (if no type matches)
 

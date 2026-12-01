@@ -12,7 +12,8 @@
 | **countries** | **Array&lt;String&gt;** | ISO 3166-1 alpha-2 codes. On Google this is the FULL new country set for the campaign (same contract as &#x60;locations&#x60;); on LinkedIn it replaces the campaign&#39;s geo criteria. | [optional] |
 | **locations** | [**UpdateAdRequestTargetingLocations**](UpdateAdRequestTargetingLocations.md) |  | [optional] |
 | **languages** | **Array&lt;String&gt;** | Google only. The FULL new language set for the campaign, as Google language codes (ISO 639-1, plus variants such as &#x60;zh_CN&#x60;). An unknown code returns 400. | [optional] |
-| **interests** | [**Array&lt;UpdateAdRequestTargetingInterestsInner&gt;**](UpdateAdRequestTargetingInterestsInner.md) | Interest objects from /v1/ads/interests. Each must include id and name. | [optional] |
+| **interests** | [**Array&lt;UpdateAdRequestTargetingInterestsInner&gt;**](UpdateAdRequestTargetingInterestsInner.md) | Interests from GET /v1/ads/targeting/search, as &#x60;{ id, name? }&#x60; or a bare id. Empty or null clears them. A malformed entry returns 400. | [optional] |
+| **behaviors** | [**Array&lt;UpdateAdRequestTargetingInterestsInner&gt;**](UpdateAdRequestTargetingInterestsInner.md) | Behaviors from GET /v1/ads/targeting/search, as &#x60;{ id, name? }&#x60; or a bare id. Empty or null clears them. A malformed entry returns 400. | [optional] |
 | **advantage_audience** | [**UpdateAdRequestTargetingAdvantageAudience**](UpdateAdRequestTargetingAdvantageAudience.md) |  | [optional] |
 
 ## Example
@@ -30,6 +31,7 @@ instance = Zernio::UpdateAdRequestTargeting.new(
   locations: null,
   languages: null,
   interests: null,
+  behaviors: null,
   advantage_audience: null
 )
 ```
