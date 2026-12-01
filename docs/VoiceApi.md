@@ -240,11 +240,11 @@ end
 
 ## create_voice_web_inbound_session
 
-> <CreateVoiceWebInboundSession200Response> create_voice_web_inbound_session
+> <CreateVoiceWebInboundSession200Response> create_voice_web_inbound_session(opts)
 
 Register a browser to receive calls
 
-Mints a login token for the `@telnyx/webrtc` SDK so a browser can receive inbound calls to numbers with `ringInBrowser` on.  The token belongs to one long-lived credential per number owner, so every registered tab (including teammates' with calls access) rings together. Tokens last about 24 hours; request a new one to re-register.  Dashboard sessions only: API keys and connector tokens get `403`. Returns `{ enabled: false }` when none of the owner's numbers ring in the browser. 
+Mints a login token for the `@telnyx/webrtc` SDK so a browser can receive inbound calls to numbers with `ringInBrowser` on.  With an API key or OAuth token, `phoneNumberId` is required. The token then rings only for that number, so each of your users can take calls for their own number. Only the most recently registered tab of a number rings.  Recording and transcription follow the number's settings. An unanswered or unregistered browser falls back to the number's forward destination, then voicemail.  From a dashboard session without `phoneNumberId`, the token rings for every number of the owner that the member can take calls for. Tokens last about 24 hours; request a new one to register again. Connector tokens get `403`.  Returns `{ enabled: false }` when the number (or, owner-wide, every number) has Calls or `ringInBrowser` off. 
 
 ### Examples
 
@@ -258,10 +258,13 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::VoiceApi.new
+opts = {
+  create_voice_web_inbound_session_request: Zernio::CreateVoiceWebInboundSessionRequest.new # CreateVoiceWebInboundSessionRequest | 
+}
 
 begin
   # Register a browser to receive calls
-  result = api_instance.create_voice_web_inbound_session
+  result = api_instance.create_voice_web_inbound_session(opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling VoiceApi->create_voice_web_inbound_session: #{e}"
@@ -272,12 +275,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateVoiceWebInboundSession200Response>, Integer, Hash)> create_voice_web_inbound_session_with_http_info
+> <Array(<CreateVoiceWebInboundSession200Response>, Integer, Hash)> create_voice_web_inbound_session_with_http_info(opts)
 
 ```ruby
 begin
   # Register a browser to receive calls
-  data, status_code, headers = api_instance.create_voice_web_inbound_session_with_http_info
+  data, status_code, headers = api_instance.create_voice_web_inbound_session_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateVoiceWebInboundSession200Response>
@@ -288,7 +291,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_voice_web_inbound_session_request** | [**CreateVoiceWebInboundSessionRequest**](CreateVoiceWebInboundSessionRequest.md) |  | [optional] |
 
 ### Return type
 
@@ -300,7 +305,7 @@ This endpoint does not need any parameter.
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
