@@ -7,6 +7,8 @@
 | **campaign_id** | **String** |  | [optional] |
 | **ad_group_id** | **String** | Demand Gen only: the ad group that received the locations and languages. | [optional] |
 | **updated** | **Array&lt;String&gt;** | Which targeting fields were applied. | [optional] |
+| **audience_include** | **Array&lt;String&gt;** | User list ids the campaign includes, read back from Google after the edit. | [optional] |
+| **audience_exclude** | **Array&lt;String&gt;** | User list ids the campaign excludes, read back from Google after the edit. | [optional] |
 | **location_targeting_type** | **String** | The value read back from Google after the edit. | [optional] |
 | **devices** | [**Array&lt;UpdateCampaignTargeting200ResponseDevicesInner&gt;**](UpdateCampaignTargeting200ResponseDevicesInner.md) |  | [optional] |
 | **locations** | [**Array&lt;UpdateCampaignTargeting200ResponseLocationsInner&gt;**](UpdateCampaignTargeting200ResponseLocationsInner.md) |  | [optional] |
@@ -22,6 +24,8 @@ instance = Zernio::UpdateCampaignTargeting200Response.new(
   campaign_id: null,
   ad_group_id: null,
   updated: null,
+  audience_include: null,
+  audience_exclude: null,
   location_targeting_type: null,
   devices: null,
   locations: null,
