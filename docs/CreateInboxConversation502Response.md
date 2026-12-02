@@ -1,4 +1,4 @@
-# Zernio::SendInboxMessage429Response
+# Zernio::CreateInboxConversation502Response
 
 ## Properties
 
@@ -23,7 +23,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::SendInboxMessage429Response.new(
+instance = Zernio::CreateInboxConversation502Response.new(
   error: null,
   type: null,
   code: null,
