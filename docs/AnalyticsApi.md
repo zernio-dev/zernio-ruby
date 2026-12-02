@@ -41,6 +41,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_you_tube_demographics**](AnalyticsApi.md#get_you_tube_demographics) | **GET** /v1/analytics/youtube/demographics | Get YouTube demographics |
 | [**get_you_tube_video_retention**](AnalyticsApi.md#get_you_tube_video_retention) | **GET** /v1/analytics/youtube/video-retention | Get YouTube video retention curve |
 | [**inspect_google_search_console_url**](AnalyticsApi.md#inspect_google_search_console_url) | **POST** /v1/analytics/googlesearchconsole/url-inspection | Inspect a URL in Google Search Console |
+| [**list_external_posts**](AnalyticsApi.md#list_external_posts) | **GET** /v1/external-posts | List an account&#39;s synced posts |
 | [**list_facebook_tagged_posts**](AnalyticsApi.md#list_facebook_tagged_posts) | **GET** /v1/accounts/{accountId}/facebook-tagged-posts | List the posts a Facebook Page is tagged in |
 | [**list_facebook_visitor_posts**](AnalyticsApi.md#list_facebook_visitor_posts) | **GET** /v1/accounts/{accountId}/facebook-visitor-posts | List visitor posts on a Facebook Page |
 | [**list_google_search_console_sitemaps**](AnalyticsApi.md#list_google_search_console_sitemaps) | **GET** /v1/analytics/googlesearchconsole/sitemaps | List Google Search Console sitemaps |
@@ -2927,6 +2928,81 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## list_external_posts
+
+> <ListExternalPosts200Response> list_external_posts(account_id, opts)
+
+List an account's synced posts
+
+Lists the posts Zernio synced from one connected account, newest first, with each post's platform ids. Deleted posts are left out. About the last 12 months are kept per account.  Use `platformPostId` wherever an endpoint asks for the platform's post id, such as `platformPostId` on POST /v1/comment-automations. On Instagram it is the media id, not the code in an instagram.com link.  A post published a moment ago may not be listed yet: call POST /v1/posts/sync-external to fetch it on demand. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AnalyticsApi.new
+account_id = 'account_id_example' # String | The connected account to list.
+opts = {
+  limit: 56, # Integer | Page size. Values above 200 are treated as 200.
+  page: 56 # Integer | 1-based page number.
+}
+
+begin
+  # List an account's synced posts
+  result = api_instance.list_external_posts(account_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->list_external_posts: #{e}"
+end
+```
+
+#### Using the list_external_posts_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListExternalPosts200Response>, Integer, Hash)> list_external_posts_with_http_info(account_id, opts)
+
+```ruby
+begin
+  # List an account's synced posts
+  data, status_code, headers = api_instance.list_external_posts_with_http_info(account_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListExternalPosts200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->list_external_posts_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The connected account to list. |  |
+| **limit** | **Integer** | Page size. Values above 200 are treated as 200. | [optional][default to 50] |
+| **page** | **Integer** | 1-based page number. | [optional][default to 1] |
+
+### Return type
+
+[**ListExternalPosts200Response**](ListExternalPosts200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
