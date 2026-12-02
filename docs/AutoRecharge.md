@@ -14,6 +14,7 @@
 | **retry_count** | **Integer** | Failed charges in a row; 0 once one goes through. |  |
 | **next_retry_at** | **Time** | When a declined auto top-up is tried again; null when none is waiting. |  |
 | **month_recharged_cents** | **Integer** | Auto top-ups this calendar month (UTC), paid or being paid, before tax. |  |
+| **awaits_first_payment** | **Boolean** | True while auto top-up is on but will not charge the saved card until the billing owner adds funds once (paying from the dashboard funding step, which shows the auto top-up line, also counts). Until then a balance at $0 answers 402 &#x60;insufficient_balance&#x60;. |  |
 
 ## Example
 
@@ -30,7 +31,8 @@ instance = Zernio::AutoRecharge.new(
   disabled_cause: null,
   retry_count: null,
   next_retry_at: null,
-  month_recharged_cents: null
+  month_recharged_cents: null,
+  awaits_first_payment: null
 )
 ```
 
