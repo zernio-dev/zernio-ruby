@@ -9,6 +9,7 @@
 | **final_urls** | **Array&lt;String&gt;** |  | [optional] |
 | **callout_asset** | [**UpdateAccountCalloutsRequestUpdatesInnerCalloutAsset**](UpdateAccountCalloutsRequestUpdatesInnerCalloutAsset.md) |  | [optional] |
 | **structured_snippet_asset** | [**GoogleStructuredSnippet**](GoogleStructuredSnippet.md) |  | [optional] |
+| **call_asset** | [**GoogleCallAsset**](GoogleCallAsset.md) |  | [optional] |
 
 ## Example
 
@@ -20,7 +21,8 @@ instance = Zernio::GoogleAssetUpdate.new(
   sitelink_asset: null,
   final_urls: null,
   callout_asset: null,
-  structured_snippet_asset: null
+  structured_snippet_asset: null,
+  call_asset: null
 )
 ```
 

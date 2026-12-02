@@ -4,6 +4,7 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**add_account_call_assets**](AdAccountsApi.md#add_account_call_assets) | **POST** /v1/ads/accounts/call-assets | Add account call assets |
 | [**add_account_callouts**](AdAccountsApi.md#add_account_callouts) | **POST** /v1/ads/accounts/callouts | Add account callouts |
 | [**add_account_sitelinks**](AdAccountsApi.md#add_account_sitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks |
 | [**add_account_structured_snippets**](AdAccountsApi.md#add_account_structured_snippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets |
@@ -36,6 +37,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**hide_ad_comment**](AdAccountsApi.md#hide_ad_comment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment |
 | [**invite_ad_account_to_manager**](AdAccountsApi.md#invite_ad_account_to_manager) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager |
 | [**invite_ad_account_user**](AdAccountsApi.md#invite_ad_account_user) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email |
+| [**list_account_call_assets**](AdAccountsApi.md#list_account_call_assets) | **GET** /v1/ads/accounts/call-assets | List account call assets |
 | [**list_account_callouts**](AdAccountsApi.md#list_account_callouts) | **GET** /v1/ads/accounts/callouts | List account callouts |
 | [**list_account_sitelinks**](AdAccountsApi.md#list_account_sitelinks) | **GET** /v1/ads/accounts/sitelinks | List account sitelinks |
 | [**list_account_structured_snippets**](AdAccountsApi.md#list_account_structured_snippets) | **GET** /v1/ads/accounts/structured-snippets | List account snippets |
@@ -57,6 +59,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**list_page_users**](AdAccountsApi.md#list_page_users) | **GET** /v1/ads/page-users | Page users of a business |
 | [**list_tik_tok_ad_pixels**](AdAccountsApi.md#list_tik_tok_ad_pixels) | **GET** /v1/ads/pixels | List TikTok ad pixels |
 | [**list_value_rule_sets**](AdAccountsApi.md#list_value_rule_sets) | **GET** /v1/ads/value-rule-sets | List value rule sets |
+| [**remove_account_call_asset**](AdAccountsApi.md#remove_account_call_asset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset |
 | [**remove_account_callout**](AdAccountsApi.md#remove_account_callout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout |
 | [**remove_account_sitelink**](AdAccountsApi.md#remove_account_sitelink) | **DELETE** /v1/ads/accounts/sitelinks | Remove account sitelink |
 | [**remove_account_structured_snippet**](AdAccountsApi.md#remove_account_structured_snippet) | **DELETE** /v1/ads/accounts/structured-snippets | Remove account snippet |
@@ -67,6 +70,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**reply_to_ad_comment**](AdAccountsApi.md#reply_to_ad_comment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
 | [**revoke_ad_account_user_invitation**](AdAccountsApi.md#revoke_ad_account_user_invitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
 | [**set_up_ad_account_billing**](AdAccountsApi.md#set_up_ad_account_billing) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing) |
+| [**update_account_call_assets**](AdAccountsApi.md#update_account_call_assets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets |
 | [**update_account_callouts**](AdAccountsApi.md#update_account_callouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts |
 | [**update_account_sitelinks**](AdAccountsApi.md#update_account_sitelinks) | **PUT** /v1/ads/accounts/sitelinks | Update account sitelinks |
 | [**update_account_structured_snippets**](AdAccountsApi.md#update_account_structured_snippets) | **PUT** /v1/ads/accounts/structured-snippets | Update account snippets |
@@ -76,6 +80,75 @@ All URIs are relative to *https://zernio.com/api*
 | [**update_ad_negative_keyword_list**](AdAccountsApi.md#update_ad_negative_keyword_list) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list |
 | [**update_value_rule_set**](AdAccountsApi.md#update_value_rule_set) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
 | [**withdraw_ad_account_user_invitation_approval**](AdAccountsApi.md#withdraw_ad_account_user_invitation_approval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
+
+
+## add_account_call_assets
+
+> <AddAccountCallAssets201Response> add_account_call_assets(add_account_call_assets_request)
+
+Add account call assets
+
+Creates call assets (phone numbers) and attaches them at account level in Google Ads so they can show on ads across all campaigns.  Creates assets and customer_asset links for this Google customer. Links apply at account level. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+add_account_call_assets_request = Zernio::AddAccountCallAssetsRequest.new({account_id: 'account_id_example', call_assets: [Zernio::GoogleCallAsset.new({country_code: 'US', phone_number: '(555) 123-4567'})]}) # AddAccountCallAssetsRequest | 
+
+begin
+  # Add account call assets
+  result = api_instance.add_account_call_assets(add_account_call_assets_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->add_account_call_assets: #{e}"
+end
+```
+
+#### Using the add_account_call_assets_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AddAccountCallAssets201Response>, Integer, Hash)> add_account_call_assets_with_http_info(add_account_call_assets_request)
+
+```ruby
+begin
+  # Add account call assets
+  data, status_code, headers = api_instance.add_account_call_assets_with_http_info(add_account_call_assets_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AddAccountCallAssets201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->add_account_call_assets_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **add_account_call_assets_request** | [**AddAccountCallAssetsRequest**](AddAccountCallAssetsRequest.md) |  |  |
+
+### Return type
+
+[**AddAccountCallAssets201Response**](AddAccountCallAssets201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## add_account_callouts
@@ -2432,6 +2505,81 @@ end
 - **Accept**: application/json
 
 
+## list_account_call_assets
+
+> <ListAccountCallAssets200Response> list_account_call_assets(account_id, opts)
+
+List account call assets
+
+Lists the call assets (phone numbers) attached at account level in Google Ads, which can show on ads across all campaigns.  Fresh reads are cached for 10 minutes; exhausted quota may return the last successful read with stale=true. Inherited assets are not included. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | 
+opts = {
+  ad_account_id: 'ad_account_id_example', # String | 
+  customer_id: 'customer_id_example' # String | 
+}
+
+begin
+  # List account call assets
+  result = api_instance.list_account_call_assets(account_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->list_account_call_assets: #{e}"
+end
+```
+
+#### Using the list_account_call_assets_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListAccountCallAssets200Response>, Integer, Hash)> list_account_call_assets_with_http_info(account_id, opts)
+
+```ruby
+begin
+  # List account call assets
+  data, status_code, headers = api_instance.list_account_call_assets_with_http_info(account_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListAccountCallAssets200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->list_account_call_assets_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** |  |  |
+| **ad_account_id** | **String** |  | [optional] |
+| **customer_id** | **String** |  | [optional] |
+
+### Return type
+
+[**ListAccountCallAssets200Response**](ListAccountCallAssets200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_account_callouts
 
 > <ListAccountCallouts200Response> list_account_callouts(account_id, opts)
@@ -4003,6 +4151,85 @@ end
 - **Accept**: application/json
 
 
+## remove_account_call_asset
+
+> <RemoveAccountCallout200Response> remove_account_call_asset(account_id, asset_id, opts)
+
+Remove account call asset
+
+Detaches a call asset from the Google Ads account level, leaving it on any campaigns or ad groups that still use it.  Removes the customer_asset attachment only. The underlying shared asset and its campaign or ad-group attachments remain. Fields go in the query string. A JSON body with the same fields is also accepted and, when sent, the query string is ignored. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | Zernio Google Ads connection id.
+asset_id = 'asset_id_example' # String | Numeric Google Ads asset id.
+opts = {
+  stage: true, # Boolean | Send true to store this write as a staged change instead of applying it. The response is `202` with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later.
+  ad_account_id: 'ad_account_id_example', # String | Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers.
+  customer_id: 'customer_id_example' # String | Alias of adAccountId, kept for existing callers
+}
+
+begin
+  # Remove account call asset
+  result = api_instance.remove_account_call_asset(account_id, asset_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->remove_account_call_asset: #{e}"
+end
+```
+
+#### Using the remove_account_call_asset_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RemoveAccountCallout200Response>, Integer, Hash)> remove_account_call_asset_with_http_info(account_id, asset_id, opts)
+
+```ruby
+begin
+  # Remove account call asset
+  data, status_code, headers = api_instance.remove_account_call_asset_with_http_info(account_id, asset_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RemoveAccountCallout200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->remove_account_call_asset_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio Google Ads connection id. |  |
+| **asset_id** | **String** | Numeric Google Ads asset id. |  |
+| **stage** | **Boolean** | Send true to store this write as a staged change instead of applying it. The response is &#x60;202&#x60; with the change, and POST /v1/ads/changes/{changeId}/confirm applies it later. | [optional] |
+| **ad_account_id** | **String** | Platform ad account ID (Google customer ID, digits only). Required when the connection has multiple customers. | [optional] |
+| **customer_id** | **String** | Alias of adAccountId, kept for existing callers | [optional] |
+
+### Return type
+
+[**RemoveAccountCallout200Response**](RemoveAccountCallout200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## remove_account_callout
 
 > <RemoveAccountCallout200Response> remove_account_callout(account_id, asset_id, opts)
@@ -4762,6 +4989,75 @@ end
 ### Return type
 
 [**SetUpAdAccountBilling200Response**](SetUpAdAccountBilling200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_account_call_assets
+
+> <UpdateAccountCallouts200Response> update_account_call_assets(update_account_call_assets_request)
+
+Update account call assets
+
+Edits existing Google Ads call assets in place; the change applies everywhere that call asset is used.  Send updates with assetResourceName and the fields to change. An asset is shared: changes affect every attachment using it. Send countryCode and phoneNumber on every update. Omitted optional fields stay unchanged. The operation consumes the Google operations budget and invalidates affected cached lists. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+update_account_call_assets_request = Zernio::UpdateAccountCallAssetsRequest.new({account_id: 'account_id_example', updates: [Zernio::UpdateAccountCallAssetsRequestUpdatesInner.new({asset_resource_name: 'asset_resource_name_example'})]}) # UpdateAccountCallAssetsRequest | 
+
+begin
+  # Update account call assets
+  result = api_instance.update_account_call_assets(update_account_call_assets_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->update_account_call_assets: #{e}"
+end
+```
+
+#### Using the update_account_call_assets_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateAccountCallouts200Response>, Integer, Hash)> update_account_call_assets_with_http_info(update_account_call_assets_request)
+
+```ruby
+begin
+  # Update account call assets
+  data, status_code, headers = api_instance.update_account_call_assets_with_http_info(update_account_call_assets_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateAccountCallouts200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->update_account_call_assets_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_account_call_assets_request** | [**UpdateAccountCallAssetsRequest**](UpdateAccountCallAssetsRequest.md) |  |  |
+
+### Return type
+
+[**UpdateAccountCallouts200Response**](UpdateAccountCallouts200Response.md)
 
 ### Authorization
 
