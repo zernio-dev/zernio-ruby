@@ -10,10 +10,12 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_instagram_mentioned_media**](InstagramApi.md#get_instagram_mentioned_media) | **GET** /v1/accounts/{accountId}/instagram/mentions/media/{mediaId} | Get a post that mentions an Instagram account in its caption |
 | [**get_instagram_publishing_limit**](InstagramApi.md#get_instagram_publishing_limit) | **GET** /v1/accounts/{accountId}/instagram/publishing-limit | Get Instagram publishing limit |
 | [**get_instagram_story_insights**](InstagramApi.md#get_instagram_story_insights) | **GET** /v1/accounts/{accountId}/instagram/stories/{storyId}/insights | Get Instagram story insights |
+| [**list_instagram_collaboration_invites**](InstagramApi.md#list_instagram_collaboration_invites) | **GET** /v1/accounts/{accountId}/instagram/collaboration-invites | List the collaboration invites an Instagram account received |
 | [**list_instagram_live_media**](InstagramApi.md#list_instagram_live_media) | **GET** /v1/accounts/{accountId}/instagram/live-media | List the live broadcasts of an Instagram account |
 | [**list_instagram_media_collaborators**](InstagramApi.md#list_instagram_media_collaborators) | **GET** /v1/accounts/{accountId}/instagram/media/{mediaId}/collaborators | List the collaborators of an Instagram post |
 | [**list_instagram_stories**](InstagramApi.md#list_instagram_stories) | **GET** /v1/accounts/{accountId}/instagram/stories | List active Instagram stories |
 | [**list_instagram_tagged_media**](InstagramApi.md#list_instagram_tagged_media) | **GET** /v1/accounts/{accountId}/instagram/tags | List the posts an Instagram account is tagged in |
+| [**respond_to_instagram_collaboration_invite**](InstagramApi.md#respond_to_instagram_collaboration_invite) | **POST** /v1/accounts/{accountId}/instagram/collaboration-invites/{mediaId} | Accept or decline an Instagram collaboration invite |
 | [**search_instagram_audio**](InstagramApi.md#search_instagram_audio) | **GET** /v1/accounts/{accountId}/instagram/audio | Search Instagram audio |
 | [**search_instagram_hashtag**](InstagramApi.md#search_instagram_hashtag) | **GET** /v1/accounts/{accountId}/instagram/hashtag-search | Search public Instagram media by hashtag |
 
@@ -446,6 +448,81 @@ end
 - **Accept**: application/json
 
 
+## list_instagram_collaboration_invites
+
+> <ListInstagramCollaborationInvites200Response> list_instagram_collaboration_invites(account_id, opts)
+
+List the collaboration invites an Instagram account received
+
+Returns the pending invites to co-author other accounts' feed posts, Reels and carousels. Stories are not supported.  Cursor-paginated: pass `nextCursor` as `cursor` to read the next page.  Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::InstagramApi.new
+account_id = 'account_id_example' # String | The ID of a connected Instagram account (Facebook Login).
+opts = {
+  limit: 56, # Integer | Page size.
+  cursor: 'cursor_example' # String | The `nextCursor` of the previous page.
+}
+
+begin
+  # List the collaboration invites an Instagram account received
+  result = api_instance.list_instagram_collaboration_invites(account_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling InstagramApi->list_instagram_collaboration_invites: #{e}"
+end
+```
+
+#### Using the list_instagram_collaboration_invites_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListInstagramCollaborationInvites200Response>, Integer, Hash)> list_instagram_collaboration_invites_with_http_info(account_id, opts)
+
+```ruby
+begin
+  # List the collaboration invites an Instagram account received
+  data, status_code, headers = api_instance.list_instagram_collaboration_invites_with_http_info(account_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListInstagramCollaborationInvites200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling InstagramApi->list_instagram_collaboration_invites_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ID of a connected Instagram account (Facebook Login). |  |
+| **limit** | **Integer** | Page size. | [optional][default to 25] |
+| **cursor** | **String** | The &#x60;nextCursor&#x60; of the previous page. | [optional] |
+
+### Return type
+
+[**ListInstagramCollaborationInvites200Response**](ListInstagramCollaborationInvites200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_instagram_live_media
 
 > <ListInstagramLiveMedia200Response> list_instagram_live_media(account_id)
@@ -733,6 +810,79 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## respond_to_instagram_collaboration_invite
+
+> <RespondToInstagramCollaborationInvite200Response> respond_to_instagram_collaboration_invite(account_id, media_id, respond_to_instagram_collaboration_invite_request)
+
+Accept or decline an Instagram collaboration invite
+
+Accepts or declines a pending collaboration invite. Accepting shows the post on the account's profile as a co-author.  Meta allows 50 responses per account every 24 hours.  Requires Facebook Login. Instagram Login accounts get a 400 (`instagram_collaboration_invites_require_facebook_login`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::InstagramApi.new
+account_id = 'account_id_example' # String | The ID of a connected Instagram account (Facebook Login).
+media_id = '18063237463112345' # String | The `mediaId` of a pending invite (digits only).
+respond_to_instagram_collaboration_invite_request = Zernio::RespondToInstagramCollaborationInviteRequest.new({action: 'accept'}) # RespondToInstagramCollaborationInviteRequest | 
+
+begin
+  # Accept or decline an Instagram collaboration invite
+  result = api_instance.respond_to_instagram_collaboration_invite(account_id, media_id, respond_to_instagram_collaboration_invite_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling InstagramApi->respond_to_instagram_collaboration_invite: #{e}"
+end
+```
+
+#### Using the respond_to_instagram_collaboration_invite_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RespondToInstagramCollaborationInvite200Response>, Integer, Hash)> respond_to_instagram_collaboration_invite_with_http_info(account_id, media_id, respond_to_instagram_collaboration_invite_request)
+
+```ruby
+begin
+  # Accept or decline an Instagram collaboration invite
+  data, status_code, headers = api_instance.respond_to_instagram_collaboration_invite_with_http_info(account_id, media_id, respond_to_instagram_collaboration_invite_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RespondToInstagramCollaborationInvite200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling InstagramApi->respond_to_instagram_collaboration_invite_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ID of a connected Instagram account (Facebook Login). |  |
+| **media_id** | **String** | The &#x60;mediaId&#x60; of a pending invite (digits only). |  |
+| **respond_to_instagram_collaboration_invite_request** | [**RespondToInstagramCollaborationInviteRequest**](RespondToInstagramCollaborationInviteRequest.md) |  |  |
+
+### Return type
+
+[**RespondToInstagramCollaborationInvite200Response**](RespondToInstagramCollaborationInvite200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
