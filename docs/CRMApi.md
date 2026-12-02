@@ -21,7 +21,7 @@ All URIs are relative to *https://zernio.com/api*
 
 Log a CRM activity
 
-Log something that happened with a person on their CRM record.  - HubSpot: a Communication on the contact's timeline for `channel` `whatsapp` or `sms`, otherwise a Note. The subject and direction lead the text. - Salesforce: a completed Task on the Contact or Lead (`WhoId`), dated `occurredAt`, with `body` as its comments. `channel: call` logs a call. - HighLevel: a plain-text note on the contact. HighLevel dates a note when it is logged, so the subject (or channel), direction and `occurredAt` lead its text.  To log inbox conversations automatically instead, turn on `logMessages` in the CRM settings.
+Log something that happened with a person on their CRM record.  - HubSpot: a Communication on the contact's timeline for `channel` `whatsapp` or `sms`, otherwise a Note. The subject and direction lead the text. - Salesforce: a completed Task on the Contact or Lead (`WhoId`), dated `occurredAt`, with `body` as its comments. `channel: call` logs a call. - LeadConnector: a plain-text note on the contact. LeadConnector dates a note when it is logged, so the subject (or channel), direction and `occurredAt` lead its text.  To log inbox conversations automatically instead, turn on `logMessages` in the CRM settings.
 
 ### Examples
 
@@ -35,8 +35,8 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
-contact_id = 'contact_id_example' # String | The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or HighLevel contact id.
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+contact_id = 'contact_id_example' # String | The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or LeadConnector contact id.
 create_crm_activity_request = Zernio::CreateCrmActivityRequest.new({body: 'body_example'}) # CreateCrmActivityRequest | 
 
 begin
@@ -70,8 +70,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
-| **contact_id** | **String** | The CRM&#39;s own id. HubSpot contact id, Salesforce Contact (&#x60;003...&#x60;) or Lead (&#x60;00Q...&#x60;) id, or HighLevel contact id. |  |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **contact_id** | **String** | The CRM&#39;s own id. HubSpot contact id, Salesforce Contact (&#x60;003...&#x60;) or Lead (&#x60;00Q...&#x60;) id, or LeadConnector contact id. |  |
 | **create_crm_activity_request** | [**CreateCrmActivityRequest**](CreateCrmActivityRequest.md) |  |  |
 
 ### Return type
@@ -94,7 +94,7 @@ end
 
 Create a CRM contact
 
-Create a person in the connected CRM. HubSpot creates a contact. Salesforce creates a Lead or a Contact: `createAs`, else the connection's `createAs` setting (default `lead`).  Salesforce requires `lastName` on both, and `company` on a Lead (`[not provided]` when you send none). A Contact takes its company from its Account: set `properties.AccountId` instead.  HighLevel creates a contact in the connected location. A location that does not allow duplicates answers 409 with the existing contact.  Anything the CRM refuses (a required field, a validation rule, a duplicate rule) comes back as 422 or 409 with the CRM's own errors in `details.errors`.
+Create a person in the connected CRM. HubSpot creates a contact. Salesforce creates a Lead or a Contact: `createAs`, else the connection's `createAs` setting (default `lead`).  Salesforce requires `lastName` on both, and `company` on a Lead (`[not provided]` when you send none). A Contact takes its company from its Account: set `properties.AccountId` instead.  LeadConnector creates a contact in the connected location. A location that does not allow duplicates answers 409 with the existing contact.  Anything the CRM refuses (a required field, a validation rule, a duplicate rule) comes back as 422 or 409 with the CRM's own errors in `details.errors`.
 
 ### Examples
 
@@ -108,7 +108,7 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
 create_crm_contact_request = Zernio::CreateCrmContactRequest.new # CreateCrmContactRequest | 
 
 begin
@@ -142,7 +142,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
 | **create_crm_contact_request** | [**CreateCrmContactRequest**](CreateCrmContactRequest.md) |  |  |
 
 ### Return type
@@ -179,10 +179,10 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
-contact_id = 'contact_id_example' # String | The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or HighLevel contact id.
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+contact_id = 'contact_id_example' # String | The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or LeadConnector contact id.
 opts = {
-  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
   include_raw: true # Boolean | Also return the CRM's own record as `raw`.
 }
 
@@ -217,9 +217,9 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
-| **contact_id** | **String** | The CRM&#39;s own id. HubSpot contact id, Salesforce Contact (&#x60;003...&#x60;) or Lead (&#x60;00Q...&#x60;) id, or HighLevel contact id. |  |
-| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On HighLevel, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **contact_id** | **String** | The CRM&#39;s own id. HubSpot contact id, Salesforce Contact (&#x60;003...&#x60;) or Lead (&#x60;00Q...&#x60;) id, or LeadConnector contact id. |  |
+| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On LeadConnector, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
 | **include_raw** | **Boolean** | Also return the CRM&#39;s own record as &#x60;raw&#x60;. | [optional][default to false] |
 
 ### Return type
@@ -242,7 +242,7 @@ end
 
 Get a CRM deal
 
-Read one deal (HubSpot), Opportunity (Salesforce) or opportunity (HighLevel) with its contacts.
+Read one deal (HubSpot), Opportunity (Salesforce) or opportunity (LeadConnector) with its contacts.
 
 ### Examples
 
@@ -256,10 +256,10 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
-deal_id = 'deal_id_example' # String | HubSpot deal id, Salesforce Opportunity id (`006...`) or HighLevel opportunity id.
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+deal_id = 'deal_id_example' # String | HubSpot deal id, Salesforce Opportunity id (`006...`) or LeadConnector opportunity id.
 opts = {
-  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
   include_raw: true # Boolean | Also return the CRM's own record as `raw`.
 }
 
@@ -294,9 +294,9 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
-| **deal_id** | **String** | HubSpot deal id, Salesforce Opportunity id (&#x60;006...&#x60;) or HighLevel opportunity id. |  |
-| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On HighLevel, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **deal_id** | **String** | HubSpot deal id, Salesforce Opportunity id (&#x60;006...&#x60;) or LeadConnector opportunity id. |  |
+| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On LeadConnector, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
 | **include_raw** | **Boolean** | Also return the CRM&#39;s own record as &#x60;raw&#x60;. | [optional][default to false] |
 
 ### Return type
@@ -319,7 +319,7 @@ end
 
 List CRM deals
 
-List deals (HubSpot) or Opportunities (Salesforce), most recently changed first, or a HighLevel location's opportunities in HighLevel's own order.  HubSpot needs the portal to have granted `crm.objects.deals.read`; otherwise 403 `crm_scope_missing`. HighLevel cannot filter by update time: `updatedSince` answers 400 there.
+List deals (HubSpot) or Opportunities (Salesforce), most recently changed first, or a LeadConnector location's opportunities in LeadConnector's own order.  HubSpot needs the portal to have granted `crm.objects.deals.read`; otherwise 403 `crm_scope_missing`. LeadConnector cannot filter by update time: `updatedSince` answers 400 there.
 
 ### Examples
 
@@ -333,11 +333,11 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
 opts = {
-  stage: 'stage_example', # String | Only deals in this stage. HubSpot takes the stage's internal id (`closedwon`, `appointmentscheduled`); Salesforce the `StageName` (`Closed Won`); HighLevel the pipeline stage id.
+  stage: 'stage_example', # String | Only deals in this stage. HubSpot takes the stage's internal id (`closedwon`, `appointmentscheduled`); Salesforce the `StageName` (`Closed Won`); LeadConnector the pipeline stage id.
   updated_since: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Only deals changed at or after this time. HubSpot and Salesforce only.
-  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
   include_raw: true, # Boolean | Also return the CRM's own record as `raw`.
   limit: 56, # Integer | 
   cursor: 'cursor_example' # String | The `nextCursor` of the previous page, unchanged.
@@ -374,10 +374,10 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
-| **stage** | **String** | Only deals in this stage. HubSpot takes the stage&#39;s internal id (&#x60;closedwon&#x60;, &#x60;appointmentscheduled&#x60;); Salesforce the &#x60;StageName&#x60; (&#x60;Closed Won&#x60;); HighLevel the pipeline stage id. | [optional] |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **stage** | **String** | Only deals in this stage. HubSpot takes the stage&#39;s internal id (&#x60;closedwon&#x60;, &#x60;appointmentscheduled&#x60;); Salesforce the &#x60;StageName&#x60; (&#x60;Closed Won&#x60;); LeadConnector the pipeline stage id. | [optional] |
 | **updated_since** | **Time** | Only deals changed at or after this time. HubSpot and Salesforce only. | [optional] |
-| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On HighLevel, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
+| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On LeadConnector, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
 | **include_raw** | **Boolean** | Also return the CRM&#39;s own record as &#x60;raw&#x60;. | [optional][default to false] |
 | **limit** | **Integer** |  | [optional][default to 25] |
 | **cursor** | **String** | The &#x60;nextCursor&#x60; of the previous page, unchanged. | [optional] |
@@ -402,7 +402,7 @@ end
 
 List CRM owners
 
-List the users records can be assigned to: HubSpot owners, active standard Salesforce users, or the HighLevel location's users. Use an `id` as `ownerId` on contacts and deals.  HubSpot needs `crm.objects.owners.read`, an optional scope portals approve when they connect; without it, 403 `crm_scope_missing` asks to reconnect HubSpot. HighLevel needs `users.readonly`: a location installed before Zernio asked for it answers 403 `crm_scope_missing` until it reconnects.
+List the users records can be assigned to: HubSpot owners, active standard Salesforce users, or the LeadConnector location's users. Use an `id` as `ownerId` on contacts and deals.  HubSpot needs `crm.objects.owners.read`, an optional scope portals approve when they connect; without it, 403 `crm_scope_missing` asks to reconnect HubSpot. LeadConnector needs `users.readonly`: a location installed before Zernio asked for it answers 403 `crm_scope_missing` until it reconnects.
 
 ### Examples
 
@@ -416,7 +416,7 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
 opts = {
   include_raw: true, # Boolean | Also return the CRM's own record as `raw`.
   limit: 56, # Integer | 
@@ -454,7 +454,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
 | **include_raw** | **Boolean** | Also return the CRM&#39;s own record as &#x60;raw&#x60;. | [optional][default to false] |
 | **limit** | **Integer** |  | [optional][default to 25] |
 | **cursor** | **String** | The &#x60;nextCursor&#x60; of the previous page, unchanged. | [optional] |
@@ -479,7 +479,7 @@ end
 
 Search CRM contacts
 
-Find people in the connected CRM by free text, email or phone. Send exactly one of `q`, `email` or `phone`.  HubSpot searches contacts. Salesforce searches Contacts and Leads that are not converted (`objectType` tells which), newest change first. HighLevel searches the location's contacts.  - `email` is an exact match. - `phone` takes an international number and matches it however the CRM stored it (\"+44 7911 123456\", \"07911 123456\"). - `q` searches names, emails, phones and company. On Salesforce, `q` and `phone` use the search index, so a record saved in the last few minutes may not show yet; `email` never lags. - On HighLevel, `email` and `phone` use the location's duplicate check: at most one contact, with no next page.
+Find people in the connected CRM by free text, email or phone. Send exactly one of `q`, `email` or `phone`.  HubSpot searches contacts. Salesforce searches Contacts and Leads that are not converted (`objectType` tells which), newest change first. LeadConnector searches the location's contacts.  - `email` is an exact match. - `phone` takes an international number and matches it however the CRM stored it (\"+44 7911 123456\", \"07911 123456\"). - `q` searches names, emails, phones and company. On Salesforce, `q` and `phone` use the search index, so a record saved in the last few minutes may not show yet; `email` never lags. - On LeadConnector, `email` and `phone` use the location's duplicate check: at most one contact, with no next page.
 
 ### Examples
 
@@ -493,12 +493,12 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
 opts = {
   q: 'q_example', # String | Free text, at least 2 characters.
   email: 'email_example', # String | 
   phone: 'phone_example', # String | International number with its country code, for example `+14155550100`.
-  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On HighLevel, a field of the record (`source`, `status`), or a custom field by id or key.
+  properties: 'properties_example', # String | Comma-separated native field names to return in `properties` (at most 50), for example `lifecyclestage,hs_lead_status` or `LeadSource,Industry__c`. On LeadConnector, a field of the record (`source`, `status`), or a custom field by id or key.
   include_raw: true, # Boolean | Also return the CRM's own record as `raw`.
   limit: 56, # Integer | 
   cursor: 'cursor_example' # String | The `nextCursor` of the previous page, unchanged.
@@ -535,11 +535,11 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
 | **q** | **String** | Free text, at least 2 characters. | [optional] |
 | **email** | **String** |  | [optional] |
 | **phone** | **String** | International number with its country code, for example &#x60;+14155550100&#x60;. | [optional] |
-| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On HighLevel, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
+| **properties** | **String** | Comma-separated native field names to return in &#x60;properties&#x60; (at most 50), for example &#x60;lifecyclestage,hs_lead_status&#x60; or &#x60;LeadSource,Industry__c&#x60;. On LeadConnector, a field of the record (&#x60;source&#x60;, &#x60;status&#x60;), or a custom field by id or key. | [optional] |
 | **include_raw** | **Boolean** | Also return the CRM&#39;s own record as &#x60;raw&#x60;. | [optional][default to false] |
 | **limit** | **Integer** |  | [optional][default to 25] |
 | **cursor** | **String** | The &#x60;nextCursor&#x60; of the previous page, unchanged. | [optional] |
@@ -578,8 +578,8 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
-contact_id = 'contact_id_example' # String | The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or HighLevel contact id.
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+contact_id = 'contact_id_example' # String | The CRM's own id. HubSpot contact id, Salesforce Contact (`003...`) or Lead (`00Q...`) id, or LeadConnector contact id.
 crm_contact_input = Zernio::CrmContactInput.new # CrmContactInput | 
 
 begin
@@ -613,8 +613,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
-| **contact_id** | **String** | The CRM&#39;s own id. HubSpot contact id, Salesforce Contact (&#x60;003...&#x60;) or Lead (&#x60;00Q...&#x60;) id, or HighLevel contact id. |  |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **contact_id** | **String** | The CRM&#39;s own id. HubSpot contact id, Salesforce Contact (&#x60;003...&#x60;) or Lead (&#x60;00Q...&#x60;) id, or LeadConnector contact id. |  |
 | **crm_contact_input** | [**CrmContactInput**](CrmContactInput.md) |  |  |
 
 ### Return type
@@ -637,7 +637,7 @@ end
 
 Update a CRM deal
 
-Move a deal to another stage, or change its amount, close date, owner or native fields. Send only what changes.  HubSpot needs `crm.objects.deals.write`, an optional scope portals approve when they connect; without it, 403 `crm_scope_missing` asks to reconnect HubSpot. `currency` only works on multi-currency HubSpot portals and Salesforce orgs.  HighLevel: `stage` is the pipeline stage id, `amount` the opportunity value, and `properties.status` (`open`, `won`, `lost`, `abandoned`) marks it won or lost. Its opportunities have no close date or currency of their own: `closeDate` and `currency` answer 400.  Updating needs `opportunities.write`, which the Zernio HighLevel app does not request yet, so this call answers 403 `crm_scope_missing` on HighLevel for now.
+Move a deal to another stage, or change its amount, close date, owner or native fields. Send only what changes.  HubSpot needs `crm.objects.deals.write`, an optional scope portals approve when they connect; without it, 403 `crm_scope_missing` asks to reconnect HubSpot. `currency` only works on multi-currency HubSpot portals and Salesforce orgs.  LeadConnector: `stage` is the pipeline stage id, `amount` the opportunity value, and `properties.status` (`open`, `won`, `lost`, `abandoned`) marks it won or lost. Its opportunities have no close date or currency of their own: `closeDate` and `currency` answer 400.  Updating needs `opportunities.write`, which the Zernio LeadConnector app does not request yet, so this call answers 403 `crm_scope_missing` on LeadConnector for now.
 
 ### Examples
 
@@ -651,8 +651,8 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::CRMApi.new
-account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or HighLevel account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
-deal_id = 'deal_id_example' # String | HubSpot deal id, Salesforce Opportunity id (`006...`) or HighLevel opportunity id.
+account_id = 'account_id_example' # String | The connected HubSpot, Salesforce or LeadConnector account (`GET /v1/accounts?platform=hubspot`, `salesforce` or `gohighlevel`).
+deal_id = 'deal_id_example' # String | HubSpot deal id, Salesforce Opportunity id (`006...`) or LeadConnector opportunity id.
 update_crm_deal_request = Zernio::UpdateCrmDealRequest.new # UpdateCrmDealRequest | 
 
 begin
@@ -686,8 +686,8 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **account_id** | **String** | The connected HubSpot, Salesforce or HighLevel account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
-| **deal_id** | **String** | HubSpot deal id, Salesforce Opportunity id (&#x60;006...&#x60;) or HighLevel opportunity id. |  |
+| **account_id** | **String** | The connected HubSpot, Salesforce or LeadConnector account (&#x60;GET /v1/accounts?platform&#x3D;hubspot&#x60;, &#x60;salesforce&#x60; or &#x60;gohighlevel&#x60;). |  |
+| **deal_id** | **String** | HubSpot deal id, Salesforce Opportunity id (&#x60;006...&#x60;) or LeadConnector opportunity id. |  |
 | **update_crm_deal_request** | [**UpdateCrmDealRequest**](UpdateCrmDealRequest.md) |  |  |
 
 ### Return type

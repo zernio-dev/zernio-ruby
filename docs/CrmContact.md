@@ -10,7 +10,7 @@
 | **last_name** | **String** |  |  |
 | **email** | **String** |  |  |
 | **phone** | **String** | The phone, else the mobile phone, as stored in the CRM. |  |
-| **company** | **String** | HubSpot &#x60;company&#x60;; Salesforce Lead &#x60;Company&#x60; or Contact Account name; HighLevel &#x60;companyName&#x60;. |  |
+| **company** | **String** | HubSpot &#x60;company&#x60;; Salesforce Lead &#x60;Company&#x60; or Contact Account name; LeadConnector &#x60;companyName&#x60;. |  |
 | **owner_id** | **String** |  |  |
 | **created_at** | **Time** |  |  |
 | **updated_at** | **Time** |  |  |

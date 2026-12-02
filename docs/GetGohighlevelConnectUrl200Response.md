@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **auth_url** | **String** | HighLevel URL to open in the user agent. |  |
+| **auth_url** | **String** | LeadConnector URL to open in the user agent. |  |
 | **state** | **String** | Authenticated, expiring OAuth state handled by the callback. |  |
 
 ## Example
