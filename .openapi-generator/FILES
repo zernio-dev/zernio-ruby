@@ -2166,6 +2166,7 @@ docs/GoogleAnalyticsReportRowsInnerDimensionValuesInner.md
 docs/GoogleAssetGroupAssetLink.md
 docs/GoogleAssetGroupAssetUnlink.md
 docs/GoogleAssetUpdate.md
+docs/GoogleAssetUpdateSitelinkAsset.md
 docs/GoogleBiddableGoalInput.md
 docs/GoogleBusinessPlatformData.md
 docs/GoogleBusinessPlatformDataCallToAction.md
@@ -6606,6 +6607,7 @@ lib/zernio-sdk/models/google_analytics_report_rows_inner_dimension_values_inner.
 lib/zernio-sdk/models/google_asset_group_asset_link.rb
 lib/zernio-sdk/models/google_asset_group_asset_unlink.rb
 lib/zernio-sdk/models/google_asset_update.rb
+lib/zernio-sdk/models/google_asset_update_sitelink_asset.rb
 lib/zernio-sdk/models/google_biddable_goal_input.rb
 lib/zernio-sdk/models/google_business_platform_data.rb
 lib/zernio-sdk/models/google_business_platform_data_call_to_action.rb
@@ -10993,6 +10995,7 @@ spec/models/google_analytics_report_rows_inner_spec.rb
 spec/models/google_analytics_report_spec.rb
 spec/models/google_asset_group_asset_link_spec.rb
 spec/models/google_asset_group_asset_unlink_spec.rb
+spec/models/google_asset_update_sitelink_asset_spec.rb
 spec/models/google_asset_update_spec.rb
 spec/models/google_biddable_goal_input_spec.rb
 spec/models/google_business_platform_data_call_to_action_spec.rb
