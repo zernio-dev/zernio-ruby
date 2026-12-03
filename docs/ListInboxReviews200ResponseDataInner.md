@@ -20,6 +20,7 @@
 | **photo_count** | **Integer** | Number of photos attached to the review (photos only; videos are not counted). Google Business Profile only; 0 for other platforms. | [optional] |
 | **photos** | [**Array&lt;ListInboxReviews200ResponseDataInnerPhotosInner&gt;**](ListInboxReviews200ResponseDataInnerPhotosInner.md) | Photos attached to the review. Google Business Profile only; always an empty array for other platforms. | [optional] |
 | **reply** | [**ListInboxReviews200ResponseDataInnerReply**](ListInboxReviews200ResponseDataInnerReply.md) |  | [optional] |
+| **replies** | [**Array&lt;ListInboxReviews200ResponseDataInnerRepliesInner&gt;**](ListInboxReviews200ResponseDataInnerRepliesInner.md) | Facebook only: every comment on the review, the Page&#39;s own replies and the reviewer&#39;s answers alike, in thread order (each top-level comment, oldest first, followed by its answers).  Up to 25 top-level comments and 25 answers to each. reply is the first top-level comment of the Page. Absent on Google Business Profile, which keeps a single reply. | [optional] |
 | **review_url** | **String** |  | [optional] |
 
 ## Example
@@ -44,6 +45,7 @@ instance = Zernio::ListInboxReviews200ResponseDataInner.new(
   photo_count: null,
   photos: null,
   reply: null,
+  replies: null,
   review_url: null
 )
 ```
