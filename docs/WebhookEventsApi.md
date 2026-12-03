@@ -7251,7 +7251,7 @@ nil (empty response body)
 
 Message deleted event
 
-A sender deleted (unsent) a message on Instagram or WhatsApp.  ### Platform notes  Instagram reports incoming unsends. WhatsApp reports both directions, including business deletions through the Cloud API or a Coexistence app. `message.direction` tells them apart.  ### Payload notes  The payload keeps the pre-delete `text` and `attachments` for moderation, compliance or archival. The Zernio dashboard does not show this content. 
+A sender deleted (unsent) a message Zernio already stored, on WhatsApp, Instagram or LINE. The example is a WhatsApp customer deletion.  ### Matching the original  `message.id` and `message.platformMessageId` are the same values `message.received` or `message.sent` carried for that message. On WhatsApp, `platformMessageId` is the original `wamid`.  ### Payload notes  - `message` is the message as it was before the delete, `text` and `attachments` included. The Zernio dashboard hides that content. - `deletedAt` is when the platform reported the delete. There is no separate deleted flag in the payload: the event itself is the signal. - `message.direction` is `incoming` for a customer deletion and `outgoing` for a business deletion.  ### Platform notes  - **WhatsApp:** [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers. Customer deletions arrive as `incoming`. Business deletions from the WhatsApp Business app arrive as `outgoing`, matched by `wamid` whatever sent the message. - **Instagram:** the customer unsent a message. - **LINE:** the user unsent a message. - Messenger and Telegram do not report deletes. Zernio cannot delete a message on WhatsApp, Instagram or Messenger ([Delete message](/messages/delete-inbox-message) returns `400`). - A delete of a message Zernio never stored fires nothing. 
 
 ### Examples
 
@@ -7387,7 +7387,7 @@ nil (empty response body)
 
 Message edited event
 
-A sender edited a previously sent message on Instagram, Facebook Messenger, Telegram or WhatsApp.  ### Payload notes  `editHistory` holds every prior version, oldest first. `message.text` is the latest version. 
+A sender edited a message Zernio already stored, on WhatsApp, Instagram, Facebook Messenger or Telegram. The example is a WhatsApp customer edit.  ### Matching the original  `message.id` and `message.platformMessageId` are the same values `message.received` or `message.sent` carried for that message. On WhatsApp, `platformMessageId` is the original `wamid`.  ### Payload notes  - `message.text` and `message.attachments` are the latest version. - `editHistory` holds every prior version, oldest first. The first entry's `editedAt` is the original send time. - `message.direction` is `incoming` for a customer edit and `outgoing` for a business edit.  ### Platform notes  - **WhatsApp:** [Coexistence](/platforms/whatsapp/connect#whatsapp-business-app-coexistence) numbers only, in both directions (customer edits, and business edits from the WhatsApp Business app). A media caption edit fires it too, with the new caption in `message.text`. - **Instagram and Messenger:** either side's edit, when Meta reports it. Meta sends the new text only, so `attachments` keep the stored media. - **Telegram:** edits in the connected group or channel. Edits by bots and in private chats do not fire it. - An edit to a message Zernio never stored fires nothing. 
 
 ### Examples
 
