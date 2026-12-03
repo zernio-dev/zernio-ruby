@@ -13,6 +13,7 @@
 | **fields** | **Hash&lt;String, String&gt;** |  | [optional] |
 | **field_data** | **Array&lt;Object&gt;** |  | [optional] |
 | **consents** | [**Array&lt;AdLeadConsent&gt;**](AdLeadConsent.md) | Meta lead forms only: the answer to every custom disclaimer checkbox, required or optional. Empty when the form has none, and may be empty on leads stored before 2026-10-22. LinkedIn leads do not carry the field. | [optional] |
+| **publisher_platform** | **String** | Where the lead was submitted, from the platform field of Meta&#39;s lead. Null when Meta does not return it, and on leads stored before 2026-12-03. | [optional] |
 
 ## Example
 
@@ -28,7 +29,8 @@ instance = Zernio::ListFormLeads200ResponseLeadsInner.new(
   form_id: null,
   fields: null,
   field_data: null,
-  consents: null
+  consents: null,
+  publisher_platform: null
 )
 ```
 

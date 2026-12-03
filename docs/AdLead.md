@@ -13,6 +13,7 @@
 | **ad_id** | **String** |  | [optional] |
 | **adset_id** | **String** |  | [optional] |
 | **campaign_id** | **String** | On LinkedIn, this is the LinkedIn Campaign id, which corresponds to platformAdSetId on GET /v1/ads (LinkedIn&#39;s Campaign Group is Zernio&#39;s campaign). | [optional] |
+| **publisher_platform** | **String** | Meta leads only: where the lead was submitted, read from the platform field of Meta&#39;s lead (&#x60;fb&#x60; or &#x60;ig&#x60;). Null for other networks, for leads stored before 2026-12-03, and when Meta does not return it. | [optional] |
 | **is_organic** | **Boolean** |  | [optional] |
 | **created_time** | **String** | ISO 8601. | [optional] |
 | **fields** | **Hash&lt;String, String&gt;** | Question key → answer. On LinkedIn, the key is the lowercased predefinedField, else the question name, else the numeric questionId; multiple-choice values are option labels (unlike Meta, which returns the option key). | [optional] |
@@ -44,6 +45,7 @@ instance = Zernio::AdLead.new(
   ad_id: null,
   adset_id: null,
   campaign_id: null,
+  publisher_platform: null,
   is_organic: null,
   created_time: null,
   fields: null,
