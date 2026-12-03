@@ -7,6 +7,7 @@
 | **message** | **String** |  | [optional] |
 | **account** | [**ConnectWhatsAppEmbeddedSignup200ResponseAccount**](ConnectWhatsAppEmbeddedSignup200ResponseAccount.md) |  | [optional] |
 | **redirect_url** | **String** | Present only when &#x60;redirect_url&#x60; was sent; also present on error responses. | [optional] |
+| **warning** | [**WhatsAppConnectWarning**](WhatsAppConnectWarning.md) |  | [optional] |
 
 ## Example
 
@@ -16,7 +17,8 @@ require 'zernio-sdk'
 instance = Zernio::ConnectWhatsAppEmbeddedSignup200Response.new(
   message: null,
   account: null,
-  redirect_url: null
+  redirect_url: null,
+  warning: null
 )
 ```
 
