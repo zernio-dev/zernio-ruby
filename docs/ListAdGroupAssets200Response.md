@@ -10,6 +10,7 @@
 | **structured_snippets** | [**Array&lt;ListAdGroupAssets200ResponseStructuredSnippetsInner&gt;**](ListAdGroupAssets200ResponseStructuredSnippetsInner.md) |  | [optional] |
 | **call_assets** | [**Array&lt;ListAdGroupAssets200ResponseCallAssetsInner&gt;**](ListAdGroupAssets200ResponseCallAssetsInner.md) |  | [optional] |
 | **images** | [**Array&lt;ListAdGroupAssets200ResponseImagesInner&gt;**](ListAdGroupAssets200ResponseImagesInner.md) |  | [optional] |
+| **other_assets** | [**Array&lt;ListAdGroupAssets200ResponseOtherAssetsInner&gt;**](ListAdGroupAssets200ResponseOtherAssetsInner.md) | Every other linked asset, such as ones Google added automatically. Detach one with DELETE using its adGroupAssetResourceName. | [optional] |
 | **cached_at** | **Time** | Time of the cached Google read. Null when no cache was used. | [optional] |
 | **stale** | **Boolean** | True when exhausted quota required returning the last successful read. | [optional] |
 
@@ -25,6 +26,7 @@ instance = Zernio::ListAdGroupAssets200Response.new(
   structured_snippets: null,
   call_assets: null,
   images: null,
+  other_assets: null,
   cached_at: null,
   stale: null
 )
