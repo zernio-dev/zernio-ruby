@@ -8,6 +8,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**add_conversion_associations**](ConversionsApi.md#add_conversion_associations) | **POST** /v1/accounts/{accountId}/conversion-destinations/{destinationId}/associations | Associate campaigns |
 | [**adjust_conversions**](ConversionsApi.md#adjust_conversions) | **POST** /v1/ads/conversions/adjustments | Adjust uploaded conversions |
 | [**check_tracking_site_proxy**](ConversionsApi.md#check_tracking_site_proxy) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path |
+| [**check_tracking_site_tag**](ConversionsApi.md#check_tracking_site_tag) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage |
 | [**create_ad_conversion_destination**](ConversionsApi.md#create_ad_conversion_destination) | **POST** /v1/ads/conversions/destinations | Create a conversion destination |
 | [**create_ad_custom_conversion**](ConversionsApi.md#create_ad_custom_conversion) | **POST** /v1/ads/conversions/custom-conversions | Create custom conversion |
 | [**create_conversion_action**](ConversionsApi.md#create_conversion_action) | **POST** /v1/ads/conversions/actions | Create conversion action |
@@ -336,6 +337,75 @@ end
 ### Return type
 
 [**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## check_tracking_site_tag
+
+> <CheckTrackingSiteTag200Response> check_tracking_site_tag(site_id)
+
+Check the tag on a tracking site's homepage
+
+Loads `https://<first domain>/` from Zernio's servers and says whether the site's tag is on it, before any visit arrives.  The load stops after 8 seconds and reads the first 2 MB. Redirects are followed only within the site's domains. A site is loaded at most once every 10 seconds: a call within that window gets the last answer. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+
+begin
+  # Check the tag on a tracking site's homepage
+  result = api_instance.check_tracking_site_tag(site_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->check_tracking_site_tag: #{e}"
+end
+```
+
+#### Using the check_tracking_site_tag_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CheckTrackingSiteTag200Response>, Integer, Hash)> check_tracking_site_tag_with_http_info(site_id)
+
+```ruby
+begin
+  # Check the tag on a tracking site's homepage
+  data, status_code, headers = api_instance.check_tracking_site_tag_with_http_info(site_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CheckTrackingSiteTag200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->check_tracking_site_tag_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+
+### Return type
+
+[**CheckTrackingSiteTag200Response**](CheckTrackingSiteTag200Response.md)
 
 ### Authorization
 
