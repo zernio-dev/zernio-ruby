@@ -780,6 +780,8 @@ docs/ConnectChargebeeCredentials200Response.md
 docs/ConnectChargebeeCredentialsRequest.md
 docs/ConnectCustomDomain.md
 docs/ConnectCustomDomainRecordsInner.md
+docs/ConnectCustomEndpointCredentials200Response.md
+docs/ConnectCustomEndpointCredentialsRequest.md
 docs/ConnectDiscordChannelRequest.md
 docs/ConnectHandoff.md
 docs/ConnectHandoffAccountsInner.md
@@ -3600,6 +3602,7 @@ docs/TargetingSpecExcludedLocationsCitiesInner.md
 docs/TelegramPlatformData.md
 docs/TestAutomation200Response.md
 docs/TestAutomationRequest.md
+docs/TestCustomEndpoint200Response.md
 docs/TestWebhookRequest.md
 docs/ThreadsPlatformData.md
 docs/TikTokAdsPlatformData.md
@@ -5276,6 +5279,8 @@ lib/zernio-sdk/models/connect_chargebee_credentials200_response.rb
 lib/zernio-sdk/models/connect_chargebee_credentials_request.rb
 lib/zernio-sdk/models/connect_custom_domain.rb
 lib/zernio-sdk/models/connect_custom_domain_records_inner.rb
+lib/zernio-sdk/models/connect_custom_endpoint_credentials200_response.rb
+lib/zernio-sdk/models/connect_custom_endpoint_credentials_request.rb
 lib/zernio-sdk/models/connect_discord_channel_request.rb
 lib/zernio-sdk/models/connect_handoff.rb
 lib/zernio-sdk/models/connect_handoff_accounts_inner.rb
@@ -8050,6 +8055,7 @@ lib/zernio-sdk/models/targeting_spec_excluded_locations_cities_inner.rb
 lib/zernio-sdk/models/telegram_platform_data.rb
 lib/zernio-sdk/models/test_automation200_response.rb
 lib/zernio-sdk/models/test_automation_request.rb
+lib/zernio-sdk/models/test_custom_endpoint200_response.rb
 lib/zernio-sdk/models/test_webhook_request.rb
 lib/zernio-sdk/models/threads_platform_data.rb
 lib/zernio-sdk/models/tik_tok_ads_platform_data.rb
@@ -9701,6 +9707,8 @@ spec/models/connect_chargebee_credentials200_response_spec.rb
 spec/models/connect_chargebee_credentials_request_spec.rb
 spec/models/connect_custom_domain_records_inner_spec.rb
 spec/models/connect_custom_domain_spec.rb
+spec/models/connect_custom_endpoint_credentials200_response_spec.rb
+spec/models/connect_custom_endpoint_credentials_request_spec.rb
 spec/models/connect_discord_channel_request_spec.rb
 spec/models/connect_handoff_accounts_inner_spec.rb
 spec/models/connect_handoff_error_spec.rb
@@ -12475,6 +12483,7 @@ spec/models/targeting_spec_spec.rb
 spec/models/telegram_platform_data_spec.rb
 spec/models/test_automation200_response_spec.rb
 spec/models/test_automation_request_spec.rb
+spec/models/test_custom_endpoint200_response_spec.rb
 spec/models/test_webhook_request_spec.rb
 spec/models/threads_platform_data_spec.rb
 spec/models/tik_tok_ads_platform_data_spec.rb

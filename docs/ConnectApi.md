@@ -16,6 +16,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**connect_awin_credentials**](ConnectApi.md#connect_awin_credentials) | **POST** /v1/connect/awin/credentials | Connect an Awin advertiser |
 | [**connect_bluesky_credentials**](ConnectApi.md#connect_bluesky_credentials) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account |
 | [**connect_chargebee_credentials**](ConnectApi.md#connect_chargebee_credentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site |
+| [**connect_custom_endpoint_credentials**](ConnectApi.md#connect_custom_endpoint_credentials) | **POST** /v1/connect/custom-endpoint/credentials | Connect a custom endpoint |
 | [**connect_discord_channel**](ConnectApi.md#connect_discord_channel) | **POST** /v1/connect/discord | Connect a Discord channel |
 | [**connect_impact_credentials**](ConnectApi.md#connect_impact_credentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program |
 | [**connect_klaviyo_credentials**](ConnectApi.md#connect_klaviyo_credentials) | **POST** /v1/connect/klaviyo/credentials | Connect a Klaviyo account |
@@ -990,6 +991,75 @@ end
 ### Return type
 
 [**ConnectChargebeeCredentials200Response**](ConnectChargebeeCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_custom_endpoint_credentials
+
+> <ConnectCustomEndpointCredentials200Response> connect_custom_endpoint_credentials(connect_custom_endpoint_credentials_request)
+
+Connect a custom endpoint
+
+Connect your own HTTP endpoint as a conversions destination. It then works like any other destination: `GET /v1/ads/conversions/destinations` lists it, forwarding rules send to it with their filters, value rules, dedup and consent, and every send shows in the delivery log.  The `url` must use https, resolve to a public address (private, loopback, link-local and cloud metadata addresses are refused, on every request) and answer without redirecting: redirects are never followed.  Before saving, Zernio posts a test event (`test: true`) to the URL. Nothing is saved unless the endpoint answers it with a 2xx.  Every request is a JSON batch of up to 100 events:  - Signed the Standard Webhooks way: `webhook-id`, `webhook-timestamp` and `webhook-signature` (`v1,` and the base64 HMAC-SHA256 of `{webhook-id}.{webhook-timestamp}.{body}`, keyed with the signing secret). - Emails, phone numbers, external ids, names and addresses arrive SHA-256 hashed after Meta's and Google's normalization. - A 429, a 5xx or no answer is retried. A 2xx body `{\"rejected\":[{\"eventId\":\"...\",\"message\":\"...\"}]}` fails just those events.  One connection per URL in a profile: connecting the same URL again replaces its headers and keeps its signing secret, which the response returns again.  Requires the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_custom_endpoint_credentials_request = Zernio::ConnectCustomEndpointCredentialsRequest.new({url: 'url_example', profile_id: 'profile_id_example'}) # ConnectCustomEndpointCredentialsRequest | 
+
+begin
+  # Connect a custom endpoint
+  result = api_instance.connect_custom_endpoint_credentials(connect_custom_endpoint_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_custom_endpoint_credentials: #{e}"
+end
+```
+
+#### Using the connect_custom_endpoint_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectCustomEndpointCredentials200Response>, Integer, Hash)> connect_custom_endpoint_credentials_with_http_info(connect_custom_endpoint_credentials_request)
+
+```ruby
+begin
+  # Connect a custom endpoint
+  data, status_code, headers = api_instance.connect_custom_endpoint_credentials_with_http_info(connect_custom_endpoint_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectCustomEndpointCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_custom_endpoint_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_custom_endpoint_credentials_request** | [**ConnectCustomEndpointCredentialsRequest**](ConnectCustomEndpointCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectCustomEndpointCredentials200Response**](ConnectCustomEndpointCredentials200Response.md)
 
 ### Authorization
 
