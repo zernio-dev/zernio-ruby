@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **results** | **Hash&lt;String, Float&gt;** | Only with &#x60;results&#x3D;true&#x60;. The values you sent for this campaign over the range, plus each formula they allow, by metric key. A metric with no value is absent. | [optional] |
+| **result_states** | **Hash&lt;String, String&gt;** | Only with &#x60;results&#x3D;true&#x60;, on a Google campaign. Why a formula that reads Google Ads per-conversion-action values has no value in &#x60;results&#x60;, by metric key:  - &#x60;loading&#x60;: those values are still syncing for the range. They usually land within minutes of saving the formula. - &#x60;before_history&#x60;: the range starts more than 90 days ago, and those values are not stored for it.  | [optional] |
 | **platform_campaign_id** | **String** |  | [optional] |
 | **platform** | **String** |  | [optional] |
 | **campaign_name** | **String** |  | [optional] |
@@ -46,6 +47,7 @@ require 'zernio-sdk'
 
 instance = Zernio::AdTreeCampaign.new(
   results: {revenue&#x3D;7800, sales&#x3D;4, cac_percent&#x3D;31.2, cost_per_sale&#x3D;608.5},
+  result_states: {signup_roas&#x3D;loading},
   platform_campaign_id: null,
   platform: null,
   campaign_name: null,
