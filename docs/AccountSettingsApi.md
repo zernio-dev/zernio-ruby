@@ -11,6 +11,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**delete_messenger_ice_breakers**](AccountSettingsApi.md#delete_messenger_ice_breakers) | **DELETE** /v1/accounts/{accountId}/messenger-ice-breakers | Delete FB ice breakers |
 | [**delete_messenger_menu**](AccountSettingsApi.md#delete_messenger_menu) | **DELETE** /v1/accounts/{accountId}/messenger-menu | Delete persistent menu |
 | [**delete_telegram_commands**](AccountSettingsApi.md#delete_telegram_commands) | **DELETE** /v1/accounts/{accountId}/telegram-commands | Delete TG bot commands |
+| [**get_facebook_page_images**](AccountSettingsApi.md#get_facebook_page_images) | **GET** /v1/accounts/{accountId}/facebook-page-images | Get a Facebook Page&#39;s profile picture and cover |
 | [**get_facebook_page_info**](AccountSettingsApi.md#get_facebook_page_info) | **GET** /v1/accounts/{accountId}/facebook-page-info | Get a Facebook Page&#39;s public info |
 | [**get_instagram_ice_breakers**](AccountSettingsApi.md#get_instagram_ice_breakers) | **GET** /v1/accounts/{accountId}/instagram-ice-breakers | Get IG ice breakers |
 | [**get_messenger_get_started**](AccountSettingsApi.md#get_messenger_get_started) | **GET** /v1/accounts/{accountId}/messenger-get-started | Get FB Get Started button |
@@ -28,6 +29,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**set_messenger_menu**](AccountSettingsApi.md#set_messenger_menu) | **PUT** /v1/accounts/{accountId}/messenger-menu | Set persistent menu |
 | [**set_telegram_commands**](AccountSettingsApi.md#set_telegram_commands) | **PUT** /v1/accounts/{accountId}/telegram-commands | Set TG bot commands |
 | [**unblock_facebook_user**](AccountSettingsApi.md#unblock_facebook_user) | **DELETE** /v1/accounts/{accountId}/facebook-blocked-users | Unblock a person on a Facebook Page |
+| [**update_facebook_page_images**](AccountSettingsApi.md#update_facebook_page_images) | **PATCH** /v1/accounts/{accountId}/facebook-page-images | Set a Facebook Page&#39;s profile picture or cover |
 | [**update_facebook_page_info**](AccountSettingsApi.md#update_facebook_page_info) | **PATCH** /v1/accounts/{accountId}/facebook-page-info | Update a Facebook Page&#39;s public info |
 
 
@@ -502,6 +504,75 @@ end
 ### Return type
 
 nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_facebook_page_images
+
+> <FacebookPageImages> get_facebook_page_images(account_id)
+
+Get a Facebook Page's profile picture and cover
+
+Returns the profile picture and cover photo of the Page selected on a `facebook` account, as Meta returns them from the Page node. Image URLs are temporary Facebook CDN links. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountSettingsApi.new
+account_id = 'account_id_example' # String | The ID of a connected Facebook account.
+
+begin
+  # Get a Facebook Page's profile picture and cover
+  result = api_instance.get_facebook_page_images(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountSettingsApi->get_facebook_page_images: #{e}"
+end
+```
+
+#### Using the get_facebook_page_images_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<FacebookPageImages>, Integer, Hash)> get_facebook_page_images_with_http_info(account_id)
+
+```ruby
+begin
+  # Get a Facebook Page's profile picture and cover
+  data, status_code, headers = api_instance.get_facebook_page_images_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <FacebookPageImages>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountSettingsApi->get_facebook_page_images_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ID of a connected Facebook account. |  |
+
+### Return type
+
+[**FacebookPageImages**](FacebookPageImages.md)
 
 ### Authorization
 
@@ -1710,6 +1781,77 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## update_facebook_page_images
+
+> <FacebookPageImages> update_facebook_page_images(account_id, update_facebook_page_images_request)
+
+Set a Facebook Page's profile picture or cover
+
+Sets the profile picture, the cover photo, or both, of the Page selected on a `facebook` account from public image URLs that Meta downloads. The cover is uploaded as an unpublished Page photo, then set as the cover.  Returns the images read back from Meta. The picture is set first, so a refused cover leaves the new picture in place. Meta refusals come back as `platform_api_error`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AccountSettingsApi.new
+account_id = 'account_id_example' # String | The ID of a connected Facebook account.
+update_facebook_page_images_request = Zernio::UpdateFacebookPageImagesRequest.new # UpdateFacebookPageImagesRequest | 
+
+begin
+  # Set a Facebook Page's profile picture or cover
+  result = api_instance.update_facebook_page_images(account_id, update_facebook_page_images_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountSettingsApi->update_facebook_page_images: #{e}"
+end
+```
+
+#### Using the update_facebook_page_images_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<FacebookPageImages>, Integer, Hash)> update_facebook_page_images_with_http_info(account_id, update_facebook_page_images_request)
+
+```ruby
+begin
+  # Set a Facebook Page's profile picture or cover
+  data, status_code, headers = api_instance.update_facebook_page_images_with_http_info(account_id, update_facebook_page_images_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <FacebookPageImages>
+rescue Zernio::ApiError => e
+  puts "Error when calling AccountSettingsApi->update_facebook_page_images_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ID of a connected Facebook account. |  |
+| **update_facebook_page_images_request** | [**UpdateFacebookPageImagesRequest**](UpdateFacebookPageImagesRequest.md) |  |  |
+
+### Return type
+
+[**FacebookPageImages**](FacebookPageImages.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

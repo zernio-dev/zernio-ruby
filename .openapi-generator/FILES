@@ -1502,6 +1502,7 @@ docs/FacebookAlbum.md
 docs/FacebookBlockedUser.md
 docs/FacebookBlockedUserRef.md
 docs/FacebookOrInstagramPost.md
+docs/FacebookPageImages.md
 docs/FacebookPageInfo.md
 docs/FacebookPlatformData.md
 docs/FacebookPlatformDataFailedCollaboratorsInner.md
@@ -3831,6 +3832,7 @@ docs/UpdateEmailDraftRequest.md
 docs/UpdateEmailSignatureRequest.md
 docs/UpdateEmailThread200Response.md
 docs/UpdateFacebookPage200Response.md
+docs/UpdateFacebookPageImagesRequest.md
 docs/UpdateFacebookPageInfoRequest.md
 docs/UpdateFacebookPageRequest.md
 docs/UpdateFileRequest.md
@@ -5977,6 +5979,7 @@ lib/zernio-sdk/models/facebook_album.rb
 lib/zernio-sdk/models/facebook_blocked_user.rb
 lib/zernio-sdk/models/facebook_blocked_user_ref.rb
 lib/zernio-sdk/models/facebook_or_instagram_post.rb
+lib/zernio-sdk/models/facebook_page_images.rb
 lib/zernio-sdk/models/facebook_page_info.rb
 lib/zernio-sdk/models/facebook_platform_data.rb
 lib/zernio-sdk/models/facebook_platform_data_failed_collaborators_inner.rb
@@ -8265,6 +8268,7 @@ lib/zernio-sdk/models/update_email_draft_request.rb
 lib/zernio-sdk/models/update_email_signature_request.rb
 lib/zernio-sdk/models/update_email_thread200_response.rb
 lib/zernio-sdk/models/update_facebook_page200_response.rb
+lib/zernio-sdk/models/update_facebook_page_images_request.rb
 lib/zernio-sdk/models/update_facebook_page_info_request.rb
 lib/zernio-sdk/models/update_facebook_page_request.rb
 lib/zernio-sdk/models/update_file_request.rb
@@ -10390,6 +10394,7 @@ spec/models/facebook_album_spec.rb
 spec/models/facebook_blocked_user_ref_spec.rb
 spec/models/facebook_blocked_user_spec.rb
 spec/models/facebook_or_instagram_post_spec.rb
+spec/models/facebook_page_images_spec.rb
 spec/models/facebook_page_info_spec.rb
 spec/models/facebook_platform_data_failed_collaborators_inner_spec.rb
 spec/models/facebook_platform_data_spec.rb
@@ -12678,6 +12683,7 @@ spec/models/update_email_draft_request_spec.rb
 spec/models/update_email_signature_request_spec.rb
 spec/models/update_email_thread200_response_spec.rb
 spec/models/update_facebook_page200_response_spec.rb
+spec/models/update_facebook_page_images_request_spec.rb
 spec/models/update_facebook_page_info_request_spec.rb
 spec/models/update_facebook_page_request_spec.rb
 spec/models/update_file_request_spec.rb
