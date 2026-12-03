@@ -2177,6 +2177,7 @@ docs/GoogleAssetGroupAssetUnlink.md
 docs/GoogleAssetUpdate.md
 docs/GoogleAssetUpdateSitelinkAsset.md
 docs/GoogleBiddableGoalInput.md
+docs/GoogleBusinessAssetReview.md
 docs/GoogleBusinessPlatformData.md
 docs/GoogleBusinessPlatformDataCallToAction.md
 docs/GoogleBusinessPlatformDataEvent.md
@@ -2521,6 +2522,8 @@ docs/ListCalendars200Response.md
 docs/ListCalls200Response.md
 docs/ListCalls200ResponseCallsInner.md
 docs/ListCampaignAssets200Response.md
+docs/ListCampaignAssets200ResponseBusinessLogosInner.md
+docs/ListCampaignAssets200ResponseBusinessNamesInner.md
 docs/ListCampaignAssets200ResponseCallAssetsInner.md
 docs/ListCampaignAssets200ResponseCalloutsInner.md
 docs/ListCampaignAssets200ResponseImagesInner.md
@@ -6647,6 +6650,7 @@ lib/zernio-sdk/models/google_asset_group_asset_unlink.rb
 lib/zernio-sdk/models/google_asset_update.rb
 lib/zernio-sdk/models/google_asset_update_sitelink_asset.rb
 lib/zernio-sdk/models/google_biddable_goal_input.rb
+lib/zernio-sdk/models/google_business_asset_review.rb
 lib/zernio-sdk/models/google_business_platform_data.rb
 lib/zernio-sdk/models/google_business_platform_data_call_to_action.rb
 lib/zernio-sdk/models/google_business_platform_data_event.rb
@@ -6984,6 +6988,8 @@ lib/zernio-sdk/models/list_calendars200_response.rb
 lib/zernio-sdk/models/list_calls200_response.rb
 lib/zernio-sdk/models/list_calls200_response_calls_inner.rb
 lib/zernio-sdk/models/list_campaign_assets200_response.rb
+lib/zernio-sdk/models/list_campaign_assets200_response_business_logos_inner.rb
+lib/zernio-sdk/models/list_campaign_assets200_response_business_names_inner.rb
 lib/zernio-sdk/models/list_campaign_assets200_response_call_assets_inner.rb
 lib/zernio-sdk/models/list_campaign_assets200_response_callouts_inner.rb
 lib/zernio-sdk/models/list_campaign_assets200_response_images_inner.rb
@@ -11065,6 +11071,7 @@ spec/models/google_asset_group_asset_unlink_spec.rb
 spec/models/google_asset_update_sitelink_asset_spec.rb
 spec/models/google_asset_update_spec.rb
 spec/models/google_biddable_goal_input_spec.rb
+spec/models/google_business_asset_review_spec.rb
 spec/models/google_business_platform_data_call_to_action_spec.rb
 spec/models/google_business_platform_data_event_schedule_end_date_spec.rb
 spec/models/google_business_platform_data_event_schedule_end_time_spec.rb
@@ -11401,6 +11408,8 @@ spec/models/list_calendar_events200_response_spec.rb
 spec/models/list_calendars200_response_spec.rb
 spec/models/list_calls200_response_calls_inner_spec.rb
 spec/models/list_calls200_response_spec.rb
+spec/models/list_campaign_assets200_response_business_logos_inner_spec.rb
+spec/models/list_campaign_assets200_response_business_names_inner_spec.rb
 spec/models/list_campaign_assets200_response_call_assets_inner_spec.rb
 spec/models/list_campaign_assets200_response_callouts_inner_spec.rb
 spec/models/list_campaign_assets200_response_images_inner_spec.rb

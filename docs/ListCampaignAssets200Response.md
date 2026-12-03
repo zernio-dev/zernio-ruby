@@ -10,6 +10,8 @@
 | **structured_snippets** | [**Array&lt;ListCampaignAssets200ResponseStructuredSnippetsInner&gt;**](ListCampaignAssets200ResponseStructuredSnippetsInner.md) |  | [optional] |
 | **call_assets** | [**Array&lt;ListCampaignAssets200ResponseCallAssetsInner&gt;**](ListCampaignAssets200ResponseCallAssetsInner.md) |  | [optional] |
 | **images** | [**Array&lt;ListCampaignAssets200ResponseImagesInner&gt;**](ListCampaignAssets200ResponseImagesInner.md) |  | [optional] |
+| **business_names** | [**Array&lt;ListCampaignAssets200ResponseBusinessNamesInner&gt;**](ListCampaignAssets200ResponseBusinessNamesInner.md) | The campaign&#39;s business name (Search), with its approval. Usually one. | [optional] |
+| **business_logos** | [**Array&lt;ListCampaignAssets200ResponseBusinessLogosInner&gt;**](ListCampaignAssets200ResponseBusinessLogosInner.md) | The campaign&#39;s business logo (Search), with its approval. Usually one. | [optional] |
 | **cached_at** | **Time** | Time of the cached Google read. Null when no cache was used. | [optional] |
 | **stale** | **Boolean** | True when exhausted quota required returning the last successful read. | [optional] |
 
@@ -25,6 +27,8 @@ instance = Zernio::ListCampaignAssets200Response.new(
   structured_snippets: null,
   call_assets: null,
   images: null,
+  business_names: null,
+  business_logos: null,
   cached_at: null,
   stale: null
 )
