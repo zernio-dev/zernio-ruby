@@ -222,7 +222,7 @@ end
 
 ## attach_ad_group_assets
 
-> <AttachAdGroupAssets201Response> attach_ad_group_assets(ad_set_id, attach_campaign_assets_request)
+> <AttachAdGroupAssets201Response> attach_ad_group_assets(ad_set_id, attach_ad_group_assets_request)
 
 Attach ad-group assets
 
@@ -241,11 +241,11 @@ end
 
 api_instance = Zernio::AdCampaignsApi.new
 ad_set_id = 'ad_set_id_example' # String | Numeric Google platform id.
-attach_campaign_assets_request = Zernio::AttachCampaignAssetsRequest.new({account_id: 'account_id_example'}) # AttachCampaignAssetsRequest | 
+attach_ad_group_assets_request = Zernio::AttachAdGroupAssetsRequest.new({account_id: 'account_id_example'}) # AttachAdGroupAssetsRequest | 
 
 begin
   # Attach ad-group assets
-  result = api_instance.attach_ad_group_assets(ad_set_id, attach_campaign_assets_request)
+  result = api_instance.attach_ad_group_assets(ad_set_id, attach_ad_group_assets_request)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling AdCampaignsApi->attach_ad_group_assets: #{e}"
@@ -256,12 +256,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<AttachAdGroupAssets201Response>, Integer, Hash)> attach_ad_group_assets_with_http_info(ad_set_id, attach_campaign_assets_request)
+> <Array(<AttachAdGroupAssets201Response>, Integer, Hash)> attach_ad_group_assets_with_http_info(ad_set_id, attach_ad_group_assets_request)
 
 ```ruby
 begin
   # Attach ad-group assets
-  data, status_code, headers = api_instance.attach_ad_group_assets_with_http_info(ad_set_id, attach_campaign_assets_request)
+  data, status_code, headers = api_instance.attach_ad_group_assets_with_http_info(ad_set_id, attach_ad_group_assets_request)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <AttachAdGroupAssets201Response>
@@ -275,7 +275,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **ad_set_id** | **String** | Numeric Google platform id. |  |
-| **attach_campaign_assets_request** | [**AttachCampaignAssetsRequest**](AttachCampaignAssetsRequest.md) |  |  |
+| **attach_ad_group_assets_request** | [**AttachAdGroupAssetsRequest**](AttachAdGroupAssetsRequest.md) |  |  |
 
 ### Return type
 
@@ -297,7 +297,7 @@ end
 
 Attach campaign assets
 
-Adds sitelinks, callouts, structured snippets, call assets (phone numbers) and images to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical). 
+Adds sitelinks, callouts, structured snippets, call assets (phone numbers), images, and a Search campaign's business name and logo to a Google campaign in one step.  Creates and attaches sitelinks, callouts, structured snippets, call assets and image assets in one Google mutation. Google shows images only on accounts it deems eligible (account age, policy history, vertical).  `businessName` and `businessLogo` are attached after that as the campaign's `BUSINESS_NAME` and `BUSINESS_LOGO` assets, with the same checks as `POST /v1/ads/create`. Google may refuse them (advertiser verification, policy):  - When anything else in the request was attached, a refused one is listed in `warnings` (`business_name_not_attached:`, `business_logo_not_attached:`). - When nothing was attached, the request answers `422 invalid_field_value`. - Read their approval status with GET and remove them with DELETE on this path. 
 
 ### Examples
 
