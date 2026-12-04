@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **ads** | [**Array&lt;Ad&gt;**](Ad.md) |  | [optional] |
+| **ads** | [**Array&lt;AdWithIssues&gt;**](AdWithIssues.md) |  | [optional] |
 | **pagination** | [**Pagination**](Pagination.md) |  | [optional] |
 | **backfill_pending** | **Boolean** | Meta only. Present and true while historical data is being backfilled. | [optional] |
 
