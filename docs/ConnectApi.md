@@ -16,6 +16,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**connect_awin_credentials**](ConnectApi.md#connect_awin_credentials) | **POST** /v1/connect/awin/credentials | Connect an Awin advertiser |
 | [**connect_bluesky_credentials**](ConnectApi.md#connect_bluesky_credentials) | **POST** /v1/connect/bluesky/credentials | Connect Bluesky account |
 | [**connect_chargebee_credentials**](ConnectApi.md#connect_chargebee_credentials) | **POST** /v1/connect/chargebee/credentials | Connect a Chargebee site |
+| [**connect_criteo_ads_credentials**](ConnectApi.md#connect_criteo_ads_credentials) | **POST** /v1/connect/criteo-ads/credentials | Connect a Criteo partner |
 | [**connect_custom_endpoint_credentials**](ConnectApi.md#connect_custom_endpoint_credentials) | **POST** /v1/connect/custom-endpoint/credentials | Connect a custom endpoint |
 | [**connect_discord_channel**](ConnectApi.md#connect_discord_channel) | **POST** /v1/connect/discord | Connect a Discord channel |
 | [**connect_impact_credentials**](ConnectApi.md#connect_impact_credentials) | **POST** /v1/connect/impact/credentials | Connect an Impact program |
@@ -991,6 +992,75 @@ end
 ### Return type
 
 [**ConnectChargebeeCredentials200Response**](ConnectChargebeeCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_criteo_ads_credentials
+
+> <ConnectCriteoAdsCredentials200Response> connect_criteo_ads_credentials(connect_criteo_ads_credentials_request)
+
+Connect a Criteo partner
+
+Connect a Criteo partner by its partner id, the account your Criteo OneTag sets. Criteo's server-to-server website events endpoint takes no credential, so nothing secret is stored and nothing is checked with Criteo.  The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules). Each event needs the person's `email` (sent SHA-256 hashed), `ipAddress` and `sourceUrl`. `Purchase`, `AddToCart`, `InitiateCheckout`, `AddPaymentInfo`, `ViewContent` and `PageView` are sent as Criteo's events; any other name is refused.  Criteo does not dedupe a server event against the same event from the browser OneTag, so send each event one way only. Your Criteo representative may need to turn on server-to-server events for the partner.  Requires the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_criteo_ads_credentials_request = Zernio::ConnectCriteoAdsCredentialsRequest.new({criteo_partner_id: 'criteo_partner_id_example', profile_id: 'profile_id_example'}) # ConnectCriteoAdsCredentialsRequest | 
+
+begin
+  # Connect a Criteo partner
+  result = api_instance.connect_criteo_ads_credentials(connect_criteo_ads_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_criteo_ads_credentials: #{e}"
+end
+```
+
+#### Using the connect_criteo_ads_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectCriteoAdsCredentials200Response>, Integer, Hash)> connect_criteo_ads_credentials_with_http_info(connect_criteo_ads_credentials_request)
+
+```ruby
+begin
+  # Connect a Criteo partner
+  data, status_code, headers = api_instance.connect_criteo_ads_credentials_with_http_info(connect_criteo_ads_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectCriteoAdsCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_criteo_ads_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_criteo_ads_credentials_request** | [**ConnectCriteoAdsCredentialsRequest**](ConnectCriteoAdsCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectCriteoAdsCredentials200Response**](ConnectCriteoAdsCredentials200Response.md)
 
 ### Authorization
 
