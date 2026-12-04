@@ -7,7 +7,7 @@
 | **status** | **String** |  | [optional] |
 | **reason** | **String** |  | [optional] |
 | **message** | **String** |  | [optional] |
-| **detected_at** | **Time** | When Microsoft last answered that the login has no mailbox. | [optional] |
+| **detected_at** | **Time** | When the provider last answered that the mailbox is unavailable. | [optional] |
 
 ## Example
 
