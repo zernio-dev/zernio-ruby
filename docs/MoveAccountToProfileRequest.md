@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **profile_id** | **String** | Target profile ID (must be a valid ObjectId and owned by the same user as the account). |  |
+| **profile_id** | **String** | Target profile ID (must be a valid ObjectId and a profile of the same team as the account). |  |
 
 ## Example
 
