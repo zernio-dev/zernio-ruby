@@ -1,0 +1,60 @@
+# Zernio::ManagedAdsEnrollment
+
+## Properties
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **status** | **String** | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. |  |
+| **legal_name** | **String** |  |  |
+| **website** | **String** |  |  |
+| **industry** | **String** | One of the industry ids &#x60;POST /v1/ads/managed/enrollment&#x60; accepts. |  |
+| **vat_id** | **String** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. |  |
+| **country** | **String** | Two-letter country code. |  |
+| **currency** | **String** | Always &#x60;USD&#x60; for now. |  |
+| **contact_name** | **String** |  |  |
+| **contact_email** | **String** |  |  |
+| **contact_email_verified** | **Boolean** |  |  |
+| **contact_email_verification_sent_at** | **String** | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. |  |
+| **contact_email_verification_expires_at** | **String** | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. |  |
+| **contact_phone** | **String** |  |  |
+| **registered_address** | **String** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. |  |
+| **registration_document_uploaded** | **Boolean** | Whether the company registration document is on file. |  |
+| **representative_id_uploaded** | **Boolean** | Whether the photo ID of the business&#39;s authorized representative is on file. |  |
+| **fee_bps** | **Integer** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). |  |
+| **fee_accepted_at** | **Time** |  |  |
+| **decision_reason** | **String** | Why the application was rejected. Null otherwise. |  |
+| **decided_at** | **Time** |  |  |
+| **created_at** | **Time** |  |  |
+
+## Example
+
+```ruby
+require 'zernio-sdk'
+
+instance = Zernio::ManagedAdsEnrollment.new(
+  id: null,
+  status: null,
+  legal_name: null,
+  website: null,
+  industry: null,
+  vat_id: null,
+  country: null,
+  currency: null,
+  contact_name: null,
+  contact_email: null,
+  contact_email_verified: null,
+  contact_email_verification_sent_at: null,
+  contact_email_verification_expires_at: null,
+  contact_phone: null,
+  registered_address: null,
+  registration_document_uploaded: null,
+  representative_id_uploaded: null,
+  fee_bps: null,
+  fee_accepted_at: null,
+  decision_reason: null,
+  decided_at: null,
+  created_at: null
+)
+```
+

@@ -8,35 +8,54 @@ All URIs are relative to *https://zernio.com/api*
 | [**add_account_callouts**](AdAccountsApi.md#add_account_callouts) | **POST** /v1/ads/accounts/callouts | Add account callouts |
 | [**add_account_sitelinks**](AdAccountsApi.md#add_account_sitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks |
 | [**add_account_structured_snippets**](AdAccountsApi.md#add_account_structured_snippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets |
+| [**ask_managed_ads_owner**](AdAccountsApi.md#ask_managed_ads_owner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application |
 | [**assign_ad_account_user**](AdAccountsApi.md#assign_ad_account_user) | **POST** /v1/ads/accounts/users | Assign a user to an ad account |
 | [**assign_page_user**](AdAccountsApi.md#assign_page_user) | **POST** /v1/ads/page-users | Assign a user to a Page |
 | [**attach_ad_label**](AdAccountsApi.md#attach_ad_label) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
+| [**change_managed_ads_contact_email**](AdAccountsApi.md#change_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
+| [**check_managed_ad_account_page**](AdAccountsApi.md#check_managed_ad_account_page) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
+| [**check_managed_merchant_center**](AdAccountsApi.md#check_managed_merchant_center) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
+| [**close_managed_ad_account**](AdAccountsApi.md#close_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
+| [**connect_managed_ad_account_page**](AdAccountsApi.md#connect_managed_ad_account_page) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Connect a Page to a Meta ad account by Zernio |
 | [**create_ad_account**](AdAccountsApi.md#create_ad_account) | **POST** /v1/ads/accounts | Create ad account |
 | [**create_ad_label**](AdAccountsApi.md#create_ad_label) | **POST** /v1/ads/labels | Create a Google Ads label |
 | [**create_ad_negative_keyword_list**](AdAccountsApi.md#create_ad_negative_keyword_list) | **POST** /v1/ads/accounts/negative-keyword-lists | Create a negative keyword list |
 | [**create_custom_conversion**](AdAccountsApi.md#create_custom_conversion) | **POST** /v1/accounts/{accountId}/custom-conversions | Create custom conversion |
 | [**create_high_demand_period**](AdAccountsApi.md#create_high_demand_period) | **POST** /v1/ads/high-demand-periods | Schedule a budget increase |
+| [**create_managed_ad_account_page_portfolio**](AdAccountsApi.md#create_managed_ad_account_page_portfolio) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/portfolio | Create a business portfolio for the Page |
+| [**create_managed_ads_document_upload**](AdAccountsApi.md#create_managed_ads_document_upload) | **POST** /v1/ads/managed/enrollment/document | Get an upload link for a verification document |
+| [**create_managed_ads_enrollment**](AdAccountsApi.md#create_managed_ads_enrollment) | **POST** /v1/ads/managed/enrollment | Apply for ad accounts by Zernio |
 | [**create_value_rule_set**](AdAccountsApi.md#create_value_rule_set) | **POST** /v1/ads/value-rule-sets | Create a value rule set |
+| [**create_zernio_managed_ad_account**](AdAccountsApi.md#create_zernio_managed_ad_account) | **POST** /v1/connect/{platform}/zernio-managed | Open an ad account by Zernio |
 | [**delete_ad_comment**](AdAccountsApi.md#delete_ad_comment) | **DELETE** /v1/ads/{adId}/comments/{commentId} | Delete an ad comment |
 | [**delete_ad_negative_keyword_list**](AdAccountsApi.md#delete_ad_negative_keyword_list) | **DELETE** /v1/ads/accounts/negative-keyword-lists/{listId} | Delete a negative keyword list |
 | [**delete_value_rule_set**](AdAccountsApi.md#delete_value_rule_set) | **DELETE** /v1/ads/value-rule-sets/{valueRuleSetId} | Delete a value rule set |
 | [**detach_ad_label**](AdAccountsApi.md#detach_ad_label) | **DELETE** /v1/ads/labels/{labelId}/assignments | Detach a Google Ads label |
+| [**dispute_managed_ad_review**](AdAccountsApi.md#dispute_managed_ad_review) | **POST** /v1/ads/managed/reviews/{adId}/dispute | Ask a person to review an ad |
 | [**edit_ad_negative_keyword_list_keywords**](AdAccountsApi.md#edit_ad_negative_keyword_list_keywords) | **PATCH** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Add or remove negative list keywords |
 | [**get_ad_account_billing**](AdAccountsApi.md#get_ad_account_billing) | **GET** /v1/ads/accounts/billing | Get ad account billing |
 | [**get_ad_account_finance**](AdAccountsApi.md#get_ad_account_finance) | **GET** /v1/ads/accounts/finance | Ad account finances |
 | [**get_ad_account_health**](AdAccountsApi.md#get_ad_account_health) | **GET** /v1/ads/accounts/health | Check an ad account before creating ads |
 | [**get_ad_account_hierarchy**](AdAccountsApi.md#get_ad_account_hierarchy) | **GET** /v1/ads/accounts/hierarchy | Get manager account hierarchy |
 | [**get_ad_account_live_entities**](AdAccountsApi.md#get_ad_account_live_entities) | **GET** /v1/ads/accounts/live | Read an ad account&#39;s campaigns and ad sets live |
+| [**get_ad_budget**](AdAccountsApi.md#get_ad_budget) | **GET** /v1/ads/budget | Get the ad budget of ad accounts by Zernio |
 | [**get_ad_comments**](AdAccountsApi.md#get_ad_comments) | **GET** /v1/ads/{adId}/comments | List comments on an ad |
 | [**get_ad_negative_keyword_list**](AdAccountsApi.md#get_ad_negative_keyword_list) | **GET** /v1/ads/accounts/negative-keyword-lists/{listId} | Get a negative keyword list |
+| [**get_ad_spend_statement**](AdAccountsApi.md#get_ad_spend_statement) | **GET** /v1/ads/spend-statement | Get the ad spend statement |
 | [**get_ads_activity_log**](AdAccountsApi.md#get_ads_activity_log) | **GET** /v1/ads/activity | Ad account change / audit log |
 | [**get_dsa_defaults**](AdAccountsApi.md#get_dsa_defaults) | **GET** /v1/ads/dsa-defaults | Get ad account DSA defaults |
 | [**get_dsa_recommendations**](AdAccountsApi.md#get_dsa_recommendations) | **GET** /v1/ads/dsa-recommendations | Get DSA recommendations |
 | [**get_ios_fourteen_campaign_limits**](AdAccountsApi.md#get_ios_fourteen_campaign_limits) | **GET** /v1/ads/ios-fourteen-campaign-limits | Get iOS 14 campaign limits |
+| [**get_managed_ad_account_page**](AdAccountsApi.md#get_managed_ad_account_page) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page | Get the Page step of a Meta ad account by Zernio |
+| [**get_managed_ads_capabilities**](AdAccountsApi.md#get_managed_ads_capabilities) | **GET** /v1/ads/managed/capabilities | What ad accounts by Zernio cannot run |
+| [**get_managed_ads_enrollment**](AdAccountsApi.md#get_managed_ads_enrollment) | **GET** /v1/ads/managed/enrollment | Get the application for ad accounts by Zernio |
+| [**get_managed_app_authorization**](AdAccountsApi.md#get_managed_app_authorization) | **GET** /v1/ads/managed/app-authorization | Check a Meta app&#39;s authorization of an ad account by Zernio |
+| [**get_managed_merchant_center**](AdAccountsApi.md#get_managed_merchant_center) | **GET** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Get the Merchant Center of a Google ad account by Zernio |
 | [**get_value_rule_set**](AdAccountsApi.md#get_value_rule_set) | **GET** /v1/ads/value-rule-sets/{valueRuleSetId} | Read a value rule set |
 | [**hide_ad_comment**](AdAccountsApi.md#hide_ad_comment) | **POST** /v1/ads/{adId}/comments/{commentId}/hide | Hide or unhide an ad comment |
 | [**invite_ad_account_to_manager**](AdAccountsApi.md#invite_ad_account_to_manager) | **POST** /v1/ads/accounts/manager-links | Invite a client account to a manager |
 | [**invite_ad_account_user**](AdAccountsApi.md#invite_ad_account_user) | **POST** /v1/ads/accounts/user-invitations | Invite a user to an ad account by email |
+| [**keep_managed_ad_account**](AdAccountsApi.md#keep_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/keep | Keep an unused ad account by Zernio |
 | [**list_account_call_assets**](AdAccountsApi.md#list_account_call_assets) | **GET** /v1/ads/accounts/call-assets | List account call assets |
 | [**list_account_callouts**](AdAccountsApi.md#list_account_callouts) | **GET** /v1/ads/accounts/callouts | List account callouts |
 | [**list_account_sitelinks**](AdAccountsApi.md#list_account_sitelinks) | **GET** /v1/ads/accounts/sitelinks | List account sitelinks |
@@ -54,11 +73,15 @@ All URIs are relative to *https://zernio.com/api*
 | [**list_advertisable_applications**](AdAccountsApi.md#list_advertisable_applications) | **GET** /v1/ads/advertisable-applications | List advertisable apps |
 | [**list_custom_conversions**](AdAccountsApi.md#list_custom_conversions) | **GET** /v1/accounts/{accountId}/custom-conversions | List custom conversions |
 | [**list_high_demand_periods**](AdAccountsApi.md#list_high_demand_periods) | **GET** /v1/ads/high-demand-periods | List high-demand periods |
+| [**list_managed_ad_reviews**](AdAccountsApi.md#list_managed_ad_reviews) | **GET** /v1/ads/managed/reviews | List the Zernio check of ads |
 | [**list_meta_business_users**](AdAccountsApi.md#list_meta_business_users) | **GET** /v1/ads/businesses/users | Business users |
 | [**list_meta_businesses**](AdAccountsApi.md#list_meta_businesses) | **GET** /v1/ads/businesses | Businesses list |
 | [**list_page_users**](AdAccountsApi.md#list_page_users) | **GET** /v1/ads/page-users | Page users of a business |
 | [**list_tik_tok_ad_pixels**](AdAccountsApi.md#list_tik_tok_ad_pixels) | **GET** /v1/ads/pixels | List TikTok ad pixels |
 | [**list_value_rule_sets**](AdAccountsApi.md#list_value_rule_sets) | **GET** /v1/ads/value-rule-sets | List value rule sets |
+| [**pause_managed_ad_account**](AdAccountsApi.md#pause_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/pause | Pause an ad account by Zernio |
+| [**prefill_managed_ads_enrollment**](AdAccountsApi.md#prefill_managed_ads_enrollment) | **POST** /v1/ads/managed/enrollment/prefill | Look up the business in a public registry |
+| [**recheck_managed_ad_review**](AdAccountsApi.md#recheck_managed_ad_review) | **POST** /v1/ads/managed/reviews/{adId}/recheck | Ask for a recheck of a paused ad |
 | [**remove_account_call_asset**](AdAccountsApi.md#remove_account_call_asset) | **DELETE** /v1/ads/accounts/call-assets | Remove account call asset |
 | [**remove_account_callout**](AdAccountsApi.md#remove_account_callout) | **DELETE** /v1/ads/accounts/callouts | Remove account callout |
 | [**remove_account_sitelink**](AdAccountsApi.md#remove_account_sitelink) | **DELETE** /v1/ads/accounts/sitelinks | Remove account sitelink |
@@ -68,8 +91,13 @@ All URIs are relative to *https://zernio.com/api*
 | [**remove_page_user**](AdAccountsApi.md#remove_page_user) | **DELETE** /v1/ads/page-users | Remove a user from a Page |
 | [**replace_ad_negative_keyword_list_keywords**](AdAccountsApi.md#replace_ad_negative_keyword_list_keywords) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords |
 | [**reply_to_ad_comment**](AdAccountsApi.md#reply_to_ad_comment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
+| [**resend_managed_ads_verification**](AdAccountsApi.md#resend_managed_ads_verification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
+| [**resume_managed_ad_account**](AdAccountsApi.md#resume_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
 | [**revoke_ad_account_user_invitation**](AdAccountsApi.md#revoke_ad_account_user_invitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
+| [**set_managed_ad_account_monthly_cap**](AdAccountsApi.md#set_managed_ad_account_monthly_cap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio |
 | [**set_up_ad_account_billing**](AdAccountsApi.md#set_up_ad_account_billing) | **POST** /v1/ads/accounts/billing | Set up ad account billing (monthly invoicing) |
+| [**start_managed_merchant_center**](AdAccountsApi.md#start_managed_merchant_center) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center | Set up Merchant Center for a Google ad account by Zernio |
+| [**stop_managed_ad_account_spend**](AdAccountsApi.md#stop_managed_ad_account_spend) | **POST** /v1/ads/accounts/{accountId}/stop-spend | Stop all ad spend on an ad account by Zernio |
 | [**update_account_call_assets**](AdAccountsApi.md#update_account_call_assets) | **PUT** /v1/ads/accounts/call-assets | Update account call assets |
 | [**update_account_callouts**](AdAccountsApi.md#update_account_callouts) | **PUT** /v1/ads/accounts/callouts | Update account callouts |
 | [**update_account_sitelinks**](AdAccountsApi.md#update_account_sitelinks) | **PUT** /v1/ads/accounts/sitelinks | Update account sitelinks |
@@ -78,7 +106,9 @@ All URIs are relative to *https://zernio.com/api*
 | [**update_ad_account_manager_link**](AdAccountsApi.md#update_ad_account_manager_link) | **PATCH** /v1/ads/accounts/manager-links | Accept, decline, cancel or end a manager link |
 | [**update_ad_label**](AdAccountsApi.md#update_ad_label) | **PATCH** /v1/ads/labels/{labelId} | Update a Google Ads label |
 | [**update_ad_negative_keyword_list**](AdAccountsApi.md#update_ad_negative_keyword_list) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list |
+| [**update_managed_ads_enrollment**](AdAccountsApi.md#update_managed_ads_enrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application |
 | [**update_value_rule_set**](AdAccountsApi.md#update_value_rule_set) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
+| [**verify_managed_ads_contact_email**](AdAccountsApi.md#verify_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
 | [**withdraw_ad_account_user_invitation_approval**](AdAccountsApi.md#withdraw_ad_account_user_invitation_approval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 
 
@@ -358,6 +388,72 @@ end
 - **Accept**: application/json
 
 
+## ask_managed_ads_owner
+
+> <AskManagedAdsOwner200Response> ask_managed_ads_owner
+
+Ask an owner to finish the application
+
+Emails the workspace's owner and billing admins a link to finish the application for ad accounts by Zernio, which needs someone who manages billing. Any member may ask (not with a profile-scoped key). `asked` is the number of emails sent; a person asked in the last day is skipped.  ### Errors  - 409 `invalid_resource_state`: the application is already submitted or approved, or nobody else could be asked (you manage billing, so finish it yourself). - 429 `rate_limited`: once an hour per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+
+begin
+  # Ask an owner to finish the application
+  result = api_instance.ask_managed_ads_owner
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->ask_managed_ads_owner: #{e}"
+end
+```
+
+#### Using the ask_managed_ads_owner_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AskManagedAdsOwner200Response>, Integer, Hash)> ask_managed_ads_owner_with_http_info
+
+```ruby
+begin
+  # Ask an owner to finish the application
+  data, status_code, headers = api_instance.ask_managed_ads_owner_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AskManagedAdsOwner200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->ask_managed_ads_owner_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**AskManagedAdsOwner200Response**](AskManagedAdsOwner200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## assign_ad_account_user
 
 > <AssignAdAccountUser201Response> assign_ad_account_user(assign_ad_account_user_request)
@@ -556,6 +652,361 @@ end
 ### Return type
 
 [**AttachAdLabel200Response**](AttachAdLabel200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## change_managed_ads_contact_email
+
+> <UpdateManagedAdsEnrollment200Response> change_managed_ads_contact_email(change_managed_ads_contact_email_request)
+
+Change the application's contact email
+
+Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website's domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 `invalid_field_value` on `contactEmail`: not on the website's domain, or already the contact email (ask for a new code instead). - 409 `invalid_resource_state`: the application is not waiting for its email to be confirmed. - 429 `rate_limited`: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+change_managed_ads_contact_email_request = Zernio::ChangeManagedAdsContactEmailRequest.new({contact_email: 'contact_email_example'}) # ChangeManagedAdsContactEmailRequest | 
+
+begin
+  # Change the application's contact email
+  result = api_instance.change_managed_ads_contact_email(change_managed_ads_contact_email_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->change_managed_ads_contact_email: #{e}"
+end
+```
+
+#### Using the change_managed_ads_contact_email_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> change_managed_ads_contact_email_with_http_info(change_managed_ads_contact_email_request)
+
+```ruby
+begin
+  # Change the application's contact email
+  data, status_code, headers = api_instance.change_managed_ads_contact_email_with_http_info(change_managed_ads_contact_email_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateManagedAdsEnrollment200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->change_managed_ads_contact_email_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **change_managed_ads_contact_email_request** | [**ChangeManagedAdsContactEmailRequest**](ChangeManagedAdsContactEmailRequest.md) |  |  |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## check_managed_ad_account_page
+
+> <ConnectManagedAdAccountPage200Response> check_managed_ad_account_page(platform, managed_ad_account_id)
+
+Re-check the Page step now
+
+Runs a pending Page share again now, after a Facebook reconnect or an approval in Business Settings, instead of waiting for the 15-minute re-check.  - 429 `rate_limited`: Zernio checked this Page a moment ago. Try again in a minute.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'metaads' # String | 
+managed_ad_account_id = 'managed_ad_account_id_example' # String | The ad account by Zernio's id.
+
+begin
+  # Re-check the Page step now
+  result = api_instance.check_managed_ad_account_page(platform, managed_ad_account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->check_managed_ad_account_page: #{e}"
+end
+```
+
+#### Using the check_managed_ad_account_page_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectManagedAdAccountPage200Response>, Integer, Hash)> check_managed_ad_account_page_with_http_info(platform, managed_ad_account_id)
+
+```ruby
+begin
+  # Re-check the Page step now
+  data, status_code, headers = api_instance.check_managed_ad_account_page_with_http_info(platform, managed_ad_account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectManagedAdAccountPage200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->check_managed_ad_account_page_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **managed_ad_account_id** | **String** | The ad account by Zernio&#39;s id. |  |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## check_managed_merchant_center
+
+> <StartManagedMerchantCenter200Response> check_managed_merchant_center(platform, managed_ad_account_id)
+
+Check the Merchant Center website now
+
+Checks the website now, after you added the meta tag or the DNS record, and finishes the Merchant Center setup as far as it can: verify, claim, product source, link to the ad account. `lastError` says what stopped it.  - 404 `resource_not_found`: the Merchant Center was not started yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'googleads' # String | 
+managed_ad_account_id = 'managed_ad_account_id_example' # String | The ad account by Zernio's id.
+
+begin
+  # Check the Merchant Center website now
+  result = api_instance.check_managed_merchant_center(platform, managed_ad_account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->check_managed_merchant_center: #{e}"
+end
+```
+
+#### Using the check_managed_merchant_center_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<StartManagedMerchantCenter200Response>, Integer, Hash)> check_managed_merchant_center_with_http_info(platform, managed_ad_account_id)
+
+```ruby
+begin
+  # Check the Merchant Center website now
+  data, status_code, headers = api_instance.check_managed_merchant_center_with_http_info(platform, managed_ad_account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <StartManagedMerchantCenter200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->check_managed_merchant_center_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **managed_ad_account_id** | **String** | The ad account by Zernio&#39;s id. |  |
+
+### Return type
+
+[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## close_managed_ad_account
+
+> <SetManagedAdAccountMonthlyCap200Response> close_managed_ad_account(account_id)
+
+Close an ad account by Zernio
+
+Closes an ad account by Zernio: ads stop now, spend the network reports late is charged for about 72 hours (`state: settling`, `settlesAt`), then the account closes. Unspent money stays in your balance. Repeating it answers the account as it stands.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is still being created. Close it once it is open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | The ads account id of the ad account by Zernio.
+
+begin
+  # Close an ad account by Zernio
+  result = api_instance.close_managed_ad_account(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->close_managed_ad_account: #{e}"
+end
+```
+
+#### Using the close_managed_ad_account_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetManagedAdAccountMonthlyCap200Response>, Integer, Hash)> close_managed_ad_account_with_http_info(account_id)
+
+```ruby
+begin
+  # Close an ad account by Zernio
+  data, status_code, headers = api_instance.close_managed_ad_account_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetManagedAdAccountMonthlyCap200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->close_managed_ad_account_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## connect_managed_ad_account_page
+
+> <ConnectManagedAdAccountPage200Response> connect_managed_ad_account_page(platform, managed_ad_account_id, opts)
+
+Connect a Page to a Meta ad account by Zernio
+
+Shares your Facebook Page with Zernio's business portfolio through your own Facebook connection, so the account's ads can run as it.  `approved` at once when Meta allows it; otherwise `pending` with the one step left in `nextAction`. Zernio re-checks a pending share every 15 minutes. `pageId` defaults to the profile's only connected Page.  ### Errors  - 400 `missing_required_field` on `pageId`: more than one Page is connected; name one. - 409 `invalid_resource_state`: the account is still opening or no longer delivers, it already runs ads as another Page or was opened for one (`endAdvertiserId`), or Zernio asked for another Page less than a day ago. - 422 `linked_account_required`: the Page is not connected (Facebook, or Instagram through Facebook Login) on the account's profile. `details.candidates` lists the Pages that are.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'metaads' # String | 
+managed_ad_account_id = 'managed_ad_account_id_example' # String | The ad account by Zernio's id.
+opts = {
+  connect_managed_ad_account_page_request: Zernio::ConnectManagedAdAccountPageRequest.new # ConnectManagedAdAccountPageRequest | 
+}
+
+begin
+  # Connect a Page to a Meta ad account by Zernio
+  result = api_instance.connect_managed_ad_account_page(platform, managed_ad_account_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->connect_managed_ad_account_page: #{e}"
+end
+```
+
+#### Using the connect_managed_ad_account_page_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectManagedAdAccountPage200Response>, Integer, Hash)> connect_managed_ad_account_page_with_http_info(platform, managed_ad_account_id, opts)
+
+```ruby
+begin
+  # Connect a Page to a Meta ad account by Zernio
+  data, status_code, headers = api_instance.connect_managed_ad_account_page_with_http_info(platform, managed_ad_account_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectManagedAdAccountPage200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->connect_managed_ad_account_page_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **managed_ad_account_id** | **String** | The ad account by Zernio&#39;s id. |  |
+| **connect_managed_ad_account_page_request** | [**ConnectManagedAdAccountPageRequest**](ConnectManagedAdAccountPageRequest.md) |  | [optional] |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
 
 ### Authorization
 
@@ -922,6 +1373,217 @@ end
 - **Accept**: application/json
 
 
+## create_managed_ad_account_page_portfolio
+
+> <ConnectManagedAdAccountPage200Response> create_managed_ad_account_page_portfolio(platform, managed_ad_account_id, create_managed_ad_account_page_portfolio_request)
+
+Create a business portfolio for the Page
+
+For a Page outside any business portfolio (`nextAction.type: create_business_portfolio`): Zernio creates a portfolio with your own Facebook connection, named after the Page unless `name` says otherwise, adds the Page to it and shares it. Meta keeps the portfolio permanently, so send `consent: true` only after the person agreed to `nextAction.consent`.  - 409 `invalid_resource_state`: the Page is not waiting for a business portfolio, your Facebook connection lacks the `business_management` permission (reconnect it), or you do not have full control of the Page.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'metaads' # String | 
+managed_ad_account_id = 'managed_ad_account_id_example' # String | The ad account by Zernio's id.
+create_managed_ad_account_page_portfolio_request = Zernio::CreateManagedAdAccountPagePortfolioRequest.new({consent: false}) # CreateManagedAdAccountPagePortfolioRequest | 
+
+begin
+  # Create a business portfolio for the Page
+  result = api_instance.create_managed_ad_account_page_portfolio(platform, managed_ad_account_id, create_managed_ad_account_page_portfolio_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_managed_ad_account_page_portfolio: #{e}"
+end
+```
+
+#### Using the create_managed_ad_account_page_portfolio_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectManagedAdAccountPage200Response>, Integer, Hash)> create_managed_ad_account_page_portfolio_with_http_info(platform, managed_ad_account_id, create_managed_ad_account_page_portfolio_request)
+
+```ruby
+begin
+  # Create a business portfolio for the Page
+  data, status_code, headers = api_instance.create_managed_ad_account_page_portfolio_with_http_info(platform, managed_ad_account_id, create_managed_ad_account_page_portfolio_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectManagedAdAccountPage200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_managed_ad_account_page_portfolio_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **managed_ad_account_id** | **String** | The ad account by Zernio&#39;s id. |  |
+| **create_managed_ad_account_page_portfolio_request** | [**CreateManagedAdAccountPagePortfolioRequest**](CreateManagedAdAccountPagePortfolioRequest.md) |  |  |
+
+### Return type
+
+[**ConnectManagedAdAccountPage200Response**](ConnectManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_managed_ads_document_upload
+
+> <CreateManagedAdsDocumentUpload201Response> create_managed_ads_document_upload(create_managed_ads_document_upload_request)
+
+Get an upload link for a verification document
+
+A 15-minute upload link for a document Google's advertiser verification asks for (a `googleVerifications` entry is `documents_needed`): the representative's photo ID or the company registration document, as a PDF, JPEG or PNG of up to 10 MB.  PUT the file to `uploadUrl` with exactly `contentType`, then send `documentKey` as `representativeIdDocumentKey` or `registrationDocumentKey` to `PATCH /v1/ads/managed/enrollment`. Only Zernio staff can read the file. An upload never attached expires after 7 days.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+create_managed_ads_document_upload_request = Zernio::CreateManagedAdsDocumentUploadRequest.new({content_type: 'application/pdf'}) # CreateManagedAdsDocumentUploadRequest | 
+
+begin
+  # Get an upload link for a verification document
+  result = api_instance.create_managed_ads_document_upload(create_managed_ads_document_upload_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_managed_ads_document_upload: #{e}"
+end
+```
+
+#### Using the create_managed_ads_document_upload_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateManagedAdsDocumentUpload201Response>, Integer, Hash)> create_managed_ads_document_upload_with_http_info(create_managed_ads_document_upload_request)
+
+```ruby
+begin
+  # Get an upload link for a verification document
+  data, status_code, headers = api_instance.create_managed_ads_document_upload_with_http_info(create_managed_ads_document_upload_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateManagedAdsDocumentUpload201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_managed_ads_document_upload_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_managed_ads_document_upload_request** | [**CreateManagedAdsDocumentUploadRequest**](CreateManagedAdsDocumentUploadRequest.md) |  |  |
+
+### Return type
+
+[**CreateManagedAdsDocumentUpload201Response**](CreateManagedAdsDocumentUpload201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_managed_ads_enrollment
+
+> <CreateManagedAdsEnrollment201Response> create_managed_ads_enrollment(create_managed_ads_enrollment_request)
+
+Apply for ad accounts by Zernio
+
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  ### Errors  - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state`: the workspace already applied or is approved. - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+create_managed_ads_enrollment_request = Zernio::CreateManagedAdsEnrollmentRequest.new({legal_name: 'legal_name_example', website: 'website_example', industry: 'ecommerce', vat_id: 'vat_id_example', country: 'country_example', contact_name: 'contact_name_example', contact_email: 'contact_email_example', accept_fee: false}) # CreateManagedAdsEnrollmentRequest | 
+
+begin
+  # Apply for ad accounts by Zernio
+  result = api_instance.create_managed_ads_enrollment(create_managed_ads_enrollment_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_managed_ads_enrollment: #{e}"
+end
+```
+
+#### Using the create_managed_ads_enrollment_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateManagedAdsEnrollment201Response>, Integer, Hash)> create_managed_ads_enrollment_with_http_info(create_managed_ads_enrollment_request)
+
+```ruby
+begin
+  # Apply for ad accounts by Zernio
+  data, status_code, headers = api_instance.create_managed_ads_enrollment_with_http_info(create_managed_ads_enrollment_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateManagedAdsEnrollment201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_managed_ads_enrollment_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_managed_ads_enrollment_request** | [**CreateManagedAdsEnrollmentRequest**](CreateManagedAdsEnrollmentRequest.md) |  |  |
+
+### Return type
+
+[**CreateManagedAdsEnrollment201Response**](CreateManagedAdsEnrollment201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_value_rule_set
 
 > <CreateValueRuleSet201Response> create_value_rule_set(create_value_rule_set_request)
@@ -980,6 +1642,81 @@ end
 ### Return type
 
 [**CreateValueRuleSet201Response**](CreateValueRuleSet201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## create_zernio_managed_ad_account
+
+> <OpenedManagedAdAccount> create_zernio_managed_ad_account(platform, create_zernio_managed_ad_account_request, opts)
+
+Open an ad account by Zernio
+
+\"Create an ad account with Zernio\": opens a Meta or Google ad account that Zernio owns and pays for, in the profile, funded from your balance. USD only. Every call opens another account: send an `Idempotency-Key` to retry one safely.  - 201 `state: open`: the account is open. `account.accountId` is the ads account id to use with the other ads endpoints. - 202 `state: requested`: it opens on its own. `waitingFor` says why: `enrollment` (the workspace's application, `POST /v1/ads/managed/enrollment`, is not approved yet), `capacity` (the network has no room yet) or `provisioning` (being created, usually minutes). Follow it with `GET /v1/ads/budget` until its `state` is `open`.  On Meta, ads run as one of your Facebook Pages shared with Zernio's portfolio: `account.pageConnection` is that step (see `POST /v1/connect/metaads/zernio-managed/{managedAdAccountId}/page`).  ### Errors  - 404: the profile is not found, or the network is not offered. - 409 `usage_billing_required`: the workspace pays per seat; ad accounts by Zernio are paid from the usage balance. - 409: the profile has no workspace yet, or the workspace has no billing set up.  Answers 404 unless ad accounts by Zernio are enabled for the profile's workspace and the network (`platform`) is offered. Needs an owner or billing admin of the profile's workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'metaads' # String | 
+create_zernio_managed_ad_account_request = Zernio::CreateZernioManagedAdAccountRequest.new({profile_id: 'profile_id_example', time_zone: 'time_zone_example', customer_legal_name: 'customer_legal_name_example'}) # CreateZernioManagedAdAccountRequest | 
+opts = {
+  idempotency_key: 'idempotency_key_example' # String | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago. 
+}
+
+begin
+  # Open an ad account by Zernio
+  result = api_instance.create_zernio_managed_ad_account(platform, create_zernio_managed_ad_account_request, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_zernio_managed_ad_account: #{e}"
+end
+```
+
+#### Using the create_zernio_managed_ad_account_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<OpenedManagedAdAccount>, Integer, Hash)> create_zernio_managed_ad_account_with_http_info(platform, create_zernio_managed_ad_account_request, opts)
+
+```ruby
+begin
+  # Open an ad account by Zernio
+  data, status_code, headers = api_instance.create_zernio_managed_ad_account_with_http_info(platform, create_zernio_managed_ad_account_request, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <OpenedManagedAdAccount>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->create_zernio_managed_ad_account_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **create_zernio_managed_ad_account_request** | [**CreateZernioManagedAdAccountRequest**](CreateZernioManagedAdAccountRequest.md) |  |  |
+| **idempotency_key** | **String** | Optional client-generated unique key (e.g. a UUID) that makes retries safe.  - Same key + same body: replays the original response. - Same key + different body: 422. - Key still processing: 409.  A request cut off mid-handler (e.g. by a function timeout) can leave its key in progress, answering 409 until the key expires after 24 hours.  On the Ads create, boost and duplicate endpoints, a same-body retry runs again once the cut-off request started more than 15 minutes ago.  | [optional] |
+
+### Return type
+
+[**OpenedManagedAdAccount**](OpenedManagedAdAccount.md)
 
 ### Authorization
 
@@ -1310,6 +2047,79 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## dispute_managed_ad_review
+
+> <DisputeManagedAdReview200Response> dispute_managed_ad_review(ad_id, opts)
+
+Ask a person to review an ad
+
+\"Ask a person to review\": once per ad that did not pass the Zernio check. Zernio checks it again, usually within 24 hours (`stage: staff_review`, `expectedBy`). Repeating it answers the review as it stands.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: only an ad that did not pass (`status: rejected`) can be reviewed again.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+ad_id = 'ad_id_example' # String | The Zernio ad id.
+opts = {
+  dispute_managed_ad_review_request: Zernio::DisputeManagedAdReviewRequest.new # DisputeManagedAdReviewRequest | 
+}
+
+begin
+  # Ask a person to review an ad
+  result = api_instance.dispute_managed_ad_review(ad_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->dispute_managed_ad_review: #{e}"
+end
+```
+
+#### Using the dispute_managed_ad_review_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DisputeManagedAdReview200Response>, Integer, Hash)> dispute_managed_ad_review_with_http_info(ad_id, opts)
+
+```ruby
+begin
+  # Ask a person to review an ad
+  data, status_code, headers = api_instance.dispute_managed_ad_review_with_http_info(ad_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DisputeManagedAdReview200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->dispute_managed_ad_review_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **ad_id** | **String** | The Zernio ad id. |  |
+| **dispute_managed_ad_review_request** | [**DisputeManagedAdReviewRequest**](DisputeManagedAdReviewRequest.md) |  | [optional] |
+
+### Return type
+
+[**DisputeManagedAdReview200Response**](DisputeManagedAdReview200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -1759,6 +2569,72 @@ end
 - **Accept**: application/json
 
 
+## get_ad_budget
+
+> <GetAdBudget200Response> get_ad_budget
+
+Get the ad budget of ad accounts by Zernio
+
+Your balance seen from ads: what ad accounts by Zernio spent today and this month, the Zernio fee, the days of spend the balance still covers, and each account with where it stands.  This is how to follow an account you opened with `POST /v1/connect/{platform}/zernio-managed`: poll it until the account's `state` is `open` (its `accountId` is then set), reading `waitingFor` and `message` while it is `requested`.  `accounts` lists only accounts in profiles you can see; the totals are the workspace's.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+
+begin
+  # Get the ad budget of ad accounts by Zernio
+  result = api_instance.get_ad_budget
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_ad_budget: #{e}"
+end
+```
+
+#### Using the get_ad_budget_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetAdBudget200Response>, Integer, Hash)> get_ad_budget_with_http_info
+
+```ruby
+begin
+  # Get the ad budget of ad accounts by Zernio
+  data, status_code, headers = api_instance.get_ad_budget_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetAdBudget200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_ad_budget_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetAdBudget200Response**](GetAdBudget200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_ad_comments
 
 > <GetAdComments200Response> get_ad_comments(ad_id, opts)
@@ -1908,6 +2784,81 @@ end
 ### Return type
 
 [**GetAdNegativeKeywordList200Response**](GetAdNegativeKeywordList200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_ad_spend_statement
+
+> <GetAdSpendStatement200Response> get_ad_spend_statement(from, to, opts)
+
+Get the ad spend statement
+
+What ad accounts by Zernio charged to your balance over `[from, to)`, media spend and the Zernio fee itemized apart, per account and per day.  A day is `final` once the networks' late reporting is in; until then a true-up may still adjust it. Not a tax invoice: VAT was invoiced on the top-ups that funded the balance.  With `currency: usd`, `owedCents` and `owedExplanation` say what the balance owes now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs usage-based billing (403 `feature_not_available` otherwise), and a full-access key or a signed-in session (a profile-scoped key answers 403) with a role that manages the workspace's billing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+from = Time.parse('2013-10-20T19:20:30+01:00') # Time | Start, included (ISO 8601).
+to = Time.parse('2013-10-20T19:20:30+01:00') # Time | End, excluded (ISO 8601). After `from`.
+opts = {
+  currency: 'usd' # String | 
+}
+
+begin
+  # Get the ad spend statement
+  result = api_instance.get_ad_spend_statement(from, to, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_ad_spend_statement: #{e}"
+end
+```
+
+#### Using the get_ad_spend_statement_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetAdSpendStatement200Response>, Integer, Hash)> get_ad_spend_statement_with_http_info(from, to, opts)
+
+```ruby
+begin
+  # Get the ad spend statement
+  data, status_code, headers = api_instance.get_ad_spend_statement_with_http_info(from, to, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetAdSpendStatement200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_ad_spend_statement_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **from** | **Time** | Start, included (ISO 8601). |  |
+| **to** | **Time** | End, excluded (ISO 8601). After &#x60;from&#x60;. |  |
+| **currency** | **String** |  | [optional][default to &#39;usd&#39;] |
+
+### Return type
+
+[**GetAdSpendStatement200Response**](GetAdSpendStatement200Response.md)
 
 ### Authorization
 
@@ -2217,6 +3168,351 @@ end
 - **Accept**: application/json
 
 
+## get_managed_ad_account_page
+
+> <GetManagedAdAccountPage200Response> get_managed_ad_account_page(platform, managed_ad_account_id)
+
+Get the Page step of a Meta ad account by Zernio
+
+The Facebook Page step of a Meta ad account by Zernio: where it stands (`pageConnection`), the Pages connected in the profile it may run as (`candidates`), and the one Zernio would pick (`suggestedPageId`).  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'metaads' # String | 
+managed_ad_account_id = 'managed_ad_account_id_example' # String | The ad account by Zernio's id (`account.id` of the open call).
+
+begin
+  # Get the Page step of a Meta ad account by Zernio
+  result = api_instance.get_managed_ad_account_page(platform, managed_ad_account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_ad_account_page: #{e}"
+end
+```
+
+#### Using the get_managed_ad_account_page_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetManagedAdAccountPage200Response>, Integer, Hash)> get_managed_ad_account_page_with_http_info(platform, managed_ad_account_id)
+
+```ruby
+begin
+  # Get the Page step of a Meta ad account by Zernio
+  data, status_code, headers = api_instance.get_managed_ad_account_page_with_http_info(platform, managed_ad_account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetManagedAdAccountPage200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_ad_account_page_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **managed_ad_account_id** | **String** | The ad account by Zernio&#39;s id (&#x60;account.id&#x60; of the open call). |  |
+
+### Return type
+
+[**GetManagedAdAccountPage200Response**](GetManagedAdAccountPage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_managed_ads_capabilities
+
+> <GetManagedAdsCapabilities200Response> get_managed_ads_capabilities
+
+What ad accounts by Zernio cannot run
+
+What an ad account by Zernio refuses before anything is sent, so an ad builder can grey it out.  It covers the special ad categories that need the advertiser's own verification (credit, financial products, gambling, social issues, elections, politics), targeting Singapore or Taiwan (or a region that includes them, such as Asia), reservation buying, and Merchant Center through your own account. Each comes with the sentence to show.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+
+begin
+  # What ad accounts by Zernio cannot run
+  result = api_instance.get_managed_ads_capabilities
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_ads_capabilities: #{e}"
+end
+```
+
+#### Using the get_managed_ads_capabilities_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetManagedAdsCapabilities200Response>, Integer, Hash)> get_managed_ads_capabilities_with_http_info
+
+```ruby
+begin
+  # What ad accounts by Zernio cannot run
+  data, status_code, headers = api_instance.get_managed_ads_capabilities_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetManagedAdsCapabilities200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_ads_capabilities_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetManagedAdsCapabilities200Response**](GetManagedAdsCapabilities200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_managed_ads_enrollment
+
+> <GetManagedAdsEnrollment200Response> get_managed_ads_enrollment
+
+Get the application for ad accounts by Zernio
+
+The workspace's application for ad accounts by Zernio (Zernio-managed ad accounts, paid from your balance), what Google's advertiser verification still asks for on its Google accounts, and the billing address to suggest as the registered address.  - `enrollment`: null until the workspace applies (`POST /v1/ads/managed/enrollment`). - `googleVerifications`: one entry per Google ad account by Zernio. `display: documents_needed` lists the documents to upload (`needs`) before `deadline`; upload them with `POST /v1/ads/managed/enrollment/document`, then attach them with `PATCH /v1/ads/managed/enrollment`.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+
+begin
+  # Get the application for ad accounts by Zernio
+  result = api_instance.get_managed_ads_enrollment
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_ads_enrollment: #{e}"
+end
+```
+
+#### Using the get_managed_ads_enrollment_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetManagedAdsEnrollment200Response>, Integer, Hash)> get_managed_ads_enrollment_with_http_info
+
+```ruby
+begin
+  # Get the application for ad accounts by Zernio
+  data, status_code, headers = api_instance.get_managed_ads_enrollment_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetManagedAdsEnrollment200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_ads_enrollment_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetManagedAdsEnrollment200Response**](GetManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_managed_app_authorization
+
+> <GetManagedAppAuthorization200Response> get_managed_app_authorization(account_id, app_id)
+
+Check a Meta app's authorization of an ad account by Zernio
+
+Whether your Meta app lists this ad account by Zernio under \"Authorized ad account IDs\", which Meta requires before the app's ads can run from it.  When `ready` is false, `steps` and `settingsUrl` say how to add it: only an admin of the app can, in Meta for Developers (Meta has no API for it). A yes is kept for 10 minutes.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. Your own ad accounts are authorized in your app as usual. - 503 `temporarily_unavailable`: Meta did not answer. Try again in a minute.  Needs the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | The ads account id of the Meta ad account by Zernio.
+app_id = 'app_id_example' # String | The numeric Meta app id.
+
+begin
+  # Check a Meta app's authorization of an ad account by Zernio
+  result = api_instance.get_managed_app_authorization(account_id, app_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_app_authorization: #{e}"
+end
+```
+
+#### Using the get_managed_app_authorization_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetManagedAppAuthorization200Response>, Integer, Hash)> get_managed_app_authorization_with_http_info(account_id, app_id)
+
+```ruby
+begin
+  # Check a Meta app's authorization of an ad account by Zernio
+  data, status_code, headers = api_instance.get_managed_app_authorization_with_http_info(account_id, app_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetManagedAppAuthorization200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_app_authorization_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ads account id of the Meta ad account by Zernio. |  |
+| **app_id** | **String** | The numeric Meta app id. |  |
+
+### Return type
+
+[**GetManagedAppAuthorization200Response**](GetManagedAppAuthorization200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_managed_merchant_center
+
+> <GetManagedMerchantCenter200Response> get_managed_merchant_center(platform, managed_ad_account_id)
+
+Get the Merchant Center of a Google ad account by Zernio
+
+The Merchant Center Zernio set up for a Google ad account by Zernio: what is left to do (verify the website) and where its products come from. `merchantCenter` is null until it is started.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'googleads' # String | 
+managed_ad_account_id = 'managed_ad_account_id_example' # String | The ad account by Zernio's id.
+
+begin
+  # Get the Merchant Center of a Google ad account by Zernio
+  result = api_instance.get_managed_merchant_center(platform, managed_ad_account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_merchant_center: #{e}"
+end
+```
+
+#### Using the get_managed_merchant_center_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetManagedMerchantCenter200Response>, Integer, Hash)> get_managed_merchant_center_with_http_info(platform, managed_ad_account_id)
+
+```ruby
+begin
+  # Get the Merchant Center of a Google ad account by Zernio
+  data, status_code, headers = api_instance.get_managed_merchant_center_with_http_info(platform, managed_ad_account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetManagedMerchantCenter200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->get_managed_merchant_center_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **managed_ad_account_id** | **String** | The ad account by Zernio&#39;s id. |  |
+
+### Return type
+
+[**GetManagedMerchantCenter200Response**](GetManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_value_rule_set
 
 > <GetValueRuleSet200Response> get_value_rule_set(value_rule_set_id, account_id)
@@ -2502,6 +3798,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## keep_managed_ad_account
+
+> <SetManagedAdAccountMonthlyCap200Response> keep_managed_ad_account(account_id)
+
+Keep an unused ad account by Zernio
+
+\"Keep this account\": stops Zernio closing an ad account by Zernio that had no campaigns and no spend, after it warned (`closesUnusedAt`, `canKeep`). Works once per account.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account was not warned, was kept before, or is closing.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | The ads account id of the ad account by Zernio.
+
+begin
+  # Keep an unused ad account by Zernio
+  result = api_instance.keep_managed_ad_account(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->keep_managed_ad_account: #{e}"
+end
+```
+
+#### Using the keep_managed_ad_account_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetManagedAdAccountMonthlyCap200Response>, Integer, Hash)> keep_managed_ad_account_with_http_info(account_id)
+
+```ruby
+begin
+  # Keep an unused ad account by Zernio
+  data, status_code, headers = api_instance.keep_managed_ad_account_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetManagedAdAccountMonthlyCap200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->keep_managed_ad_account_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -3778,6 +5143,77 @@ end
 - **Accept**: application/json
 
 
+## list_managed_ad_reviews
+
+> <ListManagedAdReviews200Response> list_managed_ad_reviews(opts)
+
+List the Zernio check of ads
+
+The Zernio check of each ad on the workspace's ad accounts by Zernio, newest first: where it stands (`stage`), the sentence to show (`message`) and, for an edit of a live ad, the edit's own check (`pendingChange`).  An ad that did not pass or was paused does not deliver and spends nothing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+opts = {
+  limit: 56 # Integer | 
+}
+
+begin
+  # List the Zernio check of ads
+  result = api_instance.list_managed_ad_reviews(opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->list_managed_ad_reviews: #{e}"
+end
+```
+
+#### Using the list_managed_ad_reviews_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListManagedAdReviews200Response>, Integer, Hash)> list_managed_ad_reviews_with_http_info(opts)
+
+```ruby
+begin
+  # List the Zernio check of ads
+  data, status_code, headers = api_instance.list_managed_ad_reviews_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListManagedAdReviews200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->list_managed_ad_reviews_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **limit** | **Integer** |  | [optional][default to 50] |
+
+### Return type
+
+[**ListManagedAdReviews200Response**](ListManagedAdReviews200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_meta_business_users
 
 > <ListMetaBusinessUsers200Response> list_meta_business_users(account_id, business_id)
@@ -4140,6 +5576,213 @@ end
 ### Return type
 
 [**ListValueRuleSets200Response**](ListValueRuleSets200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## pause_managed_ad_account
+
+> <SetManagedAdAccountMonthlyCap200Response> pause_managed_ad_account(account_id)
+
+Pause an ad account by Zernio
+
+Pauses a whole ad account by Zernio: every running campaign stops now and comes back on when you resume it (`POST /v1/ads/accounts/{accountId}/resume`). A paused account spends nothing.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not delivering or budget-paused.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | The ads account id of the ad account by Zernio.
+
+begin
+  # Pause an ad account by Zernio
+  result = api_instance.pause_managed_ad_account(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->pause_managed_ad_account: #{e}"
+end
+```
+
+#### Using the pause_managed_ad_account_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetManagedAdAccountMonthlyCap200Response>, Integer, Hash)> pause_managed_ad_account_with_http_info(account_id)
+
+```ruby
+begin
+  # Pause an ad account by Zernio
+  data, status_code, headers = api_instance.pause_managed_ad_account_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetManagedAdAccountMonthlyCap200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->pause_managed_ad_account_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## prefill_managed_ads_enrollment
+
+> <PrefillManagedAdsEnrollment200Response> prefill_managed_ads_enrollment(prefill_managed_ads_enrollment_request)
+
+Look up the business in a public registry
+
+The legal name and registered address a public registry holds, to fill in the application: VIES for an EU VAT number, Companies House for a UK company number. Send `vatId` or `companyNumber`. Every field is null when no registry answered (Spain and Germany never disclose them through VIES).  - 429 `rate_limited`: 10 lookups a minute per workspace.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+prefill_managed_ads_enrollment_request = Zernio::PrefillManagedAdsEnrollmentRequest.new({country: 'country_example'}) # PrefillManagedAdsEnrollmentRequest | 
+
+begin
+  # Look up the business in a public registry
+  result = api_instance.prefill_managed_ads_enrollment(prefill_managed_ads_enrollment_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->prefill_managed_ads_enrollment: #{e}"
+end
+```
+
+#### Using the prefill_managed_ads_enrollment_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<PrefillManagedAdsEnrollment200Response>, Integer, Hash)> prefill_managed_ads_enrollment_with_http_info(prefill_managed_ads_enrollment_request)
+
+```ruby
+begin
+  # Look up the business in a public registry
+  data, status_code, headers = api_instance.prefill_managed_ads_enrollment_with_http_info(prefill_managed_ads_enrollment_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <PrefillManagedAdsEnrollment200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->prefill_managed_ads_enrollment_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **prefill_managed_ads_enrollment_request** | [**PrefillManagedAdsEnrollmentRequest**](PrefillManagedAdsEnrollmentRequest.md) |  |  |
+
+### Return type
+
+[**PrefillManagedAdsEnrollment200Response**](PrefillManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## recheck_managed_ad_review
+
+> <RecheckManagedAdReview200Response> recheck_managed_ad_review(ad_id)
+
+Ask for a recheck of a paused ad
+
+\"Ask for a recheck\" on an ad Zernio paused, once what the pause named is fixed: the Zernio check runs again. A pass (`passed: true`) does not switch the ad on here: Zernio decides it on its next run (about 10 minutes) and the ad stays paused until then.  ### Errors  - 404 `resource_not_found`: no review of this ad in your workspace. - 409 `invalid_resource_state`: the ad is not paused by Zernio, or it already passed its recheck. - 429 `rate_limited`: once every 15 minutes per ad, and once a day after Zernio kept it paused.  Answers 404 unless ad accounts by Zernio are enabled for your workspace and Zernio's reviewers are on. Needs a full-access key or a signed-in session (a profile-scoped key answers 403), and a role that manages the workspace's billing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+ad_id = 'ad_id_example' # String | The Zernio ad id.
+
+begin
+  # Ask for a recheck of a paused ad
+  result = api_instance.recheck_managed_ad_review(ad_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->recheck_managed_ad_review: #{e}"
+end
+```
+
+#### Using the recheck_managed_ad_review_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RecheckManagedAdReview200Response>, Integer, Hash)> recheck_managed_ad_review_with_http_info(ad_id)
+
+```ruby
+begin
+  # Ask for a recheck of a paused ad
+  data, status_code, headers = api_instance.recheck_managed_ad_review_with_http_info(ad_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RecheckManagedAdReview200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->recheck_managed_ad_review_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **ad_id** | **String** | The Zernio ad id. |  |
+
+### Return type
+
+[**RecheckManagedAdReview200Response**](RecheckManagedAdReview200Response.md)
 
 ### Authorization
 
@@ -4854,6 +6497,141 @@ end
 - **Accept**: application/json
 
 
+## resend_managed_ads_verification
+
+> <UpdateManagedAdsEnrollment200Response> resend_managed_ads_verification
+
+Resend the contact email code
+
+Sends a new confirmation code to the application's contact email. The previous code stops working.  ### Errors  - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `rate_limited`: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+
+begin
+  # Resend the contact email code
+  result = api_instance.resend_managed_ads_verification
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->resend_managed_ads_verification: #{e}"
+end
+```
+
+#### Using the resend_managed_ads_verification_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> resend_managed_ads_verification_with_http_info
+
+```ruby
+begin
+  # Resend the contact email code
+  data, status_code, headers = api_instance.resend_managed_ads_verification_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateManagedAdsEnrollment200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->resend_managed_ads_verification_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## resume_managed_ad_account
+
+> <SetManagedAdAccountMonthlyCap200Response> resume_managed_ad_account(account_id)
+
+Resume an ad account by Zernio
+
+Ends your pause of an ad account by Zernio: its campaigns switch back on within about 30 minutes, once the balance allows.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not paused by you.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | The ads account id of the ad account by Zernio.
+
+begin
+  # Resume an ad account by Zernio
+  result = api_instance.resume_managed_ad_account(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->resume_managed_ad_account: #{e}"
+end
+```
+
+#### Using the resume_managed_ad_account_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetManagedAdAccountMonthlyCap200Response>, Integer, Hash)> resume_managed_ad_account_with_http_info(account_id)
+
+```ruby
+begin
+  # Resume an ad account by Zernio
+  data, status_code, headers = api_instance.resume_managed_ad_account_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetManagedAdAccountMonthlyCap200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->resume_managed_ad_account_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## revoke_ad_account_user_invitation
 
 > <RevokeAdAccountUserInvitation200Response> revoke_ad_account_user_invitation(account_id, ad_account_id, invitation_id, opts)
@@ -4931,6 +6709,77 @@ end
 - **Accept**: application/json
 
 
+## set_managed_ad_account_monthly_cap
+
+> <SetManagedAdAccountMonthlyCap200Response> set_managed_ad_account_monthly_cap(account_id, set_managed_ad_account_monthly_cap_request)
+
+Set the monthly cap of an ad account by Zernio
+
+Sets, or removes with null, your own monthly spend cap on an ad account by Zernio, in USD cents. Zernio pauses the account before it passes the cap and switches it back on on the 1st of the month, or once the cap is raised.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is closed.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | The ads account id of the ad account by Zernio.
+set_managed_ad_account_monthly_cap_request = Zernio::SetManagedAdAccountMonthlyCapRequest.new({monthly_cap_cents: 37}) # SetManagedAdAccountMonthlyCapRequest | 
+
+begin
+  # Set the monthly cap of an ad account by Zernio
+  result = api_instance.set_managed_ad_account_monthly_cap(account_id, set_managed_ad_account_monthly_cap_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->set_managed_ad_account_monthly_cap: #{e}"
+end
+```
+
+#### Using the set_managed_ad_account_monthly_cap_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetManagedAdAccountMonthlyCap200Response>, Integer, Hash)> set_managed_ad_account_monthly_cap_with_http_info(account_id, set_managed_ad_account_monthly_cap_request)
+
+```ruby
+begin
+  # Set the monthly cap of an ad account by Zernio
+  data, status_code, headers = api_instance.set_managed_ad_account_monthly_cap_with_http_info(account_id, set_managed_ad_account_monthly_cap_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetManagedAdAccountMonthlyCap200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->set_managed_ad_account_monthly_cap_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ads account id of the ad account by Zernio. |  |
+| **set_managed_ad_account_monthly_cap_request** | [**SetManagedAdAccountMonthlyCapRequest**](SetManagedAdAccountMonthlyCapRequest.md) |  |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## set_up_ad_account_billing
 
 > <SetUpAdAccountBilling200Response> set_up_ad_account_billing(set_up_ad_account_billing_request)
@@ -4997,6 +6846,148 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## start_managed_merchant_center
+
+> <StartManagedMerchantCenter200Response> start_managed_merchant_center(platform, managed_ad_account_id, start_managed_merchant_center_request)
+
+Set up Merchant Center for a Google ad account by Zernio
+
+Opens the account's Merchant Center under Zernio's, fed by a connected Shopify or WooCommerce store (Zernio serves its feed) or by a product feed URL, and answers the meta tag and the DNS record that prove the website is yours.  Add one, then call `POST .../merchant-center/check`; Zernio also re-checks every 15 minutes. Send `storeAccountId` or `feedUrl`, not both. Repeating it for the same website answers the Merchant Center as it stands.  ### Errors  - 400 `invalid_field_value` on `storeAccountId`: not a Shopify or WooCommerce store connected in the account's workspace. - 409 `invalid_resource_state`: the account is not open, it is set up for another website, or another ad account by Zernio holds this website. - 503 `temporarily_unavailable`: Merchant Center is not available yet.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace, and for an account you cannot reach. Needs an owner or billing admin of that workspace with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+platform = 'googleads' # String | 
+managed_ad_account_id = 'managed_ad_account_id_example' # String | The ad account by Zernio's id.
+start_managed_merchant_center_request = Zernio::StartManagedMerchantCenterRequest.new({website_url: 'website_url_example', target_countries: ['target_countries_example']}) # StartManagedMerchantCenterRequest | 
+
+begin
+  # Set up Merchant Center for a Google ad account by Zernio
+  result = api_instance.start_managed_merchant_center(platform, managed_ad_account_id, start_managed_merchant_center_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->start_managed_merchant_center: #{e}"
+end
+```
+
+#### Using the start_managed_merchant_center_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<StartManagedMerchantCenter200Response>, Integer, Hash)> start_managed_merchant_center_with_http_info(platform, managed_ad_account_id, start_managed_merchant_center_request)
+
+```ruby
+begin
+  # Set up Merchant Center for a Google ad account by Zernio
+  data, status_code, headers = api_instance.start_managed_merchant_center_with_http_info(platform, managed_ad_account_id, start_managed_merchant_center_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <StartManagedMerchantCenter200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->start_managed_merchant_center_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** |  |  |
+| **managed_ad_account_id** | **String** | The ad account by Zernio&#39;s id. |  |
+| **start_managed_merchant_center_request** | [**StartManagedMerchantCenterRequest**](StartManagedMerchantCenterRequest.md) |  |  |
+
+### Return type
+
+[**StartManagedMerchantCenter200Response**](StartManagedMerchantCenter200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## stop_managed_ad_account_spend
+
+> <SetManagedAdAccountMonthlyCap200Response> stop_managed_ad_account_spend(account_id)
+
+Stop all ad spend on an ad account by Zernio
+
+\"Stop all ad spend\": pauses every running campaign of an ad account by Zernio and leaves the account open. Switch campaigns back on one by one. To pause and later resume the whole account, use `POST /v1/ads/accounts/{accountId}/pause`.  ### Errors  - 400 `invalid_field_value` on `accountId`: not an ad account by Zernio. - 409 `invalid_resource_state`: the account is not open.  Answers 404 unless ad accounts by Zernio are enabled for the account's workspace. Needs the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+account_id = 'account_id_example' # String | The ads account id of the ad account by Zernio.
+
+begin
+  # Stop all ad spend on an ad account by Zernio
+  result = api_instance.stop_managed_ad_account_spend(account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->stop_managed_ad_account_spend: #{e}"
+end
+```
+
+#### Using the stop_managed_ad_account_spend_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetManagedAdAccountMonthlyCap200Response>, Integer, Hash)> stop_managed_ad_account_spend_with_http_info(account_id)
+
+```ruby
+begin
+  # Stop all ad spend on an ad account by Zernio
+  data, status_code, headers = api_instance.stop_managed_ad_account_spend_with_http_info(account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetManagedAdAccountMonthlyCap200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->stop_managed_ad_account_spend_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | The ads account id of the ad account by Zernio. |  |
+
+### Return type
+
+[**SetManagedAdAccountMonthlyCap200Response**](SetManagedAdAccountMonthlyCap200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -5560,6 +7551,75 @@ end
 - **Accept**: application/json
 
 
+## update_managed_ads_enrollment
+
+> <UpdateManagedAdsEnrollment200Response> update_managed_ads_enrollment(update_managed_ads_enrollment_request)
+
+Add verification details to the application
+
+Adds what Google's advertiser verification asked for to the workspace's live application: the registered address, the company registration document, or the photo ID of the business's authorized representative. Send at least one.  Upload a document first with `POST /v1/ads/managed/enrollment/document`, then send its `documentKey` here.  ### Errors  - 400 `invalid_field_value` on a document key: not this workspace's upload, not uploaded yet, or not a PDF, JPEG or PNG of at most 10 MB. - 409 `invalid_resource_state`: the workspace has no live application.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+update_managed_ads_enrollment_request = Zernio::UpdateManagedAdsEnrollmentRequest.new # UpdateManagedAdsEnrollmentRequest | 
+
+begin
+  # Add verification details to the application
+  result = api_instance.update_managed_ads_enrollment(update_managed_ads_enrollment_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->update_managed_ads_enrollment: #{e}"
+end
+```
+
+#### Using the update_managed_ads_enrollment_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> update_managed_ads_enrollment_with_http_info(update_managed_ads_enrollment_request)
+
+```ruby
+begin
+  # Add verification details to the application
+  data, status_code, headers = api_instance.update_managed_ads_enrollment_with_http_info(update_managed_ads_enrollment_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateManagedAdsEnrollment200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->update_managed_ads_enrollment_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_managed_ads_enrollment_request** | [**UpdateManagedAdsEnrollmentRequest**](UpdateManagedAdsEnrollmentRequest.md) |  |  |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## update_value_rule_set
 
 > <UpdateValueRuleSet200Response> update_value_rule_set(value_rule_set_id, update_value_rule_set_request)
@@ -5620,6 +7680,75 @@ end
 ### Return type
 
 [**UpdateValueRuleSet200Response**](UpdateValueRuleSet200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## verify_managed_ads_contact_email
+
+> <UpdateManagedAdsEnrollment200Response> verify_managed_ads_contact_email(verify_managed_ads_contact_email_request)
+
+Confirm the application's contact email
+
+Confirms the application's contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio's review (`pending`).  ### Errors  - 400 `invalid_field_value` on `code`: the code is wrong or expired. Ask for a new one with `POST /v1/ads/managed/enrollment/resend-verification`. - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `too_many_attempts`: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+verify_managed_ads_contact_email_request = Zernio::VerifyManagedAdsContactEmailRequest.new({code: 'code_example'}) # VerifyManagedAdsContactEmailRequest | 
+
+begin
+  # Confirm the application's contact email
+  result = api_instance.verify_managed_ads_contact_email(verify_managed_ads_contact_email_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->verify_managed_ads_contact_email: #{e}"
+end
+```
+
+#### Using the verify_managed_ads_contact_email_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> verify_managed_ads_contact_email_with_http_info(verify_managed_ads_contact_email_request)
+
+```ruby
+begin
+  # Confirm the application's contact email
+  data, status_code, headers = api_instance.verify_managed_ads_contact_email_with_http_info(verify_managed_ads_contact_email_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateManagedAdsEnrollment200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->verify_managed_ads_contact_email_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **verify_managed_ads_contact_email_request** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md) |  |  |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
 
 ### Authorization
 

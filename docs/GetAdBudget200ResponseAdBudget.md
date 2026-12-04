@@ -1,0 +1,44 @@
+# Zernio::GetAdBudget200ResponseAdBudget
+
+## Properties
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **state** | **String** | &#x60;not_enrolled&#x60; before applying, &#x60;in_review&#x60; while the application is reviewed, &#x60;rejected&#x60;, then &#x60;active&#x60;, &#x60;low&#x60; (the balance runs out soon), &#x60;empty&#x60; (nothing left) or &#x60;paused&#x60; (an account is paused for the budget). |  |
+| **currency** | **String** |  |  |
+| **balance_cents** | **Integer** | The balance available, in cents. Negative while something is owed. |  |
+| **owed_cents** | **Integer** | What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed. |  |
+| **owed_explanation** | **String** | The sentence to show while something is owed. |  |
+| **fee_bps** | **Integer** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). |  |
+| **spend_today_cents** | **Integer** |  |  |
+| **fee_today_cents** | **Integer** |  |  |
+| **spend_month_cents** | **Integer** |  |  |
+| **fee_month_cents** | **Integer** |  |  |
+| **runway_days** | **Integer** | Whole days of spend the balance covers at the last 7 days&#39; rate. Null without spend. |  |
+| **low_balance** | **String** | &#x60;low&#x60; under 2 days of spend, &#x60;critical&#x60; under 6 hours. |  |
+| **enrollment** | [**GetAdBudget200ResponseAdBudgetEnrollment**](GetAdBudget200ResponseAdBudgetEnrollment.md) |  |  |
+| **accounts** | [**Array&lt;GetAdBudget200ResponseAdBudgetAccountsInner&gt;**](GetAdBudget200ResponseAdBudgetAccountsInner.md) |  |  |
+
+## Example
+
+```ruby
+require 'zernio-sdk'
+
+instance = Zernio::GetAdBudget200ResponseAdBudget.new(
+  state: null,
+  currency: null,
+  balance_cents: null,
+  owed_cents: null,
+  owed_explanation: null,
+  fee_bps: null,
+  spend_today_cents: null,
+  fee_today_cents: null,
+  spend_month_cents: null,
+  fee_month_cents: null,
+  runway_days: null,
+  low_balance: null,
+  enrollment: null,
+  accounts: null
+)
+```
+

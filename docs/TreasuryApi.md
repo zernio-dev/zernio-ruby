@@ -8,6 +8,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**cancel_topup**](TreasuryApi.md#cancel_topup) | **POST** /v1/balance/top-ups/{topupId}/cancel | Cancel a top-up |
 | [**confirm_payout_batch**](TreasuryApi.md#confirm_payout_batch) | **POST** /v1/payout-batches/{batchId}/confirm | Confirm a payout batch payment |
 | [**confirm_topup**](TreasuryApi.md#confirm_topup) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up |
+| [**create_hosted_topup**](TreasuryApi.md#create_hosted_topup) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page |
 | [**create_payee_onboarding_link**](TreasuryApi.md#create_payee_onboarding_link) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link |
 | [**create_topup**](TreasuryApi.md#create_topup) | **POST** /v1/balance/top-ups | Add funds |
 | [**create_transfer**](TreasuryApi.md#create_transfer) | **POST** /v1/transfers | Create a transfer (removed) |
@@ -298,6 +299,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_hosted_topup
+
+> <CreateHostedTopup200Response> create_hosted_topup(create_hosted_topup_request)
+
+Add funds on a hosted payment page
+
+Opens a Stripe hosted invoice page for a top-up of your balance (which also funds ad accounts by Zernio), for a workspace with no saved card or when the bank asks for 3D Secure. A person pays on `pageUrl`. Charges nothing itself.  Send one `fundingKey` per payment attempt: a new key ends any hosted page of the workspace still open, so reuse the key to retry.  Resend the same body with the same key to read where it stands, until `status` is `credited`. Get `expectedTotalCents` from `POST /v1/balance/top-ups/preview` first: tax is added on top of `amountCents`, as with `POST /v1/balance/top-ups`.  - `status: processing` or `requires_action`: not paid yet. Send the person to `pageUrl`. - `status: paid`: paid, being credited. - `status: credited`: `amountCents` is in your balance. `pageUrl` is null.  ### Errors  - 400 `billing_address_required`: the total is over EUR 400 (at the day's ECB rate) and the billing details hold no name and street address. Add them in Billing > Billing details, then retry. - 402: the page ended unpaid. Start again with a new `fundingKey`. - 409 `funding_total_changed`: the total is no longer `expectedTotalCents` (`details.totalCents` has the new one). Nothing was charged and the key is used up: preview again and start with a new `fundingKey`.  - 409 `balance_billing_required`: the workspace is not on the prepaid balance.  - 409: the customer has a Stripe credit balance, which a hosted invoice would use up. - 422 `idempotency_conflict`: the `fundingKey` was used with a different amount.  Only the billing owner: a full-access key of someone who manages billing, or a signed-in session. Anyone else gets 403. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization (JWT): bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::TreasuryApi.new
+create_hosted_topup_request = Zernio::CreateHostedTopupRequest.new({funding_key: 'funding_key_example', amount_cents: 37, expected_total_cents: 37}) # CreateHostedTopupRequest | 
+
+begin
+  # Add funds on a hosted payment page
+  result = api_instance.create_hosted_topup(create_hosted_topup_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->create_hosted_topup: #{e}"
+end
+```
+
+#### Using the create_hosted_topup_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateHostedTopup200Response>, Integer, Hash)> create_hosted_topup_with_http_info(create_hosted_topup_request)
+
+```ruby
+begin
+  # Add funds on a hosted payment page
+  data, status_code, headers = api_instance.create_hosted_topup_with_http_info(create_hosted_topup_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateHostedTopup200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->create_hosted_topup_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_hosted_topup_request** | [**CreateHostedTopupRequest**](CreateHostedTopupRequest.md) |  |  |
+
+### Return type
+
+[**CreateHostedTopup200Response**](CreateHostedTopup200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

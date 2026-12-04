@@ -1,0 +1,22 @@
+# Zernio::GetManagedAdsEnrollment200Response
+
+## Properties
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **enrollment** | [**ManagedAdsEnrollment**](ManagedAdsEnrollment.md) |  |  |
+| **google_verifications** | [**Array&lt;GetManagedAdsEnrollment200ResponseGoogleVerificationsInner&gt;**](GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.md) |  |  |
+| **prefill** | [**GetManagedAdsEnrollment200ResponsePrefill**](GetManagedAdsEnrollment200ResponsePrefill.md) |  |  |
+
+## Example
+
+```ruby
+require 'zernio-sdk'
+
+instance = Zernio::GetManagedAdsEnrollment200Response.new(
+  enrollment: null,
+  google_verifications: null,
+  prefill: null
+)
+```
+

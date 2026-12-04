@@ -1,0 +1,60 @@
+# Zernio::GetAdBudget200ResponseAdBudgetAccountsInner
+
+## Properties
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **state** | **String** | &#x60;requested&#x60; while it opens (see &#x60;waitingFor&#x60;), &#x60;open&#x60; once ads can run, &#x60;failed&#x60; when it could not be opened, &#x60;paused&#x60; while you paused it, &#x60;suspended&#x60; while the network disabled it, &#x60;settling&#x60; from a close until its final charge, &#x60;closed&#x60; after. |  |
+| **waiting_for** | **String** | While &#x60;requested&#x60;: &#x60;enrollment&#x60; (the workspace&#39;s application is not approved yet), &#x60;capacity&#x60; (the network has no room for a new account yet) or &#x60;provisioning&#x60; (being created, usually minutes). Null otherwise. |  |
+| **reason** | **String** | The sentence to show. Null while open with nothing to say. |  |
+| **message** | **String** | Same as &#x60;reason&#x60;. |  |
+| **taking_longer** | **Boolean** | True when opening takes longer than usual; &#x60;message&#x60; says so. |  |
+| **platform_status** | **String** | The network&#39;s own status of the account (for example &#x60;active&#x60;, &#x60;disabled&#x60;, &#x60;unsettled&#x60;). Null before the first check. |  |
+| **settles_at** | **Time** | When the final charge of a settling account runs. |  |
+| **closes_unused_at** | **Time** | When Zernio closes the account for having no campaigns and no spend. Null unless you were warned. |  |
+| **can_keep** | **Boolean** | Whether &#x60;POST /v1/ads/accounts/{accountId}/keep&#x60; works now: only while warned, once per account. |  |
+| **can_pause** | **Boolean** | Whether &#x60;POST /v1/ads/accounts/{accountId}/pause&#x60; works now. |  |
+| **can_resume** | **Boolean** | Whether &#x60;POST /v1/ads/accounts/{accountId}/resume&#x60; works now. |  |
+| **id** | **String** | The ad account by Zernio&#39;s id (&#x60;managedAdAccountId&#x60;). |  |
+| **account_id** | **String** | The ads account id to use with the other ads endpoints. Null until the account is open, and once it is closed. |  |
+| **profile_id** | **String** |  |  |
+| **platform** | **String** |  |  |
+| **name** | **String** |  |  |
+| **platform_ad_account_id** | **String** |  |  |
+| **status** | [**ManagedAdAccountStatus**](ManagedAdAccountStatus.md) |  |  |
+| **pause** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md) |  |  |
+| **monthly_cap_cents** | **Integer** | Your own monthly cap on the account, in cents. Null when none. |  |
+| **spend_month_cents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in cents. |  |
+| **resumed_at** | **Time** | When Zernio last switched the account&#39;s campaigns back on after a pause. |  |
+
+## Example
+
+```ruby
+require 'zernio-sdk'
+
+instance = Zernio::GetAdBudget200ResponseAdBudgetAccountsInner.new(
+  state: null,
+  waiting_for: null,
+  reason: null,
+  message: null,
+  taking_longer: null,
+  platform_status: null,
+  settles_at: null,
+  closes_unused_at: null,
+  can_keep: null,
+  can_pause: null,
+  can_resume: null,
+  id: null,
+  account_id: null,
+  profile_id: null,
+  platform: null,
+  name: null,
+  platform_ad_account_id: null,
+  status: null,
+  pause: null,
+  monthly_cap_cents: null,
+  spend_month_cents: null,
+  resumed_at: null
+)
+```
+
