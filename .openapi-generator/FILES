@@ -2073,6 +2073,7 @@ docs/GetSubredditRules200Response.md
 docs/GetSubredditRules200ResponseRulesInner.md
 docs/GetSurveyAnswers200Response.md
 docs/GetSurveyAnswers200ResponseAnswersInner.md
+docs/GetSurveyAnswers200ResponseOther.md
 docs/GetTagNewAds200Response.md
 docs/GetTelegramCommands200Response.md
 docs/GetTelegramCommands200ResponseDataInner.md
@@ -6639,6 +6640,7 @@ lib/zernio-sdk/models/get_subreddit_rules200_response.rb
 lib/zernio-sdk/models/get_subreddit_rules200_response_rules_inner.rb
 lib/zernio-sdk/models/get_survey_answers200_response.rb
 lib/zernio-sdk/models/get_survey_answers200_response_answers_inner.rb
+lib/zernio-sdk/models/get_survey_answers200_response_other.rb
 lib/zernio-sdk/models/get_tag_new_ads200_response.rb
 lib/zernio-sdk/models/get_telegram_commands200_response.rb
 lib/zernio-sdk/models/get_telegram_commands200_response_data_inner.rb
@@ -11151,6 +11153,7 @@ spec/models/get_stripe_settings200_response_spec.rb
 spec/models/get_subreddit_rules200_response_rules_inner_spec.rb
 spec/models/get_subreddit_rules200_response_spec.rb
 spec/models/get_survey_answers200_response_answers_inner_spec.rb
+spec/models/get_survey_answers200_response_other_spec.rb
 spec/models/get_survey_answers200_response_spec.rb
 spec/models/get_tag_new_ads200_response_spec.rb
 spec/models/get_telegram_commands200_response_data_inner_spec.rb

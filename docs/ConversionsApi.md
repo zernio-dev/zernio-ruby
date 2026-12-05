@@ -2228,7 +2228,7 @@ end
 
 Get post-purchase survey answers
 
-How buyers said they heard about the store, from the \"How did you hear about us?\" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on. 
+How buyers said they heard about the store, from the \"How did you hear about us?\" block on the Shopify thank-you page. Each answer comes with its orders and their revenue.  Every answer comes back by default. With `limit`, the most given answers up to `limit` come one by one in `answers` and any past them are added up in `other`.  Revenue is what the orders are worth now (refunds taken off), summed across currencies as sent. Without `profileId` it covers every profile you can access. Requires the Ads add-on. 
 
 ### Examples
 
@@ -2245,7 +2245,8 @@ api_instance = Zernio::ConversionsApi.new
 from_date = Date.parse('2013-10-20') # Date | First day an answer was given.
 to_date = Date.parse('2013-10-20') # Date | Inclusive. At most 400 days after `fromDate`.
 opts = {
-  profile_id: 'profile_id_example' # String | The profile to read. Omit for every profile you can access.
+  profile_id: 'profile_id_example', # String | The profile to read. Omit for every profile you can access.
+  limit: 56 # Integer | Name at most this many answers, most given first, and add up the rest in `other`. Omit for every answer.
 }
 
 begin
@@ -2282,6 +2283,7 @@ end
 | **from_date** | **Date** | First day an answer was given. |  |
 | **to_date** | **Date** | Inclusive. At most 400 days after &#x60;fromDate&#x60;. |  |
 | **profile_id** | **String** | The profile to read. Omit for every profile you can access. | [optional] |
+| **limit** | **Integer** | Name at most this many answers, most given first, and add up the rest in &#x60;other&#x60;. Omit for every answer. | [optional] |
 
 ### Return type
 
