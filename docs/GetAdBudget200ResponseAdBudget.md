@@ -9,6 +9,7 @@
 | **balance_cents** | **Integer** | The balance available, in cents. Negative while something is owed. |  |
 | **owed_cents** | **Integer** | What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed. |  |
 | **owed_explanation** | **String** | The sentence to show while something is owed. |  |
+| **negative_breakdown** | [**GetAdBudget200ResponseAdBudgetNegativeBreakdown**](GetAdBudget200ResponseAdBudgetNegativeBreakdown.md) |  | [optional] |
 | **fee_bps** | **Integer** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). |  |
 | **spend_today_cents** | **Integer** |  |  |
 | **fee_today_cents** | **Integer** |  |  |
@@ -30,6 +31,7 @@ instance = Zernio::GetAdBudget200ResponseAdBudget.new(
   balance_cents: null,
   owed_cents: null,
   owed_explanation: null,
+  negative_breakdown: null,
   fee_bps: null,
   spend_today_cents: null,
   fee_today_cents: null,

@@ -1647,6 +1647,7 @@ docs/GetAdBudget200ResponseAdBudget.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInner.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md
 docs/GetAdBudget200ResponseAdBudgetEnrollment.md
+docs/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md
 docs/GetAdCampaignDetails200Response.md
 docs/GetAdCatalogBatch200Response.md
 docs/GetAdCatalogBatch200ResponseBatch.md
@@ -1722,6 +1723,7 @@ docs/GetAutomationTestSample200Response.md
 docs/GetAutomationTestSample200ResponseSample.md
 docs/GetBalance200Response.md
 docs/GetBalance200ResponseHeld.md
+docs/GetBalance200ResponseNegativeBreakdown.md
 docs/GetBalance200ResponsePayoutLocksInner.md
 docs/GetBalance200ResponsePendingReleasesInner.md
 docs/GetBalance200ResponseRecentCreditRechargesInner.md
@@ -6206,6 +6208,7 @@ lib/zernio-sdk/models/get_ad_budget200_response_ad_budget.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_accounts_inner.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_accounts_inner_all_of_pause.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_enrollment.rb
+lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_negative_breakdown.rb
 lib/zernio-sdk/models/get_ad_campaign_details200_response.rb
 lib/zernio-sdk/models/get_ad_catalog_batch200_response.rb
 lib/zernio-sdk/models/get_ad_catalog_batch200_response_batch.rb
@@ -6281,6 +6284,7 @@ lib/zernio-sdk/models/get_automation_test_sample200_response.rb
 lib/zernio-sdk/models/get_automation_test_sample200_response_sample.rb
 lib/zernio-sdk/models/get_balance200_response.rb
 lib/zernio-sdk/models/get_balance200_response_held.rb
+lib/zernio-sdk/models/get_balance200_response_negative_breakdown.rb
 lib/zernio-sdk/models/get_balance200_response_payout_locks_inner.rb
 lib/zernio-sdk/models/get_balance200_response_pending_releases_inner.rb
 lib/zernio-sdk/models/get_balance200_response_recent_credit_recharges_inner.rb
@@ -10710,6 +10714,7 @@ spec/models/get_ad_audience200_response_spec.rb
 spec/models/get_ad_budget200_response_ad_budget_accounts_inner_all_of_pause_spec.rb
 spec/models/get_ad_budget200_response_ad_budget_accounts_inner_spec.rb
 spec/models/get_ad_budget200_response_ad_budget_enrollment_spec.rb
+spec/models/get_ad_budget200_response_ad_budget_negative_breakdown_spec.rb
 spec/models/get_ad_budget200_response_ad_budget_spec.rb
 spec/models/get_ad_budget200_response_spec.rb
 spec/models/get_ad_campaign_details200_response_spec.rb
@@ -10786,6 +10791,7 @@ spec/models/get_automation_run200_response_spec.rb
 spec/models/get_automation_test_sample200_response_sample_spec.rb
 spec/models/get_automation_test_sample200_response_spec.rb
 spec/models/get_balance200_response_held_spec.rb
+spec/models/get_balance200_response_negative_breakdown_spec.rb
 spec/models/get_balance200_response_payout_locks_inner_spec.rb
 spec/models/get_balance200_response_pending_releases_inner_spec.rb
 spec/models/get_balance200_response_recent_credit_recharges_inner_spec.rb
