@@ -14,6 +14,7 @@
 | **starts_at** | **Time** |  | [optional] |
 | **ends_at** | **Time** |  | [optional] |
 | **tracking_days** | **Integer** |  | [optional][default to 30] |
+| **tracking_from** | **String** | &#x60;submission&#x60; (the default) counts &#x60;trackingDays&#x60; from when a post is submitted. &#x60;publish&#x60; counts them from when it went live: later views never count, and an older post is refused. | [optional][default to &#39;submission&#39;] |
 | **hold_days** | **Integer** |  | [optional][default to 10] |
 | **max_post_age_minutes** | **Integer** | Optional maximum age in minutes of a post when it is submitted. Null or omitted (the default) accepts any age. Posts published before the campaign started are always refused. | [optional] |
 | **settlement** | **String** |  | [optional][default to &#39;none&#39;] |
@@ -46,6 +47,7 @@ instance = Zernio::CreateCreatorCampaignRequest.new(
   starts_at: null,
   ends_at: null,
   tracking_days: null,
+  tracking_from: null,
   hold_days: null,
   max_post_age_minutes: null,
   settlement: null,

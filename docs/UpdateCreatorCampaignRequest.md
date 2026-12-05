@@ -11,6 +11,7 @@
 | **starts_at** | **Time** |  | [optional] |
 | **ends_at** | **Time** |  | [optional] |
 | **tracking_days** | **Integer** |  | [optional] |
+| **tracking_from** | **String** | &#x60;submission&#x60; counts &#x60;trackingDays&#x60; from when a post is submitted, &#x60;publish&#x60; from when it went live. Changes only while the campaign is a draft; once live it answers 409. | [optional] |
 | **hold_days** | **Integer** |  | [optional] |
 | **max_post_age_minutes** | **Integer** | Null removes the limit. | [optional] |
 | **settlement** | **String** |  | [optional] |
@@ -42,6 +43,7 @@ instance = Zernio::UpdateCreatorCampaignRequest.new(
   starts_at: null,
   ends_at: null,
   tracking_days: null,
+  tracking_from: null,
   hold_days: null,
   max_post_age_minutes: null,
   settlement: null,

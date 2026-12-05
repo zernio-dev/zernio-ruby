@@ -20,6 +20,7 @@
 | **max_post_age_minutes** | **Integer** | A post must be submitted within this many minutes of publishing. Null means any age. Either way, only posts published after the campaign started are accepted. |  |
 | **hold_days** | **Integer** | Days approved earnings stay owed before they become payable. |  |
 | **tracking_days** | **Integer** | Days each submitted post is tracked for views. |  |
+| **tracking_from** | **String** | When those days start for each post: &#x60;submission&#x60;, when it is submitted, or &#x60;publish&#x60;, when the post went live. |  |
 | **max_accounts_per_participant** | **Integer** | How many connected accounts can submit posts. Null means no limit. |  |
 | **join_approval** | **String** | manual: a creator who joins through the open link waits &#x60;pending&#x60; until the campaign team accepts them. |  |
 | **require_draft_approval** | **Boolean** | The creator uploads a draft for review first, and submits the live post for an approved draft. |  |
@@ -48,6 +49,7 @@ instance = Zernio::CreatorPortalCampaign.new(
   max_post_age_minutes: null,
   hold_days: null,
   tracking_days: null,
+  tracking_from: null,
   max_accounts_per_participant: null,
   join_approval: null,
   require_draft_approval: null,
