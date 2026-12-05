@@ -4,7 +4,8 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **_id** | **String** |  | [optional] |
+| **id** | **String** | The ad id, on single-ad responses (create, boost, update and GET /v1/ads/{adId}). | [optional] |
+| **_id** | **String** | The ad id, on list responses (GET /v1/ads, the ad nodes of GET /v1/ads/tree). | [optional] |
 | **name** | **String** |  | [optional] |
 | **platform** | **String** |  | [optional] |
 | **profile_id** | **String** | Profile the row belongs to: the profile of its owning connection (&#x60;accountId&#x60;); when that connection no longer exists, the requested profile (&#x60;profileId&#x60; filter) that reaches the row ad account, else the profile of the oldest connection of the row owner that reaches it. | [optional] |
@@ -42,6 +43,24 @@
 | **rejection_reason** | **String** |  | [optional] |
 | **created_at** | **Time** |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |
+| **user_id** | **String** | The Zernio user that owns the ad. | [optional] |
+| **account_id** | **String** | The connected account the ad was created or synced through: the posting account for ads created with POST /v1/ads/create or /v1/ads/boost, the ads account for synced ones. | [optional] |
+| **post_id** | [**AdPostId**](AdPostId.md) |  | [optional] |
+| **platform_post_id** | **String** | Boosted ads only. The platform id of the boosted post. | [optional] |
+| **workflow_id** | **String** | The workflow bound to a Meta messaging ad. | [optional] |
+| **platform_status** | **String** | The raw platform status the delivery &#x60;status&#x60; was derived from (e.g. Meta &#x60;effective_status&#x60;). | [optional] |
+| **platform_campaign_status** | **String** | The raw platform status of the parent campaign. | [optional] |
+| **campaign_issues_info** | **Array&lt;Object&gt;** | The platform issues reported on the parent campaign (Meta &#x60;issues_info&#x60;). | [optional] |
+| **advertising_channel_type** | **String** | Google campaign channel type (e.g. SEARCH, PERFORMANCE_MAX). | [optional] |
+| **is_smart_plus** | **Boolean** | TikTok Smart+ campaign. | [optional] |
+| **campaign_budget** | [**AdCampaignBudget**](AdCampaignBudget.md) |  | [optional] |
+| **ad_set_budget** | [**AdAdSetBudget**](AdAdSetBudget.md) |  | [optional] |
+| **budget_level** | **String** | Where the budget lives. | [optional] |
+| **is_budget_schedule_enabled** | **Boolean** | Meta budget scheduling is on for the campaign. | [optional] |
+| **currency** | **String** | Currency of the ad account, as an ISO 4217 code. | [optional] |
+| **tracking** | [**AdTracking**](AdTracking.md) |  | [optional] |
+| **ad_set_learning** | [**AdAdSetLearning**](AdAdSetLearning.md) |  | [optional] |
+| **last_synced_at** | **Time** | When the ad was last synced from the platform. | [optional] |
 
 ## Example
 
@@ -49,6 +68,7 @@
 require 'zernio-sdk'
 
 instance = Zernio::Ad.new(
+  id: null,
   _id: null,
   name: null,
   platform: null,
@@ -86,7 +106,25 @@ instance = Zernio::Ad.new(
   schedule: null,
   rejection_reason: null,
   created_at: null,
-  updated_at: null
+  updated_at: null,
+  user_id: null,
+  account_id: null,
+  post_id: null,
+  platform_post_id: null,
+  workflow_id: null,
+  platform_status: null,
+  platform_campaign_status: null,
+  campaign_issues_info: null,
+  advertising_channel_type: null,
+  is_smart_plus: null,
+  campaign_budget: null,
+  ad_set_budget: null,
+  budget_level: null,
+  is_budget_schedule_enabled: null,
+  currency: null,
+  tracking: null,
+  ad_set_learning: null,
+  last_synced_at: null
 )
 ```
 

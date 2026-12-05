@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **ads** | [**Array&lt;Ad&gt;**](Ad.md) |  | [optional] |
+| **ads** | [**Array&lt;AdWithIssues&gt;**](AdWithIssues.md) |  |  |
 | **platform_campaign_id** | **String** |  | [optional] |
 | **platform_ad_set_id** | **String** |  | [optional] |
 | **applied_defaults** | [**AdAppliedDefaults**](AdAppliedDefaults.md) |  | [optional] |

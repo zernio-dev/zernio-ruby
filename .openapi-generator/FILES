@@ -30,6 +30,8 @@ docs/AdAccountMetricsResponse.md
 docs/AdAccountMetricsResponseMeta.md
 docs/AdAccountsApi.md
 docs/AdActivationStatus.md
+docs/AdAdSetBudget.md
+docs/AdAdSetLearning.md
 docs/AdAnalyticsResponse.md
 docs/AdAnalyticsResponseAd.md
 docs/AdAnalyticsResponseAnalytics.md
@@ -74,6 +76,8 @@ docs/AdMetricsResponse.md
 docs/AdMetricsResponseMeta.md
 docs/AdNegativeKeywordList.md
 docs/AdNegativeKeywordListKeyword.md
+docs/AdPostId.md
+docs/AdPostIdAnyOf.md
 docs/AdPromotedObject.md
 docs/AdReviewStatus.md
 docs/AdRule.md
@@ -133,6 +137,7 @@ docs/AdTargetingApi.md
 docs/AdTracking.md
 docs/AdTreeAdSet.md
 docs/AdTreeAdSetAdSetBudget.md
+docs/AdTreeAdSetAdsInner.md
 docs/AdTreeAdSetAttributionSpecInner.md
 docs/AdTreeAdSetBudget.md
 docs/AdTreeAdSetPromotedObject.md
@@ -1826,6 +1831,7 @@ docs/GetEventsOverview200Response.md
 docs/GetEventsOverview200ResponseEventNamesInner.md
 docs/GetEventsOverview200ResponsePlatformsInner.md
 docs/GetEventsOverview200ResponsePlatformsInnerDroppedToday.md
+docs/GetEventsOverview200ResponsePlatformsInnerWarningsInner.md
 docs/GetEventsOverview200ResponseSitesInner.md
 docs/GetEventsOverview200ResponseSitesInnerTotals.md
 docs/GetEventsOverview200ResponseSourcesInner.md
@@ -4653,6 +4659,8 @@ lib/zernio-sdk/models/ad.rb
 lib/zernio-sdk/models/ad_account_metrics_response.rb
 lib/zernio-sdk/models/ad_account_metrics_response_meta.rb
 lib/zernio-sdk/models/ad_activation_status.rb
+lib/zernio-sdk/models/ad_ad_set_budget.rb
+lib/zernio-sdk/models/ad_ad_set_learning.rb
 lib/zernio-sdk/models/ad_analytics_response.rb
 lib/zernio-sdk/models/ad_analytics_response_ad.rb
 lib/zernio-sdk/models/ad_analytics_response_analytics.rb
@@ -4690,6 +4698,8 @@ lib/zernio-sdk/models/ad_metrics_response.rb
 lib/zernio-sdk/models/ad_metrics_response_meta.rb
 lib/zernio-sdk/models/ad_negative_keyword_list.rb
 lib/zernio-sdk/models/ad_negative_keyword_list_keyword.rb
+lib/zernio-sdk/models/ad_post_id.rb
+lib/zernio-sdk/models/ad_post_id_any_of.rb
 lib/zernio-sdk/models/ad_promoted_object.rb
 lib/zernio-sdk/models/ad_review_status.rb
 lib/zernio-sdk/models/ad_rule.rb
@@ -4747,6 +4757,7 @@ lib/zernio-sdk/models/ad_status.rb
 lib/zernio-sdk/models/ad_tracking.rb
 lib/zernio-sdk/models/ad_tree_ad_set.rb
 lib/zernio-sdk/models/ad_tree_ad_set_ad_set_budget.rb
+lib/zernio-sdk/models/ad_tree_ad_set_ads_inner.rb
 lib/zernio-sdk/models/ad_tree_ad_set_attribution_spec_inner.rb
 lib/zernio-sdk/models/ad_tree_ad_set_budget.rb
 lib/zernio-sdk/models/ad_tree_ad_set_promoted_object.rb
@@ -6406,6 +6417,7 @@ lib/zernio-sdk/models/get_events_overview200_response.rb
 lib/zernio-sdk/models/get_events_overview200_response_event_names_inner.rb
 lib/zernio-sdk/models/get_events_overview200_response_platforms_inner.rb
 lib/zernio-sdk/models/get_events_overview200_response_platforms_inner_dropped_today.rb
+lib/zernio-sdk/models/get_events_overview200_response_platforms_inner_warnings_inner.rb
 lib/zernio-sdk/models/get_events_overview200_response_sites_inner.rb
 lib/zernio-sdk/models/get_events_overview200_response_sites_inner_totals.rb
 lib/zernio-sdk/models/get_events_overview200_response_sources_inner.rb
@@ -9179,6 +9191,8 @@ spec/models/activate_workflow200_response_workflow_spec.rb
 spec/models/ad_account_metrics_response_meta_spec.rb
 spec/models/ad_account_metrics_response_spec.rb
 spec/models/ad_activation_status_spec.rb
+spec/models/ad_ad_set_budget_spec.rb
+spec/models/ad_ad_set_learning_spec.rb
 spec/models/ad_analytics_response_ad_spec.rb
 spec/models/ad_analytics_response_analytics_spec.rb
 spec/models/ad_analytics_response_spec.rb
@@ -9216,6 +9230,8 @@ spec/models/ad_metrics_response_spec.rb
 spec/models/ad_metrics_spec.rb
 spec/models/ad_negative_keyword_list_keyword_spec.rb
 spec/models/ad_negative_keyword_list_spec.rb
+spec/models/ad_post_id_any_of_spec.rb
+spec/models/ad_post_id_spec.rb
 spec/models/ad_promoted_object_spec.rb
 spec/models/ad_review_status_spec.rb
 spec/models/ad_rule_action_one_of1_spec.rb
@@ -9273,6 +9289,7 @@ spec/models/ad_spec.rb
 spec/models/ad_status_spec.rb
 spec/models/ad_tracking_spec.rb
 spec/models/ad_tree_ad_set_ad_set_budget_spec.rb
+spec/models/ad_tree_ad_set_ads_inner_spec.rb
 spec/models/ad_tree_ad_set_attribution_spec_inner_spec.rb
 spec/models/ad_tree_ad_set_budget_spec.rb
 spec/models/ad_tree_ad_set_promoted_object_spec.rb
@@ -10932,6 +10949,7 @@ spec/models/get_events_accuracy200_response_spec.rb
 spec/models/get_events_overview200_response_event_names_inner_spec.rb
 spec/models/get_events_overview200_response_platforms_inner_dropped_today_spec.rb
 spec/models/get_events_overview200_response_platforms_inner_spec.rb
+spec/models/get_events_overview200_response_platforms_inner_warnings_inner_spec.rb
 spec/models/get_events_overview200_response_sites_inner_spec.rb
 spec/models/get_events_overview200_response_sites_inner_totals_spec.rb
 spec/models/get_events_overview200_response_sources_inner_spec.rb
