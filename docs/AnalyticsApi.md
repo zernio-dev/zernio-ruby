@@ -9,6 +9,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_analytics_dashboard**](AnalyticsApi.md#get_analytics_dashboard) | **GET** /v1/analytics/dashboard | Get an analytics dashboard |
 | [**get_analytics_delta**](AnalyticsApi.md#get_analytics_delta) | **GET** /v1/analytics/delta | Analytics changed since a cursor |
 | [**get_best_time_to_post**](AnalyticsApi.md#get_best_time_to_post) | **GET** /v1/analytics/best-time | Get best times to post |
+| [**get_campaign_manager_floodlight_report**](AnalyticsApi.md#get_campaign_manager_floodlight_report) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report |
+| [**get_campaign_manager_standard_report**](AnalyticsApi.md#get_campaign_manager_standard_report) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report |
 | [**get_content_decay**](AnalyticsApi.md#get_content_decay) | **GET** /v1/analytics/content-decay | Get content performance decay |
 | [**get_daily_metrics**](AnalyticsApi.md#get_daily_metrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics |
 | [**get_facebook_demographics**](AnalyticsApi.md#get_facebook_demographics) | **GET** /v1/analytics/facebook/demographics | Get Facebook Page demographics |
@@ -444,6 +446,160 @@ end
 ### Return type
 
 [**GetBestTimeToPost200Response**](GetBestTimeToPost200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_campaign_manager_floodlight_report
+
+> <GetCampaignManagerFloodlightReport200Response> get_campaign_manager_floodlight_report(account_id, floodlight_configuration_id, opts)
+
+Get a Campaign Manager 360 Floodlight report
+
+Conversions and revenue of each Floodlight activity of one Floodlight configuration, by day, from a CM360 Floodlight report. Click-through and view-through conversions are split out.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.  Runs like the standard report: 200 with the rows when CM360 finishes within about 20 seconds, otherwise 202 with `Retry-After`, and the same request later collects the run. Zernio reruns one saved report per CM360 user profile, named `Zernio API floodlight report`.  Needs the reports scope: 403 `campaignmanager360_reconnect_for_reports` on a connection without it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AnalyticsApi.new
+account_id = 'account_id_example' # String | Zernio account ID of the Campaign Manager 360 connection.
+floodlight_configuration_id = 'floodlight_configuration_id_example' # String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
+opts = {
+  from_date: Date.parse('2013-10-20'), # Date | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+  to_date: Date.parse('2013-10-20') # Date | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+}
+
+begin
+  # Get a Campaign Manager 360 Floodlight report
+  result = api_instance.get_campaign_manager_floodlight_report(account_id, floodlight_configuration_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_campaign_manager_floodlight_report: #{e}"
+end
+```
+
+#### Using the get_campaign_manager_floodlight_report_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetCampaignManagerFloodlightReport200Response>, Integer, Hash)> get_campaign_manager_floodlight_report_with_http_info(account_id, floodlight_configuration_id, opts)
+
+```ruby
+begin
+  # Get a Campaign Manager 360 Floodlight report
+  data, status_code, headers = api_instance.get_campaign_manager_floodlight_report_with_http_info(account_id, floodlight_configuration_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetCampaignManagerFloodlightReport200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_campaign_manager_floodlight_report_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio account ID of the Campaign Manager 360 connection. |  |
+| **floodlight_configuration_id** | **String** | Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. |  |
+| **from_date** | **Date** | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **to_date** | **Date** | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+[**GetCampaignManagerFloodlightReport200Response**](GetCampaignManagerFloodlightReport200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_campaign_manager_standard_report
+
+> <GetCampaignManagerStandardReport200Response> get_campaign_manager_standard_report(account_id, advertiser_id, opts)
+
+Get a Campaign Manager 360 standard report
+
+Impressions, clicks, media cost and total conversions of one CM360 advertiser, by day and campaign, from a CM360 standard report.  Coming soon: until Zernio enables Campaign Manager 360 reports, every call answers 403 `campaignmanager360_reconnect_for_reports`. Once enabled, accounts connected before must reconnect to grant reports access.  CM360 builds reports asynchronously. Zernio starts the run and waits up to about 20 seconds: a finished report answers 200 with its rows, a longer one answers 202 with `Retry-After`.  Send the same request again after that many seconds to collect it; the run is not started twice. Finished rows are cached for 10 minutes.  Zernio reruns one saved report per CM360 user profile, named `Zernio API standard report`, instead of creating a new report on every call.  The connection needs the reports scope: without it the call answers 403 `campaignmanager360_reconnect_for_reports` until it reconnects. `metadata.campaignmanager360.reportsEnabled` on the account says whether it has it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AnalyticsApi.new
+account_id = 'account_id_example' # String | Zernio account ID of the Campaign Manager 360 connection.
+advertiser_id = 'advertiser_id_example' # String | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
+opts = {
+  from_date: Date.parse('2013-10-20'), # Date | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+  to_date: Date.parse('2013-10-20') # Date | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
+}
+
+begin
+  # Get a Campaign Manager 360 standard report
+  result = api_instance.get_campaign_manager_standard_report(account_id, advertiser_id, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_campaign_manager_standard_report: #{e}"
+end
+```
+
+#### Using the get_campaign_manager_standard_report_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetCampaignManagerStandardReport200Response>, Integer, Hash)> get_campaign_manager_standard_report_with_http_info(account_id, advertiser_id, opts)
+
+```ruby
+begin
+  # Get a Campaign Manager 360 standard report
+  data, status_code, headers = api_instance.get_campaign_manager_standard_report_with_http_info(account_id, advertiser_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetCampaignManagerStandardReport200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_campaign_manager_standard_report_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Zernio account ID of the Campaign Manager 360 connection. |  |
+| **advertiser_id** | **String** | CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. |  |
+| **from_date** | **Date** | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **to_date** | **Date** | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
+
+### Return type
+
+[**GetCampaignManagerStandardReport200Response**](GetCampaignManagerStandardReport200Response.md)
 
 ### Authorization
 
