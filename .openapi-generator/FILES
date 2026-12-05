@@ -802,6 +802,7 @@ docs/ConnectLineCredentials200ResponseWebhook.md
 docs/ConnectLineCredentialsRequest.md
 docs/ConnectMailchimpCredentials200Response.md
 docs/ConnectMailchimpCredentialsRequest.md
+docs/ConnectManagedAdAccountConversions200Response.md
 docs/ConnectManagedAdAccountPage200Response.md
 docs/ConnectManagedAdAccountPageRequest.md
 docs/ConnectOpenAIAdsCredentials200Response.md
@@ -2900,6 +2901,9 @@ docs/ManagedAdAccountStatus.md
 docs/ManagedAdReview.md
 docs/ManagedAdReviewState.md
 docs/ManagedAdsEnrollment.md
+docs/ManagedConversions.md
+docs/ManagedConversionsDestinationsInner.md
+docs/ManagedConversionsMissedEventsInner.md
 docs/ManagedMerchantCenter.md
 docs/ManagedMerchantCenterOneClick.md
 docs/ManagedMerchantCenterVerification.md
@@ -3035,6 +3039,7 @@ docs/OpenedManagedAdAccount.md
 docs/OpenedManagedAdAccountAccount.md
 docs/OpenedManagedAdAccountConversions.md
 docs/OpenedManagedAdAccountConversionsDestinationsInner.md
+docs/OpenedManagedAdAccountConversionsMissedEventsInner.md
 docs/OpenedManagedAdAccountEnrollment.md
 docs/OrderImessageSender202Response.md
 docs/OrderImessageSenderRequest.md
@@ -5382,6 +5387,7 @@ lib/zernio-sdk/models/connect_line_credentials200_response_webhook.rb
 lib/zernio-sdk/models/connect_line_credentials_request.rb
 lib/zernio-sdk/models/connect_mailchimp_credentials200_response.rb
 lib/zernio-sdk/models/connect_mailchimp_credentials_request.rb
+lib/zernio-sdk/models/connect_managed_ad_account_conversions200_response.rb
 lib/zernio-sdk/models/connect_managed_ad_account_page200_response.rb
 lib/zernio-sdk/models/connect_managed_ad_account_page_request.rb
 lib/zernio-sdk/models/connect_open_ai_ads_credentials200_response.rb
@@ -7453,6 +7459,9 @@ lib/zernio-sdk/models/managed_ad_account_status.rb
 lib/zernio-sdk/models/managed_ad_review.rb
 lib/zernio-sdk/models/managed_ad_review_state.rb
 lib/zernio-sdk/models/managed_ads_enrollment.rb
+lib/zernio-sdk/models/managed_conversions.rb
+lib/zernio-sdk/models/managed_conversions_destinations_inner.rb
+lib/zernio-sdk/models/managed_conversions_missed_events_inner.rb
 lib/zernio-sdk/models/managed_merchant_center.rb
 lib/zernio-sdk/models/managed_merchant_center_one_click.rb
 lib/zernio-sdk/models/managed_merchant_center_verification.rb
@@ -7582,6 +7591,7 @@ lib/zernio-sdk/models/opened_managed_ad_account.rb
 lib/zernio-sdk/models/opened_managed_ad_account_account.rb
 lib/zernio-sdk/models/opened_managed_ad_account_conversions.rb
 lib/zernio-sdk/models/opened_managed_ad_account_conversions_destinations_inner.rb
+lib/zernio-sdk/models/opened_managed_ad_account_conversions_missed_events_inner.rb
 lib/zernio-sdk/models/opened_managed_ad_account_enrollment.rb
 lib/zernio-sdk/models/order_imessage_sender202_response.rb
 lib/zernio-sdk/models/order_imessage_sender_request.rb
@@ -9890,6 +9900,7 @@ spec/models/connect_line_credentials200_response_webhook_spec.rb
 spec/models/connect_line_credentials_request_spec.rb
 spec/models/connect_mailchimp_credentials200_response_spec.rb
 spec/models/connect_mailchimp_credentials_request_spec.rb
+spec/models/connect_managed_ad_account_conversions200_response_spec.rb
 spec/models/connect_managed_ad_account_page200_response_spec.rb
 spec/models/connect_managed_ad_account_page_request_spec.rb
 spec/models/connect_open_ai_ads_credentials200_response_spec.rb
@@ -11961,6 +11972,9 @@ spec/models/managed_ad_account_status_spec.rb
 spec/models/managed_ad_review_spec.rb
 spec/models/managed_ad_review_state_spec.rb
 spec/models/managed_ads_enrollment_spec.rb
+spec/models/managed_conversions_destinations_inner_spec.rb
+spec/models/managed_conversions_missed_events_inner_spec.rb
+spec/models/managed_conversions_spec.rb
 spec/models/managed_merchant_center_one_click_spec.rb
 spec/models/managed_merchant_center_spec.rb
 spec/models/managed_merchant_center_verification_spec.rb
@@ -12088,6 +12102,7 @@ spec/models/open_hours_inner_spec.rb
 spec/models/open_tracking_window_request_spec.rb
 spec/models/opened_managed_ad_account_account_spec.rb
 spec/models/opened_managed_ad_account_conversions_destinations_inner_spec.rb
+spec/models/opened_managed_ad_account_conversions_missed_events_inner_spec.rb
 spec/models/opened_managed_ad_account_conversions_spec.rb
 spec/models/opened_managed_ad_account_enrollment_spec.rb
 spec/models/opened_managed_ad_account_spec.rb

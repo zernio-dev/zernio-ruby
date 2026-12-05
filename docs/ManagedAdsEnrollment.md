@@ -6,10 +6,11 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
 | **status** | **String** | &#x60;awaiting_email_verification&#x60; until the code emailed to &#x60;contactEmail&#x60; is confirmed (&#x60;POST /v1/ads/managed/enrollment/verify-email&#x60;). Then &#x60;approved&#x60; when the checks passed, or &#x60;pending&#x60; while Zernio reviews it. &#x60;rejected&#x60; gives &#x60;decisionReason&#x60;. |  |
+| **entity_type** | **String** | Who applied: a business, or a person (a sole trader, for example). |  |
 | **legal_name** | **String** |  |  |
 | **website** | **String** |  |  |
 | **industry** | **String** | One of the industry ids &#x60;POST /v1/ads/managed/enrollment&#x60; accepts. |  |
-| **vat_id** | **String** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. |  |
+| **vat_id** | **String** | The tax id applied with: an EU VAT number, or the business&#39;s tax id elsewhere. An empty string when an individual applied without one. |  |
 | **country** | **String** | Two-letter country code. |  |
 | **currency** | **String** | Always &#x60;USD&#x60; for now. |  |
 | **contact_name** | **String** |  |  |
@@ -35,6 +36,7 @@ require 'zernio-sdk'
 instance = Zernio::ManagedAdsEnrollment.new(
   id: null,
   status: null,
+  entity_type: null,
   legal_name: null,
   website: null,
   industry: null,

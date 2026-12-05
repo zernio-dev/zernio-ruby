@@ -7,6 +7,7 @@
 | **state** | **String** |  | [optional] |
 | **automatic** | **Boolean** |  | [optional] |
 | **destinations** | [**Array&lt;OpenedManagedAdAccountConversionsDestinationsInner&gt;**](OpenedManagedAdAccountConversionsDestinationsInner.md) |  | [optional] |
+| **missed_events** | [**Array&lt;OpenedManagedAdAccountConversionsMissedEventsInner&gt;**](OpenedManagedAdAccountConversionsMissedEventsInner.md) | With &#x60;connected&#x60;: events the network refused while the others connected. Set them up from Conversions. | [optional] |
 | **reason** | **String** | With &#x60;not_connected&#x60;: why. | [optional] |
 
 ## Example
@@ -18,6 +19,7 @@ instance = Zernio::OpenedManagedAdAccountConversions.new(
   state: null,
   automatic: null,
   destinations: null,
+  missed_events: null,
   reason: null
 )
 ```

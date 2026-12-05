@@ -26,7 +26,8 @@
 | **monthly_cap_cents** | **Integer** | Your own monthly cap on the account, in cents. Null when none. |  |
 | **spend_month_cents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in cents. |  |
 | **resumed_at** | **Time** | When Zernio last switched the account&#39;s campaigns back on after a pause. |  |
-| **created_at** | **Time** | When the account was asked for. | [optional] |
+| **created_at** | **Time** | When the account was asked for. |  |
+| **conversions** | [**ManagedConversions**](ManagedConversions.md) |  |  |
 
 ## Example
 
@@ -56,7 +57,8 @@ instance = Zernio::GetAdBudget200ResponseAdBudgetAccountsInner.new(
   monthly_cap_cents: null,
   spend_month_cents: null,
   resumed_at: null,
-  created_at: null
+  created_at: null,
+  conversions: null
 )
 ```
 
