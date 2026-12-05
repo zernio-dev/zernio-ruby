@@ -4,10 +4,74 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**delete_o_auth_client**](OAuthServerApi.md#delete_o_auth_client) | **DELETE** /oauth/register/{clientId} | Delete an OAuth client |
 | [**exchange_o_auth_token**](OAuthServerApi.md#exchange_o_auth_token) | **POST** /oauth/token | Exchange a code or refresh token |
 | [**get_o_auth_user_info**](OAuthServerApi.md#get_o_auth_user_info) | **GET** /oauth/userinfo | Get the signed-in user |
 | [**register_o_auth_client**](OAuthServerApi.md#register_o_auth_client) | **POST** /oauth/register | Register an OAuth client |
 | [**revoke_o_auth_token**](OAuthServerApi.md#revoke_o_auth_token) | **POST** /oauth/revoke | Revoke a token |
+
+
+## delete_o_auth_client
+
+> delete_o_auth_client(client_id)
+
+Delete an OAuth client
+
+Client deletion (RFC 7592). Send the `registration_access_token` from the registration response as `Authorization: Bearer <token>` to the `registration_client_uri`.  Every grant of the client is revoked: its access and refresh tokens stop working at once, its unused codes too, and it leaves every user's Connected apps. The `client_id` stops working.  A client registered before registration access tokens existed has none and cannot be deleted here. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+
+api_instance = Zernio::OAuthServerApi.new
+client_id = 'client_id_example' # String | The `client_id`, starting with late_cid_.
+
+begin
+  # Delete an OAuth client
+  api_instance.delete_o_auth_client(client_id)
+rescue Zernio::ApiError => e
+  puts "Error when calling OAuthServerApi->delete_o_auth_client: #{e}"
+end
+```
+
+#### Using the delete_o_auth_client_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> delete_o_auth_client_with_http_info(client_id)
+
+```ruby
+begin
+  # Delete an OAuth client
+  data, status_code, headers = api_instance.delete_o_auth_client_with_http_info(client_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling OAuthServerApi->delete_o_auth_client_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **client_id** | **String** | The &#x60;client_id&#x60;, starting with late_cid_. |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 
 ## exchange_o_auth_token
@@ -16,7 +80,7 @@ All URIs are relative to *https://zernio.com/api*
 
 Exchange a code or refresh token
 
-The token endpoint (RFC 6749). Send `application/x-www-form-urlencoded` (a JSON body is also read). Confidential clients authenticate with `client_secret` in the body (`client_secret_post`) or HTTP Basic (`client_secret_basic`); public clients send only `client_id`.  - `authorization_code`: send `code`, the same `redirect_uri` as the authorization request, and `code_verifier`. A code is single-use and expires after 10 minutes. - `refresh_token`: send `refresh_token`. Every refresh returns a new refresh token and retires the one you sent. Pass `scope` to narrow the new tokens to a subset of the grant. - A retired refresh token keeps working for 60 seconds, and after that until its replacement is used, so concurrent refreshes or a lost response do not log the user out.  Responses are sent with `Cache-Control: no-store`. 
+The token endpoint (RFC 6749). Send `application/x-www-form-urlencoded` (a JSON body is also read). Confidential clients authenticate with `client_secret` in the body (`client_secret_post`) or HTTP Basic (`client_secret_basic`); public clients send only `client_id`.  - `authorization_code`: send `code`, the same `redirect_uri` as the authorization request, and `code_verifier`. A code is single-use and expires after 10 minutes. - `refresh_token`: send `refresh_token`. Every refresh returns a new refresh token and retires the one you sent. Pass `scope` to narrow the new tokens to a subset of the grant. - A retired refresh token keeps working for 60 seconds, and after that until its replacement is used, so concurrent refreshes or a lost response do not log the user out. - Refresh token reuse: a retired refresh token sent again after that, once its replacement has been used, revokes the whole grant (every access and refresh token of the authorization) and answers `invalid_grant` with `Refresh token reused; authorization revoked`. The user has to authorize the app again.  Responses are sent with `Cache-Control: no-store`. 
 
 ### Examples
 
@@ -164,7 +228,7 @@ This endpoint does not need any parameter.
 
 Register an OAuth client
 
-Open dynamic client registration (RFC 7591): no API key and no approval step. Register once per app (or per install for native and MCP clients) and keep the `client_id`.  - `redirect_uris`: 1 to 10. https URIs, http loopback (`http://127.0.0.1`, `http://[::1]`, `http://localhost`, any port) and private-use app schemes (`myapp://callback`) are accepted. No fragments or embedded credentials. At `/oauth/authorize` the `redirect_uri` must match one exactly, except the port of a loopback URI. - `token_endpoint_auth_method`: `none` (public client, the default), `client_secret_post` or `client_secret_basic` (confidential). PKCE is required for every client either way. - `scope`: what the client may request, from the scopes of the `oauth2` security scheme. Omit it to allow every resource scope (`email` must be named). - `logo_uri`: shown on the consent screen. Kept only when it is a public https URL on the same registrable domain as every non-loopback redirect URI; otherwise dropped without an error. - There is no endpoint to update or delete a client: register a new one. - Limited to 5 registrations a minute per IP address. 
+Open dynamic client registration (RFC 7591): no API key and no approval step. Register once per app (or per install for native and MCP clients) and keep the `client_id`.  - `redirect_uris`: 1 to 10. https URIs, http loopback (`http://127.0.0.1`, `http://[::1]`, `http://localhost`, any port) and private-use app schemes (`myapp://callback`) are accepted. No fragments or embedded credentials. At `/oauth/authorize` the `redirect_uri` must match one exactly, except the port of a loopback URI. - `token_endpoint_auth_method`: `none` (public client, the default), `client_secret_post` or `client_secret_basic` (confidential). PKCE is required for every client either way. - `scope`: what the client may request, from the scopes of the `oauth2` security scheme. Omit it to allow every resource scope (`email` must be named). - `logo_uri`: shown on the consent screen. Kept only when it is a public https URL on the same registrable domain as every non-loopback redirect URI; otherwise dropped without an error. - The response carries a `registration_access_token` and a `registration_client_uri`: send `DELETE` there with the token to delete the client (RFC 7592). There is no endpoint to update a client: register a new one. - Limited to 5 registrations a minute per IP address. 
 
 ### Examples
 
@@ -228,7 +292,7 @@ No authorization required
 
 Revoke a token
 
-Token revocation (RFC 7009). Send a current access token or your latest refresh token as `token`, with the same client authentication as the token endpoint.  Revoking either one ends the whole authorization: every access and refresh token of that grant stops working at once, and the app leaves the user's Connected apps.  Answers 200 with an empty body whether or not the token was live, so a revoked, expired or unknown token tells you nothing. 
+Token revocation (RFC 7009). Send a current access token or any refresh token of the authorization, one already retired by a refresh included, as `token`, with the same client authentication as the token endpoint.  Revoking either one ends the whole authorization: every access and refresh token of that grant stops working at once, and the app leaves the user's Connected apps.  Answers 200 with an empty body whether or not the token was live, so a revoked, expired or unknown token tells you nothing. 
 
 ### Examples
 

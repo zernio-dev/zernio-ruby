@@ -15,6 +15,8 @@
 | **token_endpoint_auth_method** | **String** |  |  |
 | **scope** | **String** | Space-separated scopes the client may request. |  |
 | **logo_uri** | **String** | Present when the logo was kept (see the request field). | [optional] |
+| **registration_access_token** | **String** | Shown once. Authenticates DELETE on registration_client_uri (RFC 7592). | [optional] |
+| **registration_client_uri** | **String** | https://zernio.com/api/oauth/register/{client_id}. | [optional] |
 
 ## Example
 
@@ -32,7 +34,9 @@ instance = Zernio::OAuthClientRegistration.new(
   response_types: null,
   token_endpoint_auth_method: null,
   scope: null,
-  logo_uri: null
+  logo_uri: null,
+  registration_access_token: null,
+  registration_client_uri: null
 )
 ```
 
