@@ -29,6 +29,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**connect_shopify_with_token**](ConnectApi.md#connect_shopify_with_token) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token |
 | [**connect_slack_channel**](ConnectApi.md#connect_slack_channel) | **POST** /v1/connect/slack | Connect a Slack channel |
 | [**connect_snapchat_ads_credentials**](ConnectApi.md#connect_snapchat_ads_credentials) | **POST** /v1/connect/snapchat-ads/credentials | Connect a Snapchat Ads pixel |
+| [**connect_spotify_ads_credentials**](ConnectApi.md#connect_spotify_ads_credentials) | **POST** /v1/connect/spotify-ads/credentials | Connect Spotify Ads conversions |
 | [**connect_taboola_ads_credentials**](ConnectApi.md#connect_taboola_ads_credentials) | **POST** /v1/connect/taboola-ads/credentials | Connect a Taboola account |
 | [**connect_trade_desk_ads_credentials**](ConnectApi.md#connect_trade_desk_ads_credentials) | **POST** /v1/connect/tradedesk-ads/credentials | Connect a Trade Desk tracking tag |
 | [**connect_trade_desk_ads_partner**](ConnectApi.md#connect_trade_desk_ads_partner) | **POST** /v1/connect/tradedesk-ads/partner | Connect a Trade Desk partner for ads management |
@@ -1887,6 +1888,75 @@ end
 ### Return type
 
 [**ConnectSnapchatAdsCredentials200Response**](ConnectSnapchatAdsCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_spotify_ads_credentials
+
+> <ConnectSpotifyAdsCredentials200Response> connect_spotify_ads_credentials(connect_spotify_ads_credentials_request)
+
+Connect Spotify Ads conversions
+
+Connect a Spotify Ads Conversions API connection with its Connection ID and the long-lived access token Spotify Ads Manager generates for it (Events, Connect data source, Conversions API, Generate token; Business Admins only). The token is stored encrypted.  - Spotify cannot check a token without an event, and a new one can take 20 minutes to work, so it is not checked here. - Events Spotify refuses in the first 30 minutes are sent again. After that, a refused token makes the connection ask to be reconnected.  The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).  - Each event needs `ipAddress`, an `email` or a `phone` (both sent SHA-256 hashed). - `eventId` is sent as Spotify's `event_id`, so the same event from the Spotify Pixel and from Zernio counts once. - `PageView`, `ViewContent`, `AddToCart`, `InitiateCheckout`, `Purchase`, `Lead` and `CompleteRegistration` map to Spotify's events; `CUSTOM_EVENT_1` to `CUSTOM_EVENT_5` pass through.  Requires the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_spotify_ads_credentials_request = Zernio::ConnectSpotifyAdsCredentialsRequest.new({access_token: 'access_token_example', spotify_connection_id: 'spotify_connection_id_example', profile_id: 'profile_id_example'}) # ConnectSpotifyAdsCredentialsRequest | 
+
+begin
+  # Connect Spotify Ads conversions
+  result = api_instance.connect_spotify_ads_credentials(connect_spotify_ads_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_spotify_ads_credentials: #{e}"
+end
+```
+
+#### Using the connect_spotify_ads_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectSpotifyAdsCredentials200Response>, Integer, Hash)> connect_spotify_ads_credentials_with_http_info(connect_spotify_ads_credentials_request)
+
+```ruby
+begin
+  # Connect Spotify Ads conversions
+  data, status_code, headers = api_instance.connect_spotify_ads_credentials_with_http_info(connect_spotify_ads_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectSpotifyAdsCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_spotify_ads_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_spotify_ads_credentials_request** | [**ConnectSpotifyAdsCredentialsRequest**](ConnectSpotifyAdsCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectSpotifyAdsCredentials200Response**](ConnectSpotifyAdsCredentials200Response.md)
 
 ### Authorization
 

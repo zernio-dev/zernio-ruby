@@ -32,6 +32,7 @@
 | **last_accrued_views** | **Integer** |  |  |
 | **accrued_cents** | **Integer** |  |  |
 | **approved_cents** | **Integer** |  |  |
+| **view_bonus_cents** | **Integer** | The part of &#x60;accruedCents&#x60; that view bonus tiers paid (see &#x60;viewBonuses&#x60; on per-post economics). |  |
 | **authenticity_score** | **Integer** |  |  |
 | **authenticity_confidence** | **Float** |  |  |
 | **flags** | [**Array&lt;CampaignSubmissionFlag&gt;**](CampaignSubmissionFlag.md) |  |  |
@@ -81,6 +82,7 @@ instance = Zernio::CampaignSubmissionDetail.new(
   last_accrued_views: null,
   accrued_cents: null,
   approved_cents: null,
+  view_bonus_cents: null,
   authenticity_score: null,
   authenticity_confidence: null,
   flags: null,

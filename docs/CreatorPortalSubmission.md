@@ -16,6 +16,7 @@
 | **engagements** | **Integer** | The campaign engagement types summed at the latest read. Null until the post is read. |  |
 | **views_from_ads** | **Integer** | Views that came from ads the creator ran, on YouTube and X. Null where the platform does not report them or before the first read. |  |
 | **earned_cents** | **Integer** |  |  |
+| **view_bonus_cents** | **Integer** | The part of &#x60;earnedCents&#x60; that view bonuses paid. |  |
 | **reject_reason** | **String** |  |  |
 | **flags** | **Array&lt;String&gt;** | Creator-safe flags only. Every other review flag shows as &#x60;under_review&#x60;. |  |
 | **tracking_ends_at** | **Time** |  |  |
@@ -39,6 +40,7 @@ instance = Zernio::CreatorPortalSubmission.new(
   engagements: null,
   views_from_ads: null,
   earned_cents: null,
+  view_bonus_cents: null,
   reject_reason: null,
   flags: null,
   tracking_ends_at: null,
