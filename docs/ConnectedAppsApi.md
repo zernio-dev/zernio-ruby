@@ -14,7 +14,7 @@ All URIs are relative to *https://zernio.com/api*
 
 List connected apps
 
-Returns the OAuth clients (AI assistants and MCP connectors) the authenticated user has authorized and that still hold a live token.  Requires a session or a full-access API key. A profile-scoped API key, a restricted (zrk_) API key, or an OAuth access token is rejected with 403: an app must not be able to enumerate its sibling authorizations, and connected-app management is admin-plane. 
+Returns the OAuth clients (third-party apps, AI assistants and MCP connectors) the authenticated user has authorized and that still hold a live token.  Requires a session or a full-access API key. A profile-scoped API key, a restricted (zrk_) API key, or an OAuth access token is rejected with 403: an app must not be able to enumerate its sibling authorizations, and connected-app management is admin-plane. 
 
 ### Examples
 
@@ -23,7 +23,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -89,7 +89,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 

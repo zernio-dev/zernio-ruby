@@ -11,6 +11,7 @@
 | **auth_type** | **String** |  | [optional] |
 | **scope** | **String** | Granted OAuth scopes, space-separated. Null for API keys. | [optional] |
 | **audience** | **String** | Resource the OAuth token was issued for (RFC 8707), for example https://mcp.zernio.com/mcp. Null for API keys and for tokens issued without one. | [optional] |
+| **workspace_id** | **String** | The workspace the credential acts in: for an OAuth token, the one the user picked on the consent screen. Key your stored connection on userId and workspaceId. Null for a credential of an account with no workspace yet. | [optional] |
 
 ## Example
 
@@ -24,7 +25,8 @@ instance = Zernio::VerifyCredential200Response.new(
   email: null,
   auth_type: null,
   scope: null,
-  audience: null
+  audience: null,
+  workspace_id: null
 )
 ```
 

@@ -144,7 +144,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -215,7 +215,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -355,7 +355,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -424,7 +424,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -499,7 +499,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -568,7 +568,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -673,7 +673,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -742,7 +742,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -811,7 +811,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -880,7 +880,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -949,7 +949,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1018,7 +1018,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1087,7 +1087,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1156,7 +1156,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1224,7 +1224,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1293,7 +1293,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1362,7 +1362,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1431,7 +1431,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1500,7 +1500,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1569,7 +1569,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1638,7 +1638,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1707,7 +1707,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1776,7 +1776,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1844,7 +1844,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1913,7 +1913,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -1982,7 +1982,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2051,7 +2051,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2125,7 +2125,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2194,7 +2194,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2263,7 +2263,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2332,7 +2332,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2405,7 +2405,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2479,7 +2479,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2548,7 +2548,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2617,7 +2617,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2692,7 +2692,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2761,7 +2761,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2830,7 +2830,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2899,7 +2899,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -2970,7 +2970,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3039,7 +3039,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3110,7 +3110,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3178,7 +3178,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3251,7 +3251,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3325,7 +3325,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3407,7 +3407,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3482,7 +3482,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3551,7 +3551,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3620,7 +3620,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3737,7 +3737,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3803,7 +3803,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3882,7 +3882,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -3955,7 +3955,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4037,7 +4037,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4117,7 +4117,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4207,7 +4207,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4297,7 +4297,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4372,7 +4372,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4439,7 +4439,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4508,7 +4508,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4577,7 +4577,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4646,7 +4646,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4715,7 +4715,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4784,7 +4784,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4855,7 +4855,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -4929,7 +4929,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5006,7 +5006,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5086,7 +5086,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5161,7 +5161,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5232,7 +5232,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5310,7 +5310,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5385,7 +5385,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5451,7 +5451,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5527,7 +5527,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5607,7 +5607,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5682,7 +5682,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5761,7 +5761,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5830,7 +5830,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5900,7 +5900,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -5974,7 +5974,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6043,7 +6043,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6114,7 +6114,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6198,7 +6198,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6267,7 +6267,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6351,7 +6351,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6435,7 +6435,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6509,7 +6509,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6586,7 +6586,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6661,7 +6661,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6734,7 +6734,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6807,7 +6807,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6878,7 +6878,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -6951,7 +6951,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7032,7 +7032,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7105,7 +7105,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7184,7 +7184,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7253,7 +7253,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7329,7 +7329,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7403,7 +7403,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7477,7 +7477,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7551,7 +7551,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7625,7 +7625,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7699,7 +7699,7 @@ Zernio.configure do |config|
   # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
   # config.api_key_prefix['X-Connect-Token'] = 'Bearer'
 
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7768,7 +7768,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7837,7 +7837,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7906,7 +7906,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -7979,7 +7979,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8050,7 +8050,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8123,7 +8123,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8192,7 +8192,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8263,7 +8263,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8332,7 +8332,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8403,7 +8403,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8474,7 +8474,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8545,7 +8545,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8616,7 +8616,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8687,7 +8687,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8758,7 +8758,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8829,7 +8829,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8900,7 +8900,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -8969,7 +8969,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 
@@ -9042,7 +9042,7 @@ require 'time'
 require 'zernio-sdk'
 # setup authorization
 Zernio.configure do |config|
-  # Configure Bearer authorization (JWT): bearerAuth
+  # Configure Bearer authorization: bearerAuth
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
 

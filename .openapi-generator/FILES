@@ -2007,6 +2007,7 @@ docs/GetMessengerGreeting200Response.md
 docs/GetMessengerIceBreakers200Response.md
 docs/GetMessengerMenu200Response.md
 docs/GetMetaSavedAudience200Response.md
+docs/GetOAuthUserInfo200Response.md
 docs/GetPaddleSettings200Response.md
 docs/GetPageWebhookSubscription200Response.md
 docs/GetPayoutBatch200Response.md
@@ -2989,6 +2990,10 @@ docs/OAuthAppSetupScopeAreasInner.md
 docs/OAuthAppSlackEvents.md
 docs/OAuthAppWebhook.md
 docs/OAuthAppWebhookObject.md
+docs/OAuthClientRegistration.md
+docs/OAuthError.md
+docs/OAuthServerApi.md
+docs/OAuthTokenResponse.md
 docs/OnBrandedCallingIdentityActionRequiredRequest.md
 docs/OnBrandedCallingIdentityActionRequiredRequestIdentity.md
 docs/OnBrandedCallingIdentityStatusUpdatedRequest.md
@@ -3214,6 +3219,7 @@ docs/RedditSearchApi.md
 docs/RedeliverWebhookEventRequest.md
 docs/RegisterImessageSender200Response.md
 docs/RegisterImessageSenderRequest.md
+docs/RegisterOAuthClientRequest.md
 docs/RegisterWhatsAppNumber200Response.md
 docs/RegisterWhatsAppNumberRequest.md
 docs/RejectCampaignDraftRequest.md
@@ -4568,6 +4574,7 @@ lib/zernio-sdk/api/mentions_api.rb
 lib/zernio-sdk/api/messages_api.rb
 lib/zernio-sdk/api/messaging_ads_api.rb
 lib/zernio-sdk/api/metrics_api.rb
+lib/zernio-sdk/api/o_auth_server_api.rb
 lib/zernio-sdk/api/phone_numbers_api.rb
 lib/zernio-sdk/api/posts_api.rb
 lib/zernio-sdk/api/product_catalogs_api.rb
@@ -6558,6 +6565,7 @@ lib/zernio-sdk/models/get_messenger_greeting200_response.rb
 lib/zernio-sdk/models/get_messenger_ice_breakers200_response.rb
 lib/zernio-sdk/models/get_messenger_menu200_response.rb
 lib/zernio-sdk/models/get_meta_saved_audience200_response.rb
+lib/zernio-sdk/models/get_o_auth_user_info200_response.rb
 lib/zernio-sdk/models/get_paddle_settings200_response.rb
 lib/zernio-sdk/models/get_page_webhook_subscription200_response.rb
 lib/zernio-sdk/models/get_payout_batch200_response.rb
@@ -7527,6 +7535,9 @@ lib/zernio-sdk/models/o_auth_app_setup_scope_areas_inner.rb
 lib/zernio-sdk/models/o_auth_app_slack_events.rb
 lib/zernio-sdk/models/o_auth_app_webhook.rb
 lib/zernio-sdk/models/o_auth_app_webhook_object.rb
+lib/zernio-sdk/models/o_auth_client_registration.rb
+lib/zernio-sdk/models/o_auth_error.rb
+lib/zernio-sdk/models/o_auth_token_response.rb
 lib/zernio-sdk/models/on_branded_calling_identity_action_required_request.rb
 lib/zernio-sdk/models/on_branded_calling_identity_action_required_request_identity.rb
 lib/zernio-sdk/models/on_branded_calling_identity_status_updated_request.rb
@@ -7743,6 +7754,7 @@ lib/zernio-sdk/models/reddit_post.rb
 lib/zernio-sdk/models/redeliver_webhook_event_request.rb
 lib/zernio-sdk/models/register_imessage_sender200_response.rb
 lib/zernio-sdk/models/register_imessage_sender_request.rb
+lib/zernio-sdk/models/register_o_auth_client_request.rb
 lib/zernio-sdk/models/register_whats_app_number200_response.rb
 lib/zernio-sdk/models/register_whats_app_number_request.rb
 lib/zernio-sdk/models/reject_campaign_draft_request.rb
@@ -9072,6 +9084,7 @@ spec/api/mentions_api_spec.rb
 spec/api/messages_api_spec.rb
 spec/api/messaging_ads_api_spec.rb
 spec/api/metrics_api_spec.rb
+spec/api/o_auth_server_api_spec.rb
 spec/api/phone_numbers_api_spec.rb
 spec/api/posts_api_spec.rb
 spec/api/product_catalogs_api_spec.rb
@@ -11057,6 +11070,7 @@ spec/models/get_messenger_greeting200_response_spec.rb
 spec/models/get_messenger_ice_breakers200_response_spec.rb
 spec/models/get_messenger_menu200_response_spec.rb
 spec/models/get_meta_saved_audience200_response_spec.rb
+spec/models/get_o_auth_user_info200_response_spec.rb
 spec/models/get_paddle_settings200_response_spec.rb
 spec/models/get_page_webhook_subscription200_response_spec.rb
 spec/models/get_payout_batch200_response_spec.rb
@@ -12026,6 +12040,9 @@ spec/models/o_auth_app_slack_events_spec.rb
 spec/models/o_auth_app_spec.rb
 spec/models/o_auth_app_webhook_object_spec.rb
 spec/models/o_auth_app_webhook_spec.rb
+spec/models/o_auth_client_registration_spec.rb
+spec/models/o_auth_error_spec.rb
+spec/models/o_auth_token_response_spec.rb
 spec/models/on_branded_calling_identity_action_required_request_identity_spec.rb
 spec/models/on_branded_calling_identity_action_required_request_spec.rb
 spec/models/on_branded_calling_identity_status_updated_request_identity_spec.rb
@@ -12242,6 +12259,7 @@ spec/models/reddit_post_spec.rb
 spec/models/redeliver_webhook_event_request_spec.rb
 spec/models/register_imessage_sender200_response_spec.rb
 spec/models/register_imessage_sender_request_spec.rb
+spec/models/register_o_auth_client_request_spec.rb
 spec/models/register_whats_app_number200_response_spec.rb
 spec/models/register_whats_app_number_request_spec.rb
 spec/models/reject_campaign_draft_request_spec.rb
