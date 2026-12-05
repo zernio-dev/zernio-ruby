@@ -2508,6 +2508,9 @@ docs/ListAdLabels200Response.md
 docs/ListAdLabels200ResponseDataInner.md
 docs/ListAdLabels200ResponsePaging.md
 docs/ListAdNegativeKeywordLists200Response.md
+docs/ListAdPresets200Response.md
+docs/ListAdPresets200ResponsePresetsInner.md
+docs/ListAdPresets200ResponsePresetsInnerWelcomeMessage.md
 docs/ListAdRuleActivity200Response.md
 docs/ListAdRuleAlerts200Response.md
 docs/ListAdRuleAlerts200ResponseAlertsInner.md
@@ -7068,6 +7071,9 @@ lib/zernio-sdk/models/list_ad_labels200_response.rb
 lib/zernio-sdk/models/list_ad_labels200_response_data_inner.rb
 lib/zernio-sdk/models/list_ad_labels200_response_paging.rb
 lib/zernio-sdk/models/list_ad_negative_keyword_lists200_response.rb
+lib/zernio-sdk/models/list_ad_presets200_response.rb
+lib/zernio-sdk/models/list_ad_presets200_response_presets_inner.rb
+lib/zernio-sdk/models/list_ad_presets200_response_presets_inner_welcome_message.rb
 lib/zernio-sdk/models/list_ad_rule_activity200_response.rb
 lib/zernio-sdk/models/list_ad_rule_alerts200_response.rb
 lib/zernio-sdk/models/list_ad_rule_alerts200_response_alerts_inner.rb
@@ -11582,6 +11588,9 @@ spec/models/list_ad_labels200_response_data_inner_spec.rb
 spec/models/list_ad_labels200_response_paging_spec.rb
 spec/models/list_ad_labels200_response_spec.rb
 spec/models/list_ad_negative_keyword_lists200_response_spec.rb
+spec/models/list_ad_presets200_response_presets_inner_spec.rb
+spec/models/list_ad_presets200_response_presets_inner_welcome_message_spec.rb
+spec/models/list_ad_presets200_response_spec.rb
 spec/models/list_ad_rule_activity200_response_spec.rb
 spec/models/list_ad_rule_alerts200_response_alerts_inner_spec.rb
 spec/models/list_ad_rule_alerts200_response_spec.rb

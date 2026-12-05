@@ -28,6 +28,7 @@
 | **other_networks** | [**Array&lt;ConversionAuditReportOtherNetworksInner&gt;**](ConversionAuditReportOtherNetworksInner.md) | Ad networks found that the score does not cover. &#x60;relaySupported&#x60; is true when Zernio can send them conversions. | [optional] |
 | **other_networks_configured** | [**Array&lt;ConversionAuditReportOtherNetworksInner&gt;**](ConversionAuditReportOtherNetworksInner.md) | Rendered scans: unscored ad networks found only in a Google Tag Manager container that the visit never saw load or send. Not counted in &#x60;otherNetworks&#x60;. | [optional] |
 | **favicon_url** | **String** | The site&#39;s icon. Absent when the site was unreachable. | [optional] |
+| **favicon_data** | **String** | The site&#39;s icon as a small &#x60;data:&#x60; URI (a 64 px PNG or a small SVG), to show it without another request. Absent when no icon was found during the scan. | [optional] |
 | **summary** | **String** | One-paragraph summary of the audit. |  |
 
 ## Example
@@ -60,6 +61,7 @@ instance = Zernio::ConversionAuditReport.new(
   other_networks: null,
   other_networks_configured: null,
   favicon_url: null,
+  favicon_data: null,
   summary: null
 )
 ```
