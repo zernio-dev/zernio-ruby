@@ -26,6 +26,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**connect_open_ai_ads_credentials**](ConnectApi.md#connect_open_ai_ads_credentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account |
 | [**connect_outbrain_ads_credentials**](ConnectApi.md#connect_outbrain_ads_credentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer |
 | [**connect_paddle_credentials**](ConnectApi.md#connect_paddle_credentials) | **POST** /v1/connect/paddle/credentials | Connect a Paddle account |
+| [**connect_quora_ads_credentials**](ConnectApi.md#connect_quora_ads_credentials) | **POST** /v1/connect/quora-ads/credentials | Connect Quora Ads conversions |
 | [**connect_shopify_with_token**](ConnectApi.md#connect_shopify_with_token) | **POST** /v1/connect/shopify/token | Connect a Shopify store with a custom-app Admin token |
 | [**connect_slack_channel**](ConnectApi.md#connect_slack_channel) | **POST** /v1/connect/slack | Connect a Slack channel |
 | [**connect_snapchat_ads_credentials**](ConnectApi.md#connect_snapchat_ads_credentials) | **POST** /v1/connect/snapchat-ads/credentials | Connect a Snapchat Ads pixel |
@@ -1682,6 +1683,75 @@ end
 ### Return type
 
 [**ConnectPaddleCredentials200Response**](ConnectPaddleCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_quora_ads_credentials
+
+> <ConnectQuoraAdsCredentials200Response> connect_quora_ads_credentials(connect_quora_ads_credentials_request)
+
+Connect Quora Ads conversions
+
+Connect a Quora Ads account with its Account ID and a Conversion API token from Quora Ads Manager (Conversion API tab, Generate Token). The token is stored encrypted.  - Quora cannot check a token without an event, so it is not checked here. A token Quora refuses later makes the connection ask to be reconnected.  The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).  - Each event needs `clickIds.qclid`, the Quora click id of the ad click. The Quora pixel keeps it in the `quora_qclid` cookie. - `eventId` is sent as Quora's `event_id`, so the same event from the Quora pixel and from Zernio counts once. - `Lead` maps to `GenerateLead`; `Purchase`, `CompleteRegistration`, `ViewContent`, `Search`, `AddToCart`, `AddToWishlist`, `InitiateCheckout` and `AddPaymentInfo` keep their names; `Generic` and `AppInstall` pass through.  Requires the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_quora_ads_credentials_request = Zernio::ConnectQuoraAdsCredentialsRequest.new({access_token: 'access_token_example', quora_account_id: 'quora_account_id_example', profile_id: 'profile_id_example'}) # ConnectQuoraAdsCredentialsRequest | 
+
+begin
+  # Connect Quora Ads conversions
+  result = api_instance.connect_quora_ads_credentials(connect_quora_ads_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_quora_ads_credentials: #{e}"
+end
+```
+
+#### Using the connect_quora_ads_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectQuoraAdsCredentials200Response>, Integer, Hash)> connect_quora_ads_credentials_with_http_info(connect_quora_ads_credentials_request)
+
+```ruby
+begin
+  # Connect Quora Ads conversions
+  data, status_code, headers = api_instance.connect_quora_ads_credentials_with_http_info(connect_quora_ads_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectQuoraAdsCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_quora_ads_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_quora_ads_credentials_request** | [**ConnectQuoraAdsCredentialsRequest**](ConnectQuoraAdsCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectQuoraAdsCredentials200Response**](ConnectQuoraAdsCredentials200Response.md)
 
 ### Authorization
 
