@@ -8,7 +8,7 @@
 | **profile_id** | **String** | Internal Zernio profile ID this account belongs to. |  |
 | **platform** | **String** | Ad platform identifier. Currently always &#x60;metaads&#x60;. |  |
 | **username** | **String** | Display username of the connected ad-platform account. |  |
-| **display_name** | **String** | Human-readable display name of the account, when available. | [optional] |
+| **display_name** | **String** | Human-readable display name of the account, or null when it has none. | [optional] |
 
 ## Example
 
