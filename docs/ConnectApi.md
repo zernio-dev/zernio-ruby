@@ -10,6 +10,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**complete_telegram_connect**](ConnectApi.md#complete_telegram_connect) | **PATCH** /v1/connect/telegram | Check Telegram status |
 | [**complete_whats_app_phone_selection**](ConnectApi.md#complete_whats_app_phone_selection) | **POST** /v1/connect/whatsapp/select-phone-number | Complete number selection |
 | [**configure_tik_tok_ads_brand_identity**](ConnectApi.md#configure_tik_tok_ads_brand_identity) | **PATCH** /v1/connect/tiktok-ads | Set TikTok brand identity |
+| [**connect_ad_roll_ads_credentials**](ConnectApi.md#connect_ad_roll_ads_credentials) | **POST** /v1/connect/adroll-ads/credentials | Connect AdRoll conversions |
 | [**connect_ads**](ConnectApi.md#connect_ads) | **GET** /v1/connect/{platform}/ads | Connect ads for a platform |
 | [**connect_app_lovin_ads_credentials**](ConnectApi.md#connect_app_lovin_ads_credentials) | **POST** /v1/connect/applovin-ads/credentials | Connect an AppLovin account (not available yet) |
 | [**connect_attentive_credentials**](ConnectApi.md#connect_attentive_credentials) | **POST** /v1/connect/attentive/credentials | Connect an Attentive company |
@@ -545,6 +546,75 @@ end
 ### Return type
 
 [**ConfigureTikTokAdsBrandIdentity200Response**](ConfigureTikTokAdsBrandIdentity200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_ad_roll_ads_credentials
+
+> <ConnectAdRollAdsCredentials200Response> connect_ad_roll_ads_credentials(connect_ad_roll_ads_credentials_request)
+
+Connect AdRoll conversions
+
+Connect an AdRoll advertisable with its Advertisable EID, its Pixel EID and the Server Access Token for the AdRoll Conversions and Events API. The token is stored encrypted.  - Your AdRoll account manager (or AdRoll Customer Support) issues the Server Access Token on request. It is not self-serve, and it is not a Personal Access Token. - Both EIDs are in your AdRoll Pixel code (Analytics, Insights, Website, View Pixel), as `adroll_adv_id` and `adroll_pix_id`. - AdRoll cannot check a token without an event, so it is not checked here. A token AdRoll refuses makes the connection ask to be reconnected.  The account then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).  - Each event needs the AdRoll click id (`clickIds.adct`) or first-party cookie (`clickIds.adroll_fpc`), `ipAddress` and `sourceUrl`. - `PageView`, `Search`, `AddToCart` and `Purchase` map to AdRoll's events; AdRoll's own event names pass through. - AdRoll has no dedup: send each event once, from the server or the AdRoll Pixel.  Ads access is included on usage-based plans; legacy plans need the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_ad_roll_ads_credentials_request = Zernio::ConnectAdRollAdsCredentialsRequest.new({access_token: 'access_token_example', advertisable_eid: 'advertisable_eid_example', pixel_eid: 'pixel_eid_example', profile_id: 'profile_id_example'}) # ConnectAdRollAdsCredentialsRequest | 
+
+begin
+  # Connect AdRoll conversions
+  result = api_instance.connect_ad_roll_ads_credentials(connect_ad_roll_ads_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_ad_roll_ads_credentials: #{e}"
+end
+```
+
+#### Using the connect_ad_roll_ads_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectAdRollAdsCredentials200Response>, Integer, Hash)> connect_ad_roll_ads_credentials_with_http_info(connect_ad_roll_ads_credentials_request)
+
+```ruby
+begin
+  # Connect AdRoll conversions
+  data, status_code, headers = api_instance.connect_ad_roll_ads_credentials_with_http_info(connect_ad_roll_ads_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectAdRollAdsCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_ad_roll_ads_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_ad_roll_ads_credentials_request** | [**ConnectAdRollAdsCredentialsRequest**](ConnectAdRollAdsCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectAdRollAdsCredentials200Response**](ConnectAdRollAdsCredentials200Response.md)
 
 ### Authorization
 

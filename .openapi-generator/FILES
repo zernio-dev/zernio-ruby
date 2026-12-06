@@ -781,6 +781,8 @@ docs/CompleteWhatsAppPhoneSelectionRequest.md
 docs/ConfigureTikTokAdsBrandIdentity200Response.md
 docs/ConfigureTikTokAdsBrandIdentityRequest.md
 docs/ConfirmBrandedCallingAuthorizerEmailRequest.md
+docs/ConnectAdRollAdsCredentials200Response.md
+docs/ConnectAdRollAdsCredentialsRequest.md
 docs/ConnectAds200Response.md
 docs/ConnectAds200ResponseOneOf.md
 docs/ConnectAds200ResponseOneOf1.md
@@ -5416,6 +5418,8 @@ lib/zernio-sdk/models/complete_whats_app_phone_selection_request.rb
 lib/zernio-sdk/models/configure_tik_tok_ads_brand_identity200_response.rb
 lib/zernio-sdk/models/configure_tik_tok_ads_brand_identity_request.rb
 lib/zernio-sdk/models/confirm_branded_calling_authorizer_email_request.rb
+lib/zernio-sdk/models/connect_ad_roll_ads_credentials200_response.rb
+lib/zernio-sdk/models/connect_ad_roll_ads_credentials_request.rb
 lib/zernio-sdk/models/connect_ads200_response.rb
 lib/zernio-sdk/models/connect_ads200_response_one_of.rb
 lib/zernio-sdk/models/connect_ads200_response_one_of1.rb
@@ -9978,6 +9982,8 @@ spec/models/complete_whats_app_phone_selection_request_spec.rb
 spec/models/configure_tik_tok_ads_brand_identity200_response_spec.rb
 spec/models/configure_tik_tok_ads_brand_identity_request_spec.rb
 spec/models/confirm_branded_calling_authorizer_email_request_spec.rb
+spec/models/connect_ad_roll_ads_credentials200_response_spec.rb
+spec/models/connect_ad_roll_ads_credentials_request_spec.rb
 spec/models/connect_ads200_response_one_of1_spec.rb
 spec/models/connect_ads200_response_one_of_spec.rb
 spec/models/connect_ads200_response_spec.rb
