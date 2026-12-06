@@ -13,6 +13,7 @@
 | **subject** | **String** | What an event is about, such as &#x60;post&#x60; or &#x60;account&#x60;. | [optional] |
 | **scope** | **Object** | Which of &#x60;profileId&#x60;, &#x60;accountId&#x60;, &#x60;accountIds&#x60; and &#x60;platformPostId&#x60; the trigger needs. | [optional] |
 | **platforms** | **Array&lt;String&gt;** | The platforms a sequence, comment to DM or flow trigger runs on. | [optional] |
+| **or_triggers** | **Array&lt;String&gt;** | The trigger types that can be added as &#x60;orTriggers&#x60; beside this one, so a DM with the keywords also starts it. | [optional] |
 | **facts** | [**Array&lt;GetAutomationCatalog200ResponseTriggersInnerFactsInner&gt;**](GetAutomationCatalog200ResponseTriggersInnerFactsInner.md) | The facts a &#x60;filter&#x60; can compare, for an event trigger. | [optional] |
 | **subjects** | **Array&lt;Object&gt;** | Scheduled trigger only: what it can check (&#x60;post&#x60;), with the facts of each. | [optional] |
 | **every** | **Array&lt;String&gt;** |  | [optional] |
@@ -37,6 +38,7 @@ instance = Zernio::GetAutomationCatalog200ResponseTriggersInner.new(
   subject: null,
   scope: null,
   platforms: null,
+  or_triggers: null,
   facts: null,
   subjects: null,
   every: null,
