@@ -9,6 +9,7 @@
 | **bid_amount** | **Float** |  | [optional] |
 | **target_cpa** | **Float** |  | [optional] |
 | **target_roas** | **Float** |  | [optional] |
+| **status** | **String** | The on or off switch of the object, on a pause or an activation. | [optional] |
 
 ## Example
 
@@ -20,7 +21,8 @@ instance = Zernio::AutomationApprovalChangeTarget.new(
   name: null,
   bid_amount: null,
   target_cpa: null,
-  target_roas: null
+  target_roas: null,
+  status: null
 )
 ```
 
