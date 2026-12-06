@@ -150,6 +150,8 @@ docs/AdTreeCampaignPromotedObject.md
 docs/AdTreeCampaignSchedule.md
 docs/AdTreeResponse.md
 docs/AdTreeResponsePreviousRange.md
+docs/AdValidationResult.md
+docs/AdValidationResultResultsInner.md
 docs/AdWithIssues.md
 docs/AdWithIssuesAllOfIssuesInfo.md
 docs/AdWriteValidation.md
@@ -1140,8 +1142,6 @@ docs/CreateManagedAdsEnrollment201ResponseBillingSwitch.md
 docs/CreateManagedAdsEnrollment202Response.md
 docs/CreateManagedAdsEnrollment202ResponseBillingSwitch.md
 docs/CreateManagedAdsEnrollmentRequest.md
-docs/CreateMessagingAd200Response.md
-docs/CreateMessagingAd200ResponseResultsInner.md
 docs/CreateMessagingAd201Response.md
 docs/CreateMessagingAdRequest.md
 docs/CreateMetaAdAccountRequest.md
@@ -2373,15 +2373,16 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject2.md
-docs/InlineObject2Data.md
 docs/InlineObject3.md
+docs/InlineObject3Data.md
 docs/InlineObject4.md
 docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
-docs/InlineObject7Details.md
 docs/InlineObject8.md
 docs/InlineObject8Details.md
+docs/InlineObject9.md
+docs/InlineObject9Details.md
 docs/InlineObjectAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
@@ -2441,6 +2442,7 @@ docs/KeywordEntryOneOf.md
 docs/LaunchCampaignAds200Response.md
 docs/LaunchCampaignAds200ResponseResultsInner.md
 docs/LaunchCampaignAdsRequest.md
+docs/LeadFormMeta.md
 docs/LeadGenApi.md
 docs/LedgerAccountSide.md
 docs/LedgerApi.md
@@ -2471,6 +2473,9 @@ docs/LinkedInAggregateAnalyticsDailyResponseAnalytics.md
 docs/LinkedInAggregateAnalyticsDailyResponseAnalyticsImpressionsInner.md
 docs/LinkedInAggregateAnalyticsTotalResponse.md
 docs/LinkedInAggregateAnalyticsTotalResponseAnalytics.md
+docs/LinkedInLeadForm.md
+docs/LinkedInLeadFormId.md
+docs/LinkedInLeadFormOwner.md
 docs/LinkedInLeadFormPlatformData.md
 docs/LinkedInLeadFormPlatformDataConsentsInner.md
 docs/LinkedInLeadFormPlatformDataLocale.md
@@ -2531,6 +2536,7 @@ docs/ListAdImages200Response.md
 docs/ListAdKeywords200Response.md
 docs/ListAdLabels200Response.md
 docs/ListAdLabels200ResponseDataInner.md
+docs/ListAdLabels200ResponseDataInnerAnyOf.md
 docs/ListAdLabels200ResponsePaging.md
 docs/ListAdNegativeKeywordLists200Response.md
 docs/ListAdPresets200Response.md
@@ -3398,7 +3404,6 @@ docs/SearchAdInterests200ResponseInterestsInner.md
 docs/SearchAdLibrary200Response.md
 docs/SearchAdLibrary200ResponsePaging.md
 docs/SearchAdTargeting200Response.md
-docs/SearchAdTargeting200ResponseResultsInner.md
 docs/SearchAvailablePhoneNumbers200Response.md
 docs/SearchAvailablePhoneNumbers200ResponseNumbersInner.md
 docs/SearchAvailableWhatsAppNumbers200Response.md
@@ -3704,6 +3709,7 @@ docs/SyncExternalPostsRequest.md
 docs/TakeOverAutomation200Response.md
 docs/TakeOverWorkflow200Response.md
 docs/TakeOverWorkflow200ResponseWorkflow.md
+docs/TargetingSearchResult.md
 docs/TargetingSpec.md
 docs/TargetingSpecCitiesInner.md
 docs/TargetingSpecCitiesInnerOneOf.md
@@ -4781,6 +4787,8 @@ lib/zernio-sdk/models/ad_tree_campaign_promoted_object.rb
 lib/zernio-sdk/models/ad_tree_campaign_schedule.rb
 lib/zernio-sdk/models/ad_tree_response.rb
 lib/zernio-sdk/models/ad_tree_response_previous_range.rb
+lib/zernio-sdk/models/ad_validation_result.rb
+lib/zernio-sdk/models/ad_validation_result_results_inner.rb
 lib/zernio-sdk/models/ad_with_issues.rb
 lib/zernio-sdk/models/ad_with_issues_all_of_issues_info.rb
 lib/zernio-sdk/models/ad_write_validation.rb
@@ -5752,8 +5760,6 @@ lib/zernio-sdk/models/create_managed_ads_enrollment201_response_billing_switch.r
 lib/zernio-sdk/models/create_managed_ads_enrollment202_response.rb
 lib/zernio-sdk/models/create_managed_ads_enrollment202_response_billing_switch.rb
 lib/zernio-sdk/models/create_managed_ads_enrollment_request.rb
-lib/zernio-sdk/models/create_messaging_ad200_response.rb
-lib/zernio-sdk/models/create_messaging_ad200_response_results_inner.rb
 lib/zernio-sdk/models/create_messaging_ad201_response.rb
 lib/zernio-sdk/models/create_messaging_ad_request.rb
 lib/zernio-sdk/models/create_meta_ad_account_request.rb
@@ -6968,15 +6974,16 @@ lib/zernio-sdk/models/initiate_whats_app_call_request.rb
 lib/zernio-sdk/models/inline_object.rb
 lib/zernio-sdk/models/inline_object1.rb
 lib/zernio-sdk/models/inline_object2.rb
-lib/zernio-sdk/models/inline_object2_data.rb
 lib/zernio-sdk/models/inline_object3.rb
+lib/zernio-sdk/models/inline_object3_data.rb
 lib/zernio-sdk/models/inline_object4.rb
 lib/zernio-sdk/models/inline_object5.rb
 lib/zernio-sdk/models/inline_object6.rb
 lib/zernio-sdk/models/inline_object7.rb
-lib/zernio-sdk/models/inline_object7_details.rb
 lib/zernio-sdk/models/inline_object8.rb
 lib/zernio-sdk/models/inline_object8_details.rb
+lib/zernio-sdk/models/inline_object9.rb
+lib/zernio-sdk/models/inline_object9_details.rb
 lib/zernio-sdk/models/inline_object_all_of_details.rb
 lib/zernio-sdk/models/insight_metric_row.rb
 lib/zernio-sdk/models/insight_metrics_response.rb
@@ -7034,6 +7041,7 @@ lib/zernio-sdk/models/keyword_entry_one_of.rb
 lib/zernio-sdk/models/launch_campaign_ads200_response.rb
 lib/zernio-sdk/models/launch_campaign_ads200_response_results_inner.rb
 lib/zernio-sdk/models/launch_campaign_ads_request.rb
+lib/zernio-sdk/models/lead_form_meta.rb
 lib/zernio-sdk/models/ledger_account_side.rb
 lib/zernio-sdk/models/like_inbox_comment200_response.rb
 lib/zernio-sdk/models/like_inbox_comment_request.rb
@@ -7062,6 +7070,9 @@ lib/zernio-sdk/models/linked_in_aggregate_analytics_daily_response_analytics.rb
 lib/zernio-sdk/models/linked_in_aggregate_analytics_daily_response_analytics_impressions_inner.rb
 lib/zernio-sdk/models/linked_in_aggregate_analytics_total_response.rb
 lib/zernio-sdk/models/linked_in_aggregate_analytics_total_response_analytics.rb
+lib/zernio-sdk/models/linked_in_lead_form.rb
+lib/zernio-sdk/models/linked_in_lead_form_id.rb
+lib/zernio-sdk/models/linked_in_lead_form_owner.rb
 lib/zernio-sdk/models/linked_in_lead_form_platform_data.rb
 lib/zernio-sdk/models/linked_in_lead_form_platform_data_consents_inner.rb
 lib/zernio-sdk/models/linked_in_lead_form_platform_data_locale.rb
@@ -7121,6 +7132,7 @@ lib/zernio-sdk/models/list_ad_images200_response.rb
 lib/zernio-sdk/models/list_ad_keywords200_response.rb
 lib/zernio-sdk/models/list_ad_labels200_response.rb
 lib/zernio-sdk/models/list_ad_labels200_response_data_inner.rb
+lib/zernio-sdk/models/list_ad_labels200_response_data_inner_any_of.rb
 lib/zernio-sdk/models/list_ad_labels200_response_paging.rb
 lib/zernio-sdk/models/list_ad_negative_keyword_lists200_response.rb
 lib/zernio-sdk/models/list_ad_presets200_response.rb
@@ -7970,7 +7982,6 @@ lib/zernio-sdk/models/search_ad_interests200_response_interests_inner.rb
 lib/zernio-sdk/models/search_ad_library200_response.rb
 lib/zernio-sdk/models/search_ad_library200_response_paging.rb
 lib/zernio-sdk/models/search_ad_targeting200_response.rb
-lib/zernio-sdk/models/search_ad_targeting200_response_results_inner.rb
 lib/zernio-sdk/models/search_available_phone_numbers200_response.rb
 lib/zernio-sdk/models/search_available_phone_numbers200_response_numbers_inner.rb
 lib/zernio-sdk/models/search_available_whats_app_numbers200_response.rb
@@ -8273,6 +8284,7 @@ lib/zernio-sdk/models/sync_external_posts_request.rb
 lib/zernio-sdk/models/take_over_automation200_response.rb
 lib/zernio-sdk/models/take_over_workflow200_response.rb
 lib/zernio-sdk/models/take_over_workflow200_response_workflow.rb
+lib/zernio-sdk/models/targeting_search_result.rb
 lib/zernio-sdk/models/targeting_spec.rb
 lib/zernio-sdk/models/targeting_spec_cities_inner.rb
 lib/zernio-sdk/models/targeting_spec_cities_inner_one_of.rb
@@ -9325,6 +9337,8 @@ spec/models/ad_tree_campaign_schedule_spec.rb
 spec/models/ad_tree_campaign_spec.rb
 spec/models/ad_tree_response_previous_range_spec.rb
 spec/models/ad_tree_response_spec.rb
+spec/models/ad_validation_result_results_inner_spec.rb
+spec/models/ad_validation_result_spec.rb
 spec/models/ad_with_issues_all_of_issues_info_spec.rb
 spec/models/ad_with_issues_spec.rb
 spec/models/ad_write_validation_result_spec.rb
@@ -10296,8 +10310,6 @@ spec/models/create_managed_ads_enrollment201_response_spec.rb
 spec/models/create_managed_ads_enrollment202_response_billing_switch_spec.rb
 spec/models/create_managed_ads_enrollment202_response_spec.rb
 spec/models/create_managed_ads_enrollment_request_spec.rb
-spec/models/create_messaging_ad200_response_results_inner_spec.rb
-spec/models/create_messaging_ad200_response_spec.rb
 spec/models/create_messaging_ad201_response_spec.rb
 spec/models/create_messaging_ad_request_spec.rb
 spec/models/create_meta_ad_account_request_spec.rb
@@ -11510,16 +11522,17 @@ spec/models/initiate_telegram_connect_request_spec.rb
 spec/models/initiate_whats_app_call200_response_spec.rb
 spec/models/initiate_whats_app_call_request_spec.rb
 spec/models/inline_object1_spec.rb
-spec/models/inline_object2_data_spec.rb
 spec/models/inline_object2_spec.rb
+spec/models/inline_object3_data_spec.rb
 spec/models/inline_object3_spec.rb
 spec/models/inline_object4_spec.rb
 spec/models/inline_object5_spec.rb
 spec/models/inline_object6_spec.rb
-spec/models/inline_object7_details_spec.rb
 spec/models/inline_object7_spec.rb
 spec/models/inline_object8_details_spec.rb
 spec/models/inline_object8_spec.rb
+spec/models/inline_object9_details_spec.rb
+spec/models/inline_object9_spec.rb
 spec/models/inline_object_all_of_details_spec.rb
 spec/models/inline_object_spec.rb
 spec/models/insight_metric_row_spec.rb
@@ -11578,6 +11591,7 @@ spec/models/keyword_entry_spec.rb
 spec/models/launch_campaign_ads200_response_results_inner_spec.rb
 spec/models/launch_campaign_ads200_response_spec.rb
 spec/models/launch_campaign_ads_request_spec.rb
+spec/models/lead_form_meta_spec.rb
 spec/models/ledger_account_side_spec.rb
 spec/models/like_inbox_comment200_response_spec.rb
 spec/models/like_inbox_comment_request_spec.rb
@@ -11606,6 +11620,8 @@ spec/models/linked_in_aggregate_analytics_daily_response_analytics_spec.rb
 spec/models/linked_in_aggregate_analytics_daily_response_spec.rb
 spec/models/linked_in_aggregate_analytics_total_response_analytics_spec.rb
 spec/models/linked_in_aggregate_analytics_total_response_spec.rb
+spec/models/linked_in_lead_form_id_spec.rb
+spec/models/linked_in_lead_form_owner_spec.rb
 spec/models/linked_in_lead_form_platform_data_consents_inner_spec.rb
 spec/models/linked_in_lead_form_platform_data_locale_spec.rb
 spec/models/linked_in_lead_form_platform_data_questions_inner_one_of1_choices_inner_spec.rb
@@ -11613,6 +11629,7 @@ spec/models/linked_in_lead_form_platform_data_questions_inner_one_of1_spec.rb
 spec/models/linked_in_lead_form_platform_data_questions_inner_one_of_spec.rb
 spec/models/linked_in_lead_form_platform_data_questions_inner_spec.rb
 spec/models/linked_in_lead_form_platform_data_spec.rb
+spec/models/linked_in_lead_form_spec.rb
 spec/models/linked_in_mention_issue_spec.rb
 spec/models/linked_in_platform_data_audience_interface_locales_inner_spec.rb
 spec/models/linked_in_platform_data_audience_spec.rb
@@ -11663,6 +11680,7 @@ spec/models/list_ad_group_assets200_response_spec.rb
 spec/models/list_ad_group_assets200_response_structured_snippets_inner_spec.rb
 spec/models/list_ad_images200_response_spec.rb
 spec/models/list_ad_keywords200_response_spec.rb
+spec/models/list_ad_labels200_response_data_inner_any_of_spec.rb
 spec/models/list_ad_labels200_response_data_inner_spec.rb
 spec/models/list_ad_labels200_response_paging_spec.rb
 spec/models/list_ad_labels200_response_spec.rb
@@ -12513,7 +12531,6 @@ spec/models/search_ad_interests200_response_interests_inner_spec.rb
 spec/models/search_ad_interests200_response_spec.rb
 spec/models/search_ad_library200_response_paging_spec.rb
 spec/models/search_ad_library200_response_spec.rb
-spec/models/search_ad_targeting200_response_results_inner_spec.rb
 spec/models/search_ad_targeting200_response_spec.rb
 spec/models/search_available_phone_numbers200_response_numbers_inner_spec.rb
 spec/models/search_available_phone_numbers200_response_spec.rb
@@ -12817,6 +12834,7 @@ spec/models/sync_external_posts_request_spec.rb
 spec/models/take_over_automation200_response_spec.rb
 spec/models/take_over_workflow200_response_spec.rb
 spec/models/take_over_workflow200_response_workflow_spec.rb
+spec/models/targeting_search_result_spec.rb
 spec/models/targeting_spec_cities_inner_one_of_spec.rb
 spec/models/targeting_spec_cities_inner_spec.rb
 spec/models/targeting_spec_custom_locations_inner_spec.rb

@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **status** | **String** |  | [optional] |
 | **test_lead** | [**CreateTestLead200ResponseTestLead**](CreateTestLead200ResponseTestLead.md) |  | [optional] |
+| **meta** | [**LeadFormMeta**](LeadFormMeta.md) |  | [optional] |
 
 ## Example
 
@@ -14,7 +15,8 @@ require 'zernio-sdk'
 
 instance = Zernio::CreateTestLead200Response.new(
   status: null,
-  test_lead: null
+  test_lead: null,
+  meta: null
 )
 ```
 

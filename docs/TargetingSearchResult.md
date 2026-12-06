@@ -1,4 +1,4 @@
-# Zernio::SearchAdTargeting200ResponseResultsInner
+# Zernio::TargetingSearchResult
 
 ## Properties
 
@@ -18,7 +18,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::SearchAdTargeting200ResponseResultsInner.new(
+instance = Zernio::TargetingSearchResult.new(
   id: null,
   name: null,
   type: null,

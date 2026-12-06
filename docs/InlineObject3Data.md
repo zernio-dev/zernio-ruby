@@ -1,4 +1,4 @@
-# Zernio::InlineObject2Data
+# Zernio::InlineObject3Data
 
 ## Properties
 
@@ -16,7 +16,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::InlineObject2Data.new(
+instance = Zernio::InlineObject3Data.new(
   _id: null,
   platform: null,
   username: null,

@@ -134,7 +134,7 @@ All URIs are relative to *https://zernio.com/api*
 
 ## add_org_connection_mailbox
 
-> <InlineObject2> add_org_connection_mailbox(org_connection_id, add_org_connection_mailbox_request)
+> <InlineObject3> add_org_connection_mailbox(org_connection_id, add_org_connection_mailbox_request)
 
 Add a mailbox from an organization connection
 
@@ -168,7 +168,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject2>, Integer, Hash)> add_org_connection_mailbox_with_http_info(org_connection_id, add_org_connection_mailbox_request)
+> <Array(<InlineObject3>, Integer, Hash)> add_org_connection_mailbox_with_http_info(org_connection_id, add_org_connection_mailbox_request)
 
 ```ruby
 begin
@@ -176,7 +176,7 @@ begin
   data, status_code, headers = api_instance.add_org_connection_mailbox_with_http_info(org_connection_id, add_org_connection_mailbox_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject2>
+  p data # => <InlineObject3>
 rescue Zernio::ApiError => e
   puts "Error when calling ConnectApi->add_org_connection_mailbox_with_http_info: #{e}"
 end
@@ -191,7 +191,7 @@ end
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 

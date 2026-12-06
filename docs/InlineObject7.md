@@ -4,8 +4,9 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **error** | **String** |  | [optional] |
-| **details** | [**InlineObject7Details**](InlineObject7Details.md) |  | [optional] |
+| **status** | **String** |  | [optional] |
+| **retry_after_seconds** | **Integer** |  | [optional] |
+| **meta** | [**CampaignManagerReportMeta**](CampaignManagerReportMeta.md) |  | [optional] |
 
 ## Example
 
@@ -13,8 +14,9 @@
 require 'zernio-sdk'
 
 instance = Zernio::InlineObject7.new(
-  error: null,
-  details: null
+  status: null,
+  retry_after_seconds: 10,
+  meta: null
 )
 ```
 

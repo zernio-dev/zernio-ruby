@@ -1,49 +1,70 @@
 # Zernio::GetLeadForm200ResponseForm
 
-## Class instance methods
+## Properties
 
-### `openapi_one_of`
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | [**LinkedInLeadFormId**](LinkedInLeadFormId.md) |  |  |
+| **name** | **String** |  |  |
+| **status** | **String** | One of ACTIVE, ARCHIVED, DELETED or DRAFT. | [optional] |
+| **locale** | **String** |  | [optional] |
+| **created_time** | **Time** |  | [optional] |
+| **page_id** | **String** | Owning Facebook Page. A form on any other Page is a 404, whether read or archived. | [optional] |
+| **leads_count** | **Integer** |  | [optional] |
+| **organic_leads_count** | **Integer** |  | [optional] |
+| **expired_leads_count** | **Integer** | Leads Meta has aged out of the retention window. | [optional] |
+| **privacy_policy_url** | **String** |  | [optional] |
+| **follow_up_action_url** | **String** |  | [optional] |
+| **follow_up_action_text** | **String** |  | [optional] |
+| **question_page_custom_headline** | **String** |  | [optional] |
+| **is_optimized_for_quality** | **Boolean** |  | [optional] |
+| **block_display_for_non_targeted_viewer** | **Boolean** |  | [optional] |
+| **allow_organic_lead** | **Boolean** | Whether the form can also be submitted from an organic Page post. | [optional] |
+| **tracking_parameters** | [**Array&lt;BoostPostRequestTrackingUrlTagsInner&gt;**](BoostPostRequestTrackingUrlTagsInner.md) | Custom key/value pairs attached to every lead of this form. | [optional] |
+| **legal_content** | [**MetaLeadFormLegalContent**](MetaLeadFormLegalContent.md) |  | [optional] |
+| **context_card** | [**MetaLeadFormContextCard**](MetaLeadFormContextCard.md) |  | [optional] |
+| **thank_you_page** | [**MetaLeadFormThankYouPage**](MetaLeadFormThankYouPage.md) |  | [optional] |
+| **questions** | [**Array&lt;MetaLeadFormQuestionsInner&gt;**](MetaLeadFormQuestionsInner.md) |  | [optional] |
+| **owner** | [**LinkedInLeadFormOwner**](LinkedInLeadFormOwner.md) |  |  |
+| **state** | **String** | One of DRAFT, PUBLISHED or ARCHIVED. |  |
+| **version_tag** | **String** |  | [optional] |
+| **creation_locale** | [**LinkedInLeadFormPlatformDataLocale**](LinkedInLeadFormPlatformDataLocale.md) |  | [optional] |
+| **content** | **Object** | The form&#39;s questions, legal disclaimer and post-submission page, in LinkedIn&#39;s shape. | [optional] |
+| **hidden_fields** | **Array&lt;Object&gt;** |  | [optional] |
 
-Returns the list of classes defined in oneOf.
-
-#### Example
+## Example
 
 ```ruby
 require 'zernio-sdk'
 
-Zernio::GetLeadForm200ResponseForm.openapi_one_of
-# =>
-# [
-#   :'MetaLeadForm',
-#   :'Object'
-# ]
+instance = Zernio::GetLeadForm200ResponseForm.new(
+  id: null,
+  name: null,
+  status: null,
+  locale: en_US,
+  created_time: null,
+  page_id: null,
+  leads_count: null,
+  organic_leads_count: null,
+  expired_leads_count: null,
+  privacy_policy_url: null,
+  follow_up_action_url: null,
+  follow_up_action_text: null,
+  question_page_custom_headline: null,
+  is_optimized_for_quality: null,
+  block_display_for_non_targeted_viewer: null,
+  allow_organic_lead: null,
+  tracking_parameters: null,
+  legal_content: null,
+  context_card: null,
+  thank_you_page: null,
+  questions: null,
+  owner: null,
+  state: null,
+  version_tag: null,
+  creation_locale: null,
+  content: null,
+  hidden_fields: null
+)
 ```
-
-### build
-
-Find the appropriate object from the `openapi_one_of` list and casts the data into it.
-
-#### Example
-
-```ruby
-require 'zernio-sdk'
-
-Zernio::GetLeadForm200ResponseForm.build(data)
-# => #<MetaLeadForm:0x00007fdd4aab02a0>
-
-Zernio::GetLeadForm200ResponseForm.build(data_that_doesnt_match)
-# => nil
-```
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| **data** | **Mixed** | data to be matched against the list of oneOf items |
-
-#### Return type
-
-- `MetaLeadForm`
-- `Object`
-- `nil` (if no type matches)
 

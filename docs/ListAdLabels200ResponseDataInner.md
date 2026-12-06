@@ -1,49 +1,32 @@
 # Zernio::ListAdLabels200ResponseDataInner
 
-## Class instance methods
+## Properties
 
-### `openapi_one_of`
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+| **resource_name** | **String** |  | [optional] |
+| **name** | **String** |  |  |
+| **status** | **String** |  | [optional] |
+| **background_color** | **String** | #RRGGBB | [optional] |
+| **description** | **String** | Null when empty. | [optional] |
+| **created_time** | **String** |  | [optional] |
+| **updated_time** | **String** |  | [optional] |
 
-Returns the list of classes defined in oneOf.
-
-#### Example
-
-```ruby
-require 'zernio-sdk'
-
-Zernio::ListAdLabels200ResponseDataInner.openapi_one_of
-# =>
-# [
-#   :'GoogleAdLabel',
-#   :'Object'
-# ]
-```
-
-### build
-
-Find the appropriate object from the `openapi_one_of` list and casts the data into it.
-
-#### Example
+## Example
 
 ```ruby
 require 'zernio-sdk'
 
-Zernio::ListAdLabels200ResponseDataInner.build(data)
-# => #<GoogleAdLabel:0x00007fdd4aab02a0>
-
-Zernio::ListAdLabels200ResponseDataInner.build(data_that_doesnt_match)
-# => nil
+instance = Zernio::ListAdLabels200ResponseDataInner.new(
+  id: null,
+  resource_name: null,
+  name: null,
+  status: null,
+  background_color: null,
+  description: null,
+  created_time: null,
+  updated_time: null
+)
 ```
-
-#### Parameters
-
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| **data** | **Mixed** | data to be matched against the list of oneOf items |
-
-#### Return type
-
-- `GoogleAdLabel`
-- `Object`
-- `nil` (if no type matches)
 

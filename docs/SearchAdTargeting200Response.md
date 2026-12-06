@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **results** | [**Array&lt;SearchAdTargeting200ResponseResultsInner&gt;**](SearchAdTargeting200ResponseResultsInner.md) |  | [optional] |
+| **results** | [**Array&lt;TargetingSearchResult&gt;**](TargetingSearchResult.md) |  | [optional] |
 
 ## Example
 

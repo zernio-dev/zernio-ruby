@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **status** | **String** |  | [optional] |
 | **form** | [**ConnectTradeDeskAdsPartner200ResponseAdvertisersInner**](ConnectTradeDeskAdsPartner200ResponseAdvertisersInner.md) |  | [optional] |
+| **meta** | [**LeadFormMeta**](LeadFormMeta.md) |  | [optional] |
 
 ## Example
 
@@ -14,7 +15,8 @@ require 'zernio-sdk'
 
 instance = Zernio::CreateLeadForm200Response.new(
   status: success,
-  form: null
+  form: null,
+  meta: null
 )
 ```
 

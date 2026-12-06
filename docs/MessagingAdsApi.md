@@ -12,7 +12,7 @@ All URIs are relative to *https://zernio.com/api*
 
 ## create_call_ad
 
-> <CreateMessagingAd201Response> create_call_ad(create_call_ad_request, opts)
+> <AdValidationResult> create_call_ad(create_call_ad_request, opts)
 
 Create Click-to-Call ad
 
@@ -48,7 +48,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateMessagingAd201Response>, Integer, Hash)> create_call_ad_with_http_info(create_call_ad_request, opts)
+> <Array(<AdValidationResult>, Integer, Hash)> create_call_ad_with_http_info(create_call_ad_request, opts)
 
 ```ruby
 begin
@@ -56,7 +56,7 @@ begin
   data, status_code, headers = api_instance.create_call_ad_with_http_info(create_call_ad_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <CreateMessagingAd201Response>
+  p data # => <AdValidationResult>
 rescue Zernio::ApiError => e
   puts "Error when calling MessagingAdsApi->create_call_ad_with_http_info: #{e}"
 end
@@ -71,7 +71,7 @@ end
 
 ### Return type
 
-[**CreateMessagingAd201Response**](CreateMessagingAd201Response.md)
+[**AdValidationResult**](AdValidationResult.md)
 
 ### Authorization
 
@@ -85,7 +85,7 @@ end
 
 ## create_ctwa_ad
 
-> <CreateMessagingAd201Response> create_ctwa_ad(ctwa_ad_request_body, opts)
+> <AdValidationResult> create_ctwa_ad(ctwa_ad_request_body, opts)
 
 Create CTWA ad (deprecated)
 
@@ -121,7 +121,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateMessagingAd201Response>, Integer, Hash)> create_ctwa_ad_with_http_info(ctwa_ad_request_body, opts)
+> <Array(<AdValidationResult>, Integer, Hash)> create_ctwa_ad_with_http_info(ctwa_ad_request_body, opts)
 
 ```ruby
 begin
@@ -129,7 +129,7 @@ begin
   data, status_code, headers = api_instance.create_ctwa_ad_with_http_info(ctwa_ad_request_body, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <CreateMessagingAd201Response>
+  p data # => <AdValidationResult>
 rescue Zernio::ApiError => e
   puts "Error when calling MessagingAdsApi->create_ctwa_ad_with_http_info: #{e}"
 end
@@ -144,7 +144,7 @@ end
 
 ### Return type
 
-[**CreateMessagingAd201Response**](CreateMessagingAd201Response.md)
+[**AdValidationResult**](AdValidationResult.md)
 
 ### Authorization
 
@@ -158,7 +158,7 @@ end
 
 ## create_messaging_ad
 
-> <CreateMessagingAd200Response> create_messaging_ad(create_messaging_ad_request, opts)
+> <InlineObject1> create_messaging_ad(create_messaging_ad_request, opts)
 
 Create messaging ad
 
@@ -194,7 +194,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateMessagingAd200Response>, Integer, Hash)> create_messaging_ad_with_http_info(create_messaging_ad_request, opts)
+> <Array(<InlineObject1>, Integer, Hash)> create_messaging_ad_with_http_info(create_messaging_ad_request, opts)
 
 ```ruby
 begin
@@ -202,7 +202,7 @@ begin
   data, status_code, headers = api_instance.create_messaging_ad_with_http_info(create_messaging_ad_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <CreateMessagingAd200Response>
+  p data # => <InlineObject1>
 rescue Zernio::ApiError => e
   puts "Error when calling MessagingAdsApi->create_messaging_ad_with_http_info: #{e}"
 end
@@ -217,7 +217,7 @@ end
 
 ### Return type
 
-[**CreateMessagingAd200Response**](CreateMessagingAd200Response.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 

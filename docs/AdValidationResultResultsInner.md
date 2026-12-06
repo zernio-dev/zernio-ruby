@@ -1,4 +1,4 @@
-# Zernio::CreateMessagingAd200ResponseResultsInner
+# Zernio::AdValidationResultResultsInner
 
 ## Properties
 
@@ -13,7 +13,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::CreateMessagingAd200ResponseResultsInner.new(
+instance = Zernio::AdValidationResultResultsInner.new(
   node: null,
   status: null,
   reason: null
