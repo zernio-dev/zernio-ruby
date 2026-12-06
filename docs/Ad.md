@@ -61,6 +61,11 @@
 | **tracking** | [**AdTracking**](AdTracking.md) |  | [optional] |
 | **ad_set_learning** | [**AdAdSetLearning**](AdAdSetLearning.md) |  | [optional] |
 | **last_synced_at** | **Time** | When the ad was last synced from the platform. | [optional] |
+| **initial_backfill_counted** | **Boolean** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **next_sync_due_at** | **Time** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **ads_sync_failure_count** | **Integer** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **deletion_check_count** | **Integer** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **last_ads_sync_error** | **String** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed. | [optional] |
 
 ## Example
 
@@ -124,7 +129,12 @@ instance = Zernio::Ad.new(
   currency: null,
   tracking: null,
   ad_set_learning: null,
-  last_synced_at: null
+  last_synced_at: null,
+  initial_backfill_counted: null,
+  next_sync_due_at: null,
+  ads_sync_failure_count: null,
+  deletion_check_count: null,
+  last_ads_sync_error: null
 )
 ```
 

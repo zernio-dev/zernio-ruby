@@ -9,6 +9,7 @@
 | **currency** | **String** |  | [optional] |
 | **business_id** | **String** | Meta only. Owning Business Manager ID when available on the grant. | [optional] |
 | **business_name** | **String** | Owning business name when supplied by the platform. | [optional] |
+| **manager_customer_id** | **String** | Google only. The manager (MCC) account this customer is reached through, when it is not reached directly. | [optional] |
 | **status** | **String** | LinkedIn only. LinkedIn&#39;s own ad account status. In practice always &#x60;ACTIVE&#x60;, because the LinkedIn query filters to active accounts. Meta, Google, TikTok and Pinterest report &#x60;accountStatus&#x60; instead; X reports &#x60;approvalStatus&#x60;. | [optional] |
 | **account_status** | **Object** |  | [optional] |
 | **approval_status** | **String** | X and Reddit only. X&#39;s own ad account approval status, or Reddit&#39;s &#x60;admin_approval&#x60;. Observed X values are &#x60;ACCEPTED&#x60;, &#x60;PENDING&#x60; and &#x60;REJECTED&#x60;, but X does not publish the full vocabulary, so treat an unrecognised value as not usable. Other platforms report &#x60;accountStatus&#x60; or &#x60;status&#x60; instead. | [optional] |
@@ -40,6 +41,7 @@ instance = Zernio::ListAdAccounts200ResponseAccountsInner.new(
   currency: null,
   business_id: null,
   business_name: null,
+  manager_customer_id: null,
   status: null,
   account_status: null,
   approval_status: null,

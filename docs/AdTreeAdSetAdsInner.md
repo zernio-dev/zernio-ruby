@@ -61,6 +61,11 @@
 | **tracking** | [**AdTracking**](AdTracking.md) |  | [optional] |
 | **ad_set_learning** | [**AdAdSetLearning**](AdAdSetLearning.md) |  | [optional] |
 | **last_synced_at** | **Time** | When the ad was last synced from the platform. | [optional] |
+| **initial_backfill_counted** | **Boolean** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **next_sync_due_at** | **Time** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **ads_sync_failure_count** | **Integer** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **deletion_check_count** | **Integer** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}. Do not rely on it: it may be removed. | [optional] |
+| **last_ads_sync_error** | **String** | Internal sync bookkeeping, sent only by GET /v1/ads and GET /v1/ads/{adId}, present only after a failed sync. Do not rely on it: it may be removed. | [optional] |
 | **previous_metrics** | [**AdMetrics**](AdMetrics.md) | Only with &#x60;compare&#x3D;previous&#x60;. The same metrics over &#x60;previousRange&#x60;. | [optional] |
 | **daily** | [**Array&lt;AdDailyMetrics&gt;**](AdDailyMetrics.md) | Only with &#x60;timeIncrement&#x3D;1&amp;dailyLevel&#x3D;ad&#x60;. Per-day metric series for this ad. | [optional] |
 
@@ -127,6 +132,11 @@ instance = Zernio::AdTreeAdSetAdsInner.new(
   tracking: null,
   ad_set_learning: null,
   last_synced_at: null,
+  initial_backfill_counted: null,
+  next_sync_due_at: null,
+  ads_sync_failure_count: null,
+  deletion_check_count: null,
+  last_ads_sync_error: null,
   previous_metrics: null,
   daily: null
 )

@@ -41,7 +41,11 @@
 | **cost_per_thruplay** | **Float** | Derived &#x60;spend / videoThruplayWatchedActions&#x60;, in ad-account native currency. Rounded to 4 decimals rather than the usual 2 because a ThruPlay routinely costs well under a cent. 0 when the ad has no ThruPlays (ThruPlay is Meta-only). | [optional] |
 | **funnel** | [**AdFunnelCounts**](AdFunnelCounts.md) |  | [optional] |
 | **engagement_breakdown** | [**AdEngagementCounts**](AdEngagementCounts.md) |  | [optional] |
-| **last_synced_at** | **Time** | Present on individual ads only, not on campaign aggregations | [optional] |
+| **video_total_watch_time** | **Float** | GET /v1/ads/{adId}/analytics &#x60;summary&#x60; only. Total seconds watched over the range (each day&#39;s &#x60;videoAvgTimeWatchedActions&#x60; times its &#x60;videoPlayActions&#x60;). | [optional] |
+| **quality_ranking** | **String** | Meta only, GET /v1/ads/{adId}/analytics only. Meta&#39;s &#x60;quality_ranking&#x60; (e.g. &#x60;ABOVE_AVERAGE&#x60;), verbatim. On &#x60;summary&#x60; it is the last day&#39;s value. Absent when Meta reports none. | [optional] |
+| **engagement_rate_ranking** | **String** | Meta only, GET /v1/ads/{adId}/analytics only. Meta&#39;s &#x60;engagement_rate_ranking&#x60;, verbatim. On &#x60;summary&#x60; it is the last day&#39;s value. Absent when Meta reports none. | [optional] |
+| **conversion_rate_ranking** | **String** | Meta only, GET /v1/ads/{adId}/analytics only. Meta&#39;s &#x60;conversion_rate_ranking&#x60;, verbatim. On &#x60;summary&#x60; it is the last day&#39;s value. Absent when Meta reports none. | [optional] |
+| **last_synced_at** | **Time** | Present on individual ads only, not on campaign aggregations. Null when the ad has never been synced or has no stored metrics in the range. | [optional] |
 | **date** | **Date** | Calendar day (YYYY-MM-DD) these metrics apply to. | [optional] |
 
 ## Example
@@ -87,6 +91,10 @@ instance = Zernio::AdDailyMetrics.new(
   cost_per_thruplay: null,
   funnel: null,
   engagement_breakdown: null,
+  video_total_watch_time: null,
+  quality_ranking: null,
+  engagement_rate_ranking: null,
+  conversion_rate_ranking: null,
   last_synced_at: null,
   date: null
 )

@@ -23,7 +23,7 @@
 | **url_tags** | **String** | Meta: the creative&#39;s &#x60;url_tags&#x60; query string appended to the destination URL. | [optional] |
 | **final_urls** | **Array&lt;String&gt;** | Google RSA only. Replaces final URLs. Omitted lists stay unchanged. | [optional] |
 | **thumbnail_url** | **String** | Primary thumbnail/image URL | [optional] |
-| **image_url** | **String** | Alternative image URL | [optional] |
+| **image_url** | **String** | Alternative image URL. Null on a Meta creative that has no direct image. | [optional] |
 | **asset_resource_name** | **String** | Google Display only. Resource name of the landscape marketing image asset (&#x60;creative.imageUrl&#x60;), for example customers/1234567890/assets/123. Set at creation and updated when PUT /v1/ads/{adId} replaces &#x60;creative.imageUrl&#x60;; replacing only &#x60;creative.squareImageUrl&#x60; leaves it unchanged. | [optional] |
 | **assets** | [**AdCreativeAssets**](AdCreativeAssets.md) |  | [optional] |
 | **video_id** | **String** | Meta video ID for VIDEO-type ads (TikTok: the ad library &#x60;video_id&#x60;). Null for non-video ads. Callers that need an embeddable MP4 can call GET /{videoId}?fields&#x3D;source with the page access token. | [optional] |
@@ -44,9 +44,14 @@
 | **is_serving** | **Boolean** | LinkedIn only. Whether LinkedIn is currently serving this specific creative. Complements the ad-level &#x60;servingStatuses&#x60;, which describes the parent campaign. | [optional] |
 | **ad_format** | **String** | LinkedIn (and TikTok with &#x60;live&#x3D;true&#x60;). The LinkedIn ad format, in LinkedIn&#39;s own vocabulary: STANDARD_UPDATE, SINGLE_VIDEO, CAROUSEL, NATIVE_DOCUMENT, EVENT, TEXT_AD, SPOTLIGHT, FOLLOW_COMPANY, JOBS, SPONSORED_INMAILS and others. The list is open, so treat an unrecognized value as valid.  - On an ad Zernio created: the format it was created as. - On an ad synced from Campaign Manager: the parent campaign&#39;s raw &#x60;format&#x60;, which is what LinkedIn actually enforces on its creatives.  Absent on LinkedIn ads not yet re-synced. On TikTok with &#x60;live&#x3D;true&#x60;: the ad&#39;s &#x60;ad_format&#x60; (e.g. SINGLE_VIDEO). Absent on every other platform. | [optional] |
 | **serving_hold_reasons** | **Array&lt;String&gt;** | LinkedIn only. Why this specific creative is not being served. Empty when it is serving.  A superset of the ad-level &#x60;servingStatuses&#x60;: it repeats the inherited campaign, campaign group and account holds AND adds creative-only causes, such as:  - UNDER_REVIEW, REJECTED, PROCESSING, PROCESSING_FAILED; - FORM_HOLD (lead-gen-form creatives); - REFERRED_CONTENT_QUALITY_HOLD; - JOB_POSTING_ON_HOLD and JOB_POSTING_INVALID (job ads).  Some values are format-specific and will never appear on other ad formats. The list is open, so treat unrecognized values as holds rather than errors.  | [optional] |
-| **body** | **String** | Ad copy/text | [optional] |
+| **body** | **String** | Ad copy/text. Null on a Meta creative with no copy. | [optional] |
 | **google_headline** | **String** | Google Ads headline | [optional] |
 | **google_description** | **String** | Google Ads description | [optional] |
+| **google_headlines** | **Array&lt;String&gt;** | Google responsive search ads only. Every headline text, in order. Null when the ad has one headline or fewer. | [optional] |
+| **google_descriptions** | **Array&lt;String&gt;** | Google responsive search ads only. Every description text, in order. Null when the ad has one description or fewer. | [optional] |
+| **id** | **String** | Meta only. The ad creative id as Meta returned it; same value as &#x60;creativeId&#x60;. | [optional] |
+| **name** | **String** | Meta only. The ad creative name as Meta returned it. | [optional] |
+| **body_fingerprints** | **Array&lt;String&gt;** | Meta only, sent only by GET /v1/ads and GET /v1/ads/{adId}. Internal fingerprints of the ad copy, used to match comments to the ad. Do not rely on it: it may be removed. | [optional] |
 | **youtube_video_ids** | **Array&lt;String&gt;** | Google only. YouTube video ids behind a Video campaign ad (video and responsive video ads) or a Demand Gen video ad, same id as &#x60;youtubeVideoId&#x60; on Performance Max asset groups. When the ad has no image, &#x60;thumbnailUrl&#x60; is the first video&#39;s YouTube thumbnail. Absent on ads without a video. | [optional] |
 | **link_url** | **String** | Destination URL | [optional] |
 | **whatsapp_phone_number** | **String** | Explicit E.164 WhatsApp number supplied when creating a Meta boost or messaging ad. Absent when omitted by the caller or on older records. | [optional] |
@@ -104,6 +109,11 @@ instance = Zernio::AdCreative.new(
   body: null,
   google_headline: null,
   google_description: null,
+  google_headlines: null,
+  google_descriptions: null,
+  id: null,
+  name: null,
+  body_fingerprints: null,
   youtube_video_ids: null,
   link_url: null,
   whatsapp_phone_number: +12025550123,
