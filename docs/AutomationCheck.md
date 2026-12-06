@@ -15,6 +15,7 @@ Zernio::AutomationCheck.openapi_one_of
 # =>
 # [
 #   :'AdRuleAutomationCheck',
+#   :'CommentAutomationCheck',
 #   :'EventAutomationCheck',
 #   :'ScheduledAutomationCheck'
 # ]
@@ -45,6 +46,7 @@ Zernio::AutomationCheck.build(data_that_doesnt_match)
 #### Return type
 
 - `AdRuleAutomationCheck`
+- `CommentAutomationCheck`
 - `EventAutomationCheck`
 - `ScheduledAutomationCheck`
 - `nil` (if no type matches)

@@ -156,7 +156,7 @@ end
 
 ## delete_sequence
 
-> delete_sequence(sequence_id)
+> <UpdateYoutubeDefaultPlaylist200Response> delete_sequence(sequence_id)
 
 Delete sequence
 
@@ -178,7 +178,8 @@ sequence_id = 'sequence_id_example' # String |
 
 begin
   # Delete sequence
-  api_instance.delete_sequence(sequence_id)
+  result = api_instance.delete_sequence(sequence_id)
+  p result
 rescue Zernio::ApiError => e
   puts "Error when calling SequencesApi->delete_sequence: #{e}"
 end
@@ -186,9 +187,9 @@ end
 
 #### Using the delete_sequence_with_http_info variant
 
-This returns an Array which contains the response data (`nil` in this case), status code and headers.
+This returns an Array which contains the response data, status code and headers.
 
-> <Array(nil, Integer, Hash)> delete_sequence_with_http_info(sequence_id)
+> <Array(<UpdateYoutubeDefaultPlaylist200Response>, Integer, Hash)> delete_sequence_with_http_info(sequence_id)
 
 ```ruby
 begin
@@ -196,7 +197,7 @@ begin
   data, status_code, headers = api_instance.delete_sequence_with_http_info(sequence_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => nil
+  p data # => <UpdateYoutubeDefaultPlaylist200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling SequencesApi->delete_sequence_with_http_info: #{e}"
 end
@@ -210,7 +211,7 @@ end
 
 ### Return type
 
-nil (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
@@ -587,7 +588,7 @@ end
 
 ## unenroll_contact
 
-> unenroll_contact(sequence_id, contact_id)
+> <UpdateYoutubeDefaultPlaylist200Response> unenroll_contact(sequence_id, contact_id)
 
 Unenroll contact
 
@@ -610,7 +611,8 @@ contact_id = 'contact_id_example' # String |
 
 begin
   # Unenroll contact
-  api_instance.unenroll_contact(sequence_id, contact_id)
+  result = api_instance.unenroll_contact(sequence_id, contact_id)
+  p result
 rescue Zernio::ApiError => e
   puts "Error when calling SequencesApi->unenroll_contact: #{e}"
 end
@@ -618,9 +620,9 @@ end
 
 #### Using the unenroll_contact_with_http_info variant
 
-This returns an Array which contains the response data (`nil` in this case), status code and headers.
+This returns an Array which contains the response data, status code and headers.
 
-> <Array(nil, Integer, Hash)> unenroll_contact_with_http_info(sequence_id, contact_id)
+> <Array(<UpdateYoutubeDefaultPlaylist200Response>, Integer, Hash)> unenroll_contact_with_http_info(sequence_id, contact_id)
 
 ```ruby
 begin
@@ -628,7 +630,7 @@ begin
   data, status_code, headers = api_instance.unenroll_contact_with_http_info(sequence_id, contact_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => nil
+  p data # => <UpdateYoutubeDefaultPlaylist200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling SequencesApi->unenroll_contact_with_http_info: #{e}"
 end
@@ -643,7 +645,7 @@ end
 
 ### Return type
 
-nil (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 

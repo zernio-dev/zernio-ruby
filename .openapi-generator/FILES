@@ -684,6 +684,7 @@ docs/CoexistenceHistorySync.md
 docs/CommentAttachment.md
 docs/CommentAutomationActions.md
 docs/CommentAutomationAudience.md
+docs/CommentAutomationCheck.md
 docs/CommentAutomationDefinition.md
 docs/CommentAutomationDefinitionGraph.md
 docs/CommentAutomationDefinitionGraphEdgesInner.md
@@ -2370,9 +2371,10 @@ docs/InlineObject3.md
 docs/InlineObject4.md
 docs/InlineObject5.md
 docs/InlineObject6.md
-docs/InlineObject6Details.md
 docs/InlineObject7.md
 docs/InlineObject7Details.md
+docs/InlineObject8.md
+docs/InlineObject8Details.md
 docs/InlineObjectAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
@@ -5293,6 +5295,7 @@ lib/zernio-sdk/models/coexistence_history_sync.rb
 lib/zernio-sdk/models/comment_attachment.rb
 lib/zernio-sdk/models/comment_automation_actions.rb
 lib/zernio-sdk/models/comment_automation_audience.rb
+lib/zernio-sdk/models/comment_automation_check.rb
 lib/zernio-sdk/models/comment_automation_definition.rb
 lib/zernio-sdk/models/comment_automation_definition_graph.rb
 lib/zernio-sdk/models/comment_automation_definition_graph_edges_inner.rb
@@ -6954,9 +6957,10 @@ lib/zernio-sdk/models/inline_object3.rb
 lib/zernio-sdk/models/inline_object4.rb
 lib/zernio-sdk/models/inline_object5.rb
 lib/zernio-sdk/models/inline_object6.rb
-lib/zernio-sdk/models/inline_object6_details.rb
 lib/zernio-sdk/models/inline_object7.rb
 lib/zernio-sdk/models/inline_object7_details.rb
+lib/zernio-sdk/models/inline_object8.rb
+lib/zernio-sdk/models/inline_object8_details.rb
 lib/zernio-sdk/models/inline_object_all_of_details.rb
 lib/zernio-sdk/models/insight_metric_row.rb
 lib/zernio-sdk/models/insight_metrics_response.rb
@@ -9826,6 +9830,7 @@ spec/models/coexistence_history_sync_spec.rb
 spec/models/comment_attachment_spec.rb
 spec/models/comment_automation_actions_spec.rb
 spec/models/comment_automation_audience_spec.rb
+spec/models/comment_automation_check_spec.rb
 spec/models/comment_automation_definition_graph_edges_inner_spec.rb
 spec/models/comment_automation_definition_graph_nodes_inner_spec.rb
 spec/models/comment_automation_definition_graph_spec.rb
@@ -11485,10 +11490,11 @@ spec/models/inline_object2_spec.rb
 spec/models/inline_object3_spec.rb
 spec/models/inline_object4_spec.rb
 spec/models/inline_object5_spec.rb
-spec/models/inline_object6_details_spec.rb
 spec/models/inline_object6_spec.rb
 spec/models/inline_object7_details_spec.rb
 spec/models/inline_object7_spec.rb
+spec/models/inline_object8_details_spec.rb
+spec/models/inline_object8_spec.rb
 spec/models/inline_object_all_of_details_spec.rb
 spec/models/inline_object_spec.rb
 spec/models/insight_metric_row_spec.rb

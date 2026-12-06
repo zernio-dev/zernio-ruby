@@ -162,7 +162,7 @@ end
 
 ## delete_workflow
 
-> delete_workflow(workflow_id)
+> <UpdateYoutubeDefaultPlaylist200Response> delete_workflow(workflow_id)
 
 Delete workflow
 
@@ -184,7 +184,8 @@ workflow_id = 'workflow_id_example' # String |
 
 begin
   # Delete workflow
-  api_instance.delete_workflow(workflow_id)
+  result = api_instance.delete_workflow(workflow_id)
+  p result
 rescue Zernio::ApiError => e
   puts "Error when calling WorkflowsApi->delete_workflow: #{e}"
 end
@@ -192,9 +193,9 @@ end
 
 #### Using the delete_workflow_with_http_info variant
 
-This returns an Array which contains the response data (`nil` in this case), status code and headers.
+This returns an Array which contains the response data, status code and headers.
 
-> <Array(nil, Integer, Hash)> delete_workflow_with_http_info(workflow_id)
+> <Array(<UpdateYoutubeDefaultPlaylist200Response>, Integer, Hash)> delete_workflow_with_http_info(workflow_id)
 
 ```ruby
 begin
@@ -202,7 +203,7 @@ begin
   data, status_code, headers = api_instance.delete_workflow_with_http_info(workflow_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => nil
+  p data # => <UpdateYoutubeDefaultPlaylist200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling WorkflowsApi->delete_workflow_with_http_info: #{e}"
 end
@@ -216,7 +217,7 @@ end
 
 ### Return type
 
-nil (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
