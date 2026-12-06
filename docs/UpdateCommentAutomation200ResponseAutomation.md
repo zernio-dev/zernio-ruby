@@ -6,6 +6,10 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **name** | **String** |  | [optional] |
+| **platform** | **String** |  | [optional] |
+| **trigger** | **String** |  | [optional] |
+| **account_id** | **String** |  | [optional] |
+| **platform_post_id** | **String** |  | [optional] |
 | **keywords** | **Array&lt;String&gt;** |  | [optional] |
 | **match_mode** | **String** | How a keyword is compared with the comment. &#39;contains&#39; (default) matches anywhere, even inside another word (keyword &#39;app&#39; fires on &#39;happy&#39;). &#39;word&#39; matches the keyword only as a standalone word. &#39;exact&#39; requires the whole comment to be exactly the keyword. | [optional] |
 | **exclude_keywords** | **Array&lt;String&gt;** | Comments containing one of these never trigger the automation, even when a trigger keyword also matches. Compared using the same matchMode. | [optional] |
@@ -25,6 +29,8 @@
 | **actions** | [**CommentAutomationActions**](CommentAutomationActions.md) |  | [optional] |
 | **quick_replies** | [**Array&lt;CommentAutomationQuickReply&gt;**](CommentAutomationQuickReply.md) |  | [optional] |
 | **dm_media** | [**CommentAutomationDmMedia**](CommentAutomationDmMedia.md) |  | [optional] |
+| **link_tracking** | **Boolean** |  | [optional] |
+| **created_at** | **Time** |  | [optional] |
 | **is_active** | **Boolean** |  | [optional] |
 | **stats** | [**CommentAutomationStats**](CommentAutomationStats.md) |  | [optional] |
 | **updated_at** | **Time** |  | [optional] |
@@ -37,6 +43,10 @@ require 'zernio-sdk'
 instance = Zernio::UpdateCommentAutomation200ResponseAutomation.new(
   id: null,
   name: null,
+  platform: null,
+  trigger: null,
+  account_id: null,
+  platform_post_id: null,
   keywords: null,
   match_mode: null,
   exclude_keywords: null,
@@ -56,6 +66,8 @@ instance = Zernio::UpdateCommentAutomation200ResponseAutomation.new(
   actions: null,
   quick_replies: null,
   dm_media: null,
+  link_tracking: null,
+  created_at: null,
   is_active: null,
   stats: null,
   updated_at: null

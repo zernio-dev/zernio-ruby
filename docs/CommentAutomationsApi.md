@@ -83,7 +83,7 @@ end
 
 ## delete_comment_automation
 
-> delete_comment_automation(automation_id)
+> <UpdateYoutubeDefaultPlaylist200Response> delete_comment_automation(automation_id)
 
 Delete automation
 
@@ -105,7 +105,8 @@ automation_id = 'automation_id_example' # String |
 
 begin
   # Delete automation
-  api_instance.delete_comment_automation(automation_id)
+  result = api_instance.delete_comment_automation(automation_id)
+  p result
 rescue Zernio::ApiError => e
   puts "Error when calling CommentAutomationsApi->delete_comment_automation: #{e}"
 end
@@ -113,9 +114,9 @@ end
 
 #### Using the delete_comment_automation_with_http_info variant
 
-This returns an Array which contains the response data (`nil` in this case), status code and headers.
+This returns an Array which contains the response data, status code and headers.
 
-> <Array(nil, Integer, Hash)> delete_comment_automation_with_http_info(automation_id)
+> <Array(<UpdateYoutubeDefaultPlaylist200Response>, Integer, Hash)> delete_comment_automation_with_http_info(automation_id)
 
 ```ruby
 begin
@@ -123,7 +124,7 @@ begin
   data, status_code, headers = api_instance.delete_comment_automation_with_http_info(automation_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => nil
+  p data # => <UpdateYoutubeDefaultPlaylist200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling CommentAutomationsApi->delete_comment_automation_with_http_info: #{e}"
 end
@@ -137,7 +138,7 @@ end
 
 ### Return type
 
-nil (empty response body)
+[**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
 
 ### Authorization
 
