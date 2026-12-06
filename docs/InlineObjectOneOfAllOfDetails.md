@@ -1,4 +1,4 @@
-# Zernio::InlineObjectAllOfDetails
+# Zernio::InlineObjectOneOfAllOfDetails
 
 ## Properties
 
@@ -14,7 +14,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::InlineObjectAllOfDetails.new(
+instance = Zernio::InlineObjectOneOfAllOfDetails.new(
   scope: null,
   limit: null,
   window: null,

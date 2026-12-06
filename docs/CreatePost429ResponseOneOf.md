@@ -1,20 +1,20 @@
-# Zernio::CreateInboxConversation429ResponseAnyOf
+# Zernio::CreatePost429ResponseOneOf
 
 ## Properties
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **error** | **String** |  | [optional] |
-| **code** | **String** |  | [optional] |
+| **details** | **Object** | Additional context about the rate limit | [optional] |
 
 ## Example
 
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::CreateInboxConversation429ResponseAnyOf.new(
+instance = Zernio::CreatePost429ResponseOneOf.new(
   error: null,
-  code: null
+  details: null
 )
 ```
 

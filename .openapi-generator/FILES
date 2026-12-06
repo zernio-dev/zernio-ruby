@@ -273,6 +273,8 @@ docs/ApiChangelogOperationRef.md
 docs/ApiKey.md
 docs/ApiKeyCreatedBy.md
 docs/ApiKeyProfileIdsInner.md
+docs/ApiKeyRateLimitError.md
+docs/ApiKeyRateLimitErrorDetails.md
 docs/AppLovinAdsPlatformData.md
 docs/AppLovinAdsPlatformDataAssetsInner.md
 docs/AppLovinAdsPlatformDataAssetsInnerOneOf.md
@@ -524,6 +526,7 @@ docs/BulkUpdateAdCampaignStatus200ResponseResultsInner.md
 docs/BulkUpdateAdCampaignStatus200ResponseTotals.md
 docs/BulkUpdateAdCampaignStatusRequest.md
 docs/BulkUpdateAdCampaignStatusRequestCampaignsInner.md
+docs/BulkUploadPosts429Response.md
 docs/BulkUploadResult.md
 docs/BulkUploadResultRateLimitedAccountsInner.md
 docs/BulkUploadResultResultsInner.md
@@ -1115,7 +1118,8 @@ docs/CreateInboxConversation409Response.md
 docs/CreateInboxConversation422Response.md
 docs/CreateInboxConversation422ResponseAnyOf.md
 docs/CreateInboxConversation429Response.md
-docs/CreateInboxConversation429ResponseAnyOf.md
+docs/CreateInboxConversation429ResponseOneOf.md
+docs/CreateInboxConversation429ResponseOneOfAnyOf.md
 docs/CreateInboxConversation502Response.md
 docs/CreateInboxConversationRequest.md
 docs/CreateInboxConversationRequestHeaderLocation.md
@@ -1179,6 +1183,7 @@ docs/CreatePost409ResponseDetails.md
 docs/CreatePost422Response.md
 docs/CreatePost422ResponseDetails.md
 docs/CreatePost429Response.md
+docs/CreatePost429ResponseOneOf.md
 docs/CreatePostRequest.md
 docs/CreatePostRequestPlatformsInner.md
 docs/CreatePostRequestPlatformsInnerPlatformSpecificData.md
@@ -2111,6 +2116,7 @@ docs/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowComment
 docs/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowDuet.md
 docs/GetTikTokCreatorInfo200ResponsePostingLimitsInteractionSettingsAllowStitch.md
 docs/GetTikTokCreatorInfo200ResponsePrivacyLevelsInner.md
+docs/GetTikTokCreatorInfo429Response.md
 docs/GetTikTokDemographics200Response.md
 docs/GetTikTokDemographics200ResponseDemographicsValueInner.md
 docs/GetTikTokDemographics412Response.md
@@ -2131,6 +2137,7 @@ docs/GetTrackingTagStoreInstall200ResponseInstallAllOfPreflight.md
 docs/GetTweet200Response.md
 docs/GetTweet200ResponseTweet.md
 docs/GetUsage200Response.md
+docs/GetUsage429Response.md
 docs/GetUser200Response.md
 docs/GetUser200ResponseUser.md
 docs/GetValueRuleSet200Response.md
@@ -2373,6 +2380,8 @@ docs/InitiateWhatsAppCall200Response.md
 docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
+docs/InlineObject10.md
+docs/InlineObject10Details.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -2381,10 +2390,10 @@ docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
 docs/InlineObject8.md
-docs/InlineObject8Details.md
 docs/InlineObject9.md
 docs/InlineObject9Details.md
-docs/InlineObjectAllOfDetails.md
+docs/InlineObjectOneOf.md
+docs/InlineObjectOneOfAllOfDetails.md
 docs/InsightMetricRow.md
 docs/InsightMetricsResponse.md
 docs/InsightMetricsResponseMeta.md
@@ -3509,6 +3518,7 @@ docs/SendInboxMessage200ResponseDataPartialFailurePlatformError.md
 docs/SendInboxMessage200ResponseWarningsInner.md
 docs/SendInboxMessage400Response.md
 docs/SendInboxMessage400ResponsePlatformError.md
+docs/SendInboxMessage429Response.md
 docs/SendInboxMessageRequest.md
 docs/SendInboxMessageRequestButtonsInner.md
 docs/SendInboxMessageRequestContactsInner.md
@@ -4911,6 +4921,8 @@ lib/zernio-sdk/models/api_changelog_operation_ref.rb
 lib/zernio-sdk/models/api_key.rb
 lib/zernio-sdk/models/api_key_created_by.rb
 lib/zernio-sdk/models/api_key_profile_ids_inner.rb
+lib/zernio-sdk/models/api_key_rate_limit_error.rb
+lib/zernio-sdk/models/api_key_rate_limit_error_details.rb
 lib/zernio-sdk/models/app_lovin_ads_platform_data.rb
 lib/zernio-sdk/models/app_lovin_ads_platform_data_assets_inner.rb
 lib/zernio-sdk/models/app_lovin_ads_platform_data_assets_inner_one_of.rb
@@ -5158,6 +5170,7 @@ lib/zernio-sdk/models/bulk_update_ad_campaign_status200_response_results_inner.r
 lib/zernio-sdk/models/bulk_update_ad_campaign_status200_response_totals.rb
 lib/zernio-sdk/models/bulk_update_ad_campaign_status_request.rb
 lib/zernio-sdk/models/bulk_update_ad_campaign_status_request_campaigns_inner.rb
+lib/zernio-sdk/models/bulk_upload_posts429_response.rb
 lib/zernio-sdk/models/bulk_upload_result.rb
 lib/zernio-sdk/models/bulk_upload_result_rate_limited_accounts_inner.rb
 lib/zernio-sdk/models/bulk_upload_result_results_inner.rb
@@ -5735,7 +5748,8 @@ lib/zernio-sdk/models/create_inbox_conversation409_response.rb
 lib/zernio-sdk/models/create_inbox_conversation422_response.rb
 lib/zernio-sdk/models/create_inbox_conversation422_response_any_of.rb
 lib/zernio-sdk/models/create_inbox_conversation429_response.rb
-lib/zernio-sdk/models/create_inbox_conversation429_response_any_of.rb
+lib/zernio-sdk/models/create_inbox_conversation429_response_one_of.rb
+lib/zernio-sdk/models/create_inbox_conversation429_response_one_of_any_of.rb
 lib/zernio-sdk/models/create_inbox_conversation502_response.rb
 lib/zernio-sdk/models/create_inbox_conversation_request.rb
 lib/zernio-sdk/models/create_inbox_conversation_request_header_location.rb
@@ -5799,6 +5813,7 @@ lib/zernio-sdk/models/create_post409_response_details.rb
 lib/zernio-sdk/models/create_post422_response.rb
 lib/zernio-sdk/models/create_post422_response_details.rb
 lib/zernio-sdk/models/create_post429_response.rb
+lib/zernio-sdk/models/create_post429_response_one_of.rb
 lib/zernio-sdk/models/create_post_request.rb
 lib/zernio-sdk/models/create_post_request_platforms_inner.rb
 lib/zernio-sdk/models/create_post_request_platforms_inner_platform_specific_data.rb
@@ -6716,6 +6731,7 @@ lib/zernio-sdk/models/get_tik_tok_creator_info200_response_posting_limits_intera
 lib/zernio-sdk/models/get_tik_tok_creator_info200_response_posting_limits_interaction_settings_allow_duet.rb
 lib/zernio-sdk/models/get_tik_tok_creator_info200_response_posting_limits_interaction_settings_allow_stitch.rb
 lib/zernio-sdk/models/get_tik_tok_creator_info200_response_privacy_levels_inner.rb
+lib/zernio-sdk/models/get_tik_tok_creator_info429_response.rb
 lib/zernio-sdk/models/get_tik_tok_demographics200_response.rb
 lib/zernio-sdk/models/get_tik_tok_demographics200_response_demographics_value_inner.rb
 lib/zernio-sdk/models/get_tik_tok_demographics412_response.rb
@@ -6736,6 +6752,7 @@ lib/zernio-sdk/models/get_tracking_tag_store_install200_response_install_all_of_
 lib/zernio-sdk/models/get_tweet200_response.rb
 lib/zernio-sdk/models/get_tweet200_response_tweet.rb
 lib/zernio-sdk/models/get_usage200_response.rb
+lib/zernio-sdk/models/get_usage429_response.rb
 lib/zernio-sdk/models/get_user200_response.rb
 lib/zernio-sdk/models/get_user200_response_user.rb
 lib/zernio-sdk/models/get_value_rule_set200_response.rb
@@ -6976,6 +6993,8 @@ lib/zernio-sdk/models/initiate_whats_app_call200_response.rb
 lib/zernio-sdk/models/initiate_whats_app_call_request.rb
 lib/zernio-sdk/models/inline_object.rb
 lib/zernio-sdk/models/inline_object1.rb
+lib/zernio-sdk/models/inline_object10.rb
+lib/zernio-sdk/models/inline_object10_details.rb
 lib/zernio-sdk/models/inline_object2.rb
 lib/zernio-sdk/models/inline_object3.rb
 lib/zernio-sdk/models/inline_object3_data.rb
@@ -6984,10 +7003,10 @@ lib/zernio-sdk/models/inline_object5.rb
 lib/zernio-sdk/models/inline_object6.rb
 lib/zernio-sdk/models/inline_object7.rb
 lib/zernio-sdk/models/inline_object8.rb
-lib/zernio-sdk/models/inline_object8_details.rb
 lib/zernio-sdk/models/inline_object9.rb
 lib/zernio-sdk/models/inline_object9_details.rb
-lib/zernio-sdk/models/inline_object_all_of_details.rb
+lib/zernio-sdk/models/inline_object_one_of.rb
+lib/zernio-sdk/models/inline_object_one_of_all_of_details.rb
 lib/zernio-sdk/models/insight_metric_row.rb
 lib/zernio-sdk/models/insight_metrics_response.rb
 lib/zernio-sdk/models/insight_metrics_response_meta.rb
@@ -8089,6 +8108,7 @@ lib/zernio-sdk/models/send_inbox_message200_response_data_partial_failure_platfo
 lib/zernio-sdk/models/send_inbox_message200_response_warnings_inner.rb
 lib/zernio-sdk/models/send_inbox_message400_response.rb
 lib/zernio-sdk/models/send_inbox_message400_response_platform_error.rb
+lib/zernio-sdk/models/send_inbox_message429_response.rb
 lib/zernio-sdk/models/send_inbox_message_request.rb
 lib/zernio-sdk/models/send_inbox_message_request_buttons_inner.rb
 lib/zernio-sdk/models/send_inbox_message_request_contacts_inner.rb
@@ -9462,6 +9482,8 @@ spec/models/api_changelog_entry_spec.rb
 spec/models/api_changelog_operation_ref_spec.rb
 spec/models/api_key_created_by_spec.rb
 spec/models/api_key_profile_ids_inner_spec.rb
+spec/models/api_key_rate_limit_error_details_spec.rb
+spec/models/api_key_rate_limit_error_spec.rb
 spec/models/api_key_spec.rb
 spec/models/app_lovin_ads_platform_data_assets_inner_one_of_spec.rb
 spec/models/app_lovin_ads_platform_data_assets_inner_spec.rb
@@ -9710,6 +9732,7 @@ spec/models/bulk_update_ad_campaign_status200_response_spec.rb
 spec/models/bulk_update_ad_campaign_status200_response_totals_spec.rb
 spec/models/bulk_update_ad_campaign_status_request_campaigns_inner_spec.rb
 spec/models/bulk_update_ad_campaign_status_request_spec.rb
+spec/models/bulk_upload_posts429_response_spec.rb
 spec/models/bulk_upload_result_rate_limited_accounts_inner_spec.rb
 spec/models/bulk_upload_result_results_inner_spec.rb
 spec/models/bulk_upload_result_spec.rb
@@ -10286,7 +10309,8 @@ spec/models/create_inbox_conversation404_response_spec.rb
 spec/models/create_inbox_conversation409_response_spec.rb
 spec/models/create_inbox_conversation422_response_any_of_spec.rb
 spec/models/create_inbox_conversation422_response_spec.rb
-spec/models/create_inbox_conversation429_response_any_of_spec.rb
+spec/models/create_inbox_conversation429_response_one_of_any_of_spec.rb
+spec/models/create_inbox_conversation429_response_one_of_spec.rb
 spec/models/create_inbox_conversation429_response_spec.rb
 spec/models/create_inbox_conversation502_response_spec.rb
 spec/models/create_inbox_conversation_request_header_location_spec.rb
@@ -10350,6 +10374,7 @@ spec/models/create_post409_response_details_spec.rb
 spec/models/create_post409_response_spec.rb
 spec/models/create_post422_response_details_spec.rb
 spec/models/create_post422_response_spec.rb
+spec/models/create_post429_response_one_of_spec.rb
 spec/models/create_post429_response_spec.rb
 spec/models/create_post_request_platforms_inner_platform_specific_data_spec.rb
 spec/models/create_post_request_platforms_inner_spec.rb
@@ -11268,6 +11293,7 @@ spec/models/get_tik_tok_creator_info200_response_posting_limits_interaction_sett
 spec/models/get_tik_tok_creator_info200_response_posting_limits_spec.rb
 spec/models/get_tik_tok_creator_info200_response_privacy_levels_inner_spec.rb
 spec/models/get_tik_tok_creator_info200_response_spec.rb
+spec/models/get_tik_tok_creator_info429_response_spec.rb
 spec/models/get_tik_tok_demographics200_response_demographics_value_inner_spec.rb
 spec/models/get_tik_tok_demographics200_response_spec.rb
 spec/models/get_tik_tok_demographics412_response_scope_status_spec.rb
@@ -11288,6 +11314,7 @@ spec/models/get_tracking_tag_store_install200_response_spec.rb
 spec/models/get_tweet200_response_spec.rb
 spec/models/get_tweet200_response_tweet_spec.rb
 spec/models/get_usage200_response_spec.rb
+spec/models/get_usage429_response_spec.rb
 spec/models/get_user200_response_spec.rb
 spec/models/get_user200_response_user_spec.rb
 spec/models/get_value_rule_set200_response_spec.rb
@@ -11526,6 +11553,8 @@ spec/models/initiate_telegram_connect200_response_spec.rb
 spec/models/initiate_telegram_connect_request_spec.rb
 spec/models/initiate_whats_app_call200_response_spec.rb
 spec/models/initiate_whats_app_call_request_spec.rb
+spec/models/inline_object10_details_spec.rb
+spec/models/inline_object10_spec.rb
 spec/models/inline_object1_spec.rb
 spec/models/inline_object2_spec.rb
 spec/models/inline_object3_data_spec.rb
@@ -11534,11 +11563,11 @@ spec/models/inline_object4_spec.rb
 spec/models/inline_object5_spec.rb
 spec/models/inline_object6_spec.rb
 spec/models/inline_object7_spec.rb
-spec/models/inline_object8_details_spec.rb
 spec/models/inline_object8_spec.rb
 spec/models/inline_object9_details_spec.rb
 spec/models/inline_object9_spec.rb
-spec/models/inline_object_all_of_details_spec.rb
+spec/models/inline_object_one_of_all_of_details_spec.rb
+spec/models/inline_object_one_of_spec.rb
 spec/models/inline_object_spec.rb
 spec/models/insight_metric_row_spec.rb
 spec/models/insight_metrics_response_meta_spec.rb
@@ -12641,6 +12670,7 @@ spec/models/send_inbox_message200_response_spec.rb
 spec/models/send_inbox_message200_response_warnings_inner_spec.rb
 spec/models/send_inbox_message400_response_platform_error_spec.rb
 spec/models/send_inbox_message400_response_spec.rb
+spec/models/send_inbox_message429_response_spec.rb
 spec/models/send_inbox_message_request_buttons_inner_spec.rb
 spec/models/send_inbox_message_request_contacts_inner_emails_inner_spec.rb
 spec/models/send_inbox_message_request_contacts_inner_name_spec.rb

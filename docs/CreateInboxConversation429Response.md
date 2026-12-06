@@ -1,28 +1,49 @@
 # Zernio::CreateInboxConversation429Response
 
-## Properties
+## Class instance methods
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **error** | **String** |  |  |
-| **code** | **String** |  |  |
-| **type** | **String** |  |  |
-| **platform** | **String** |  |  |
-| **platform_error** | [**WhatsAppTemplateLookupErrorPlatformError**](WhatsAppTemplateLookupErrorPlatformError.md) |  | [optional] |
-| **details** | [**WhatsAppTemplateLookupErrorDetails**](WhatsAppTemplateLookupErrorDetails.md) |  |  |
+### `openapi_one_of`
 
-## Example
+Returns the list of classes defined in oneOf.
+
+#### Example
 
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::CreateInboxConversation429Response.new(
-  error: null,
-  code: null,
-  type: null,
-  platform: null,
-  platform_error: null,
-  details: null
-)
+Zernio::CreateInboxConversation429Response.openapi_one_of
+# =>
+# [
+#   :'ApiKeyRateLimitError',
+#   :'CreateInboxConversation429ResponseOneOf'
+# ]
 ```
+
+### build
+
+Find the appropriate object from the `openapi_one_of` list and casts the data into it.
+
+#### Example
+
+```ruby
+require 'zernio-sdk'
+
+Zernio::CreateInboxConversation429Response.build(data)
+# => #<ApiKeyRateLimitError:0x00007fdd4aab02a0>
+
+Zernio::CreateInboxConversation429Response.build(data_that_doesnt_match)
+# => nil
+```
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| **data** | **Mixed** | data to be matched against the list of oneOf items |
+
+#### Return type
+
+- `ApiKeyRateLimitError`
+- `CreateInboxConversation429ResponseOneOf`
+- `nil` (if no type matches)
 
