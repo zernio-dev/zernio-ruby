@@ -1462,8 +1462,8 @@ docs/DuplicateAdRequest.md
 docs/DuplicateAdSet200Response.md
 docs/DuplicateAdSetRequest.md
 docs/DuplicateCommerceProductRequest.md
-docs/DuplicateWorkflow201Response.md
-docs/DuplicateWorkflow201ResponseWorkflow.md
+docs/DuplicateWorkflow200Response.md
+docs/DuplicateWorkflow200ResponseWorkflow.md
 docs/EditAdNegativeKeywordListKeywordsRequest.md
 docs/EditCampaignNegativeKeywordListsRequest.md
 docs/EditCampaignNegativeKeywords200Response.md
@@ -1538,6 +1538,7 @@ docs/EventAutomationDefinitionStepsInner.md
 docs/EventConsent.md
 docs/EventCorrection.md
 docs/EventDestination.md
+docs/EventSendWarning.md
 docs/Expired.md
 docs/ExternalPostMediaItem.md
 docs/ExternalPostSummary.md
@@ -3488,8 +3489,8 @@ docs/SendEmailRequestAttachmentsInner.md
 docs/SendEvents200Response.md
 docs/SendEvents200ResponseDestinationsInner.md
 docs/SendEvents200ResponseDestinationsInnerFailuresInner.md
+docs/SendEvents200ResponseDestinationsInnerProcessingRequestsInner.md
 docs/SendEvents200ResponseDestinationsInnerSkippedInner.md
-docs/SendEvents200ResponseWarningsInner.md
 docs/SendEvents202Response.md
 docs/SendEventsRequest.md
 docs/SendEventsRequestDestinationsInner.md
@@ -3736,6 +3737,7 @@ docs/TrackingLinksApi.md
 docs/TrackingSite.md
 docs/TrackingSiteChecksInner.md
 docs/TrackingSiteConsentMode.md
+docs/TrackingSiteCustomEventsInner.md
 docs/TrackingSiteCustomHostname.md
 docs/TrackingSiteCustomHostnameDnsRecord.md
 docs/TrackingSiteInstall.md
@@ -4049,6 +4051,7 @@ docs/UpdateStripeSettings200Response.md
 docs/UpdateStripeSettingsRequest.md
 docs/UpdateTrackingLinkRequest.md
 docs/UpdateTrackingSiteRequest.md
+docs/UpdateTrackingSiteRequestCustomEventsInner.md
 docs/UpdateTrackingTagRequest.md
 docs/UpdateValueRuleSet200Response.md
 docs/UpdateValueRuleSetRequest.md
@@ -6067,8 +6070,8 @@ lib/zernio-sdk/models/duplicate_ad_request.rb
 lib/zernio-sdk/models/duplicate_ad_set200_response.rb
 lib/zernio-sdk/models/duplicate_ad_set_request.rb
 lib/zernio-sdk/models/duplicate_commerce_product_request.rb
-lib/zernio-sdk/models/duplicate_workflow201_response.rb
-lib/zernio-sdk/models/duplicate_workflow201_response_workflow.rb
+lib/zernio-sdk/models/duplicate_workflow200_response.rb
+lib/zernio-sdk/models/duplicate_workflow200_response_workflow.rb
 lib/zernio-sdk/models/edit_ad_negative_keyword_list_keywords_request.rb
 lib/zernio-sdk/models/edit_campaign_negative_keyword_lists_request.rb
 lib/zernio-sdk/models/edit_campaign_negative_keywords200_response.rb
@@ -6142,6 +6145,7 @@ lib/zernio-sdk/models/event_automation_definition_steps_inner.rb
 lib/zernio-sdk/models/event_consent.rb
 lib/zernio-sdk/models/event_correction.rb
 lib/zernio-sdk/models/event_destination.rb
+lib/zernio-sdk/models/event_send_warning.rb
 lib/zernio-sdk/models/expired.rb
 lib/zernio-sdk/models/external_post_media_item.rb
 lib/zernio-sdk/models/external_post_summary.rb
@@ -8057,8 +8061,8 @@ lib/zernio-sdk/models/send_email_request_attachments_inner.rb
 lib/zernio-sdk/models/send_events200_response.rb
 lib/zernio-sdk/models/send_events200_response_destinations_inner.rb
 lib/zernio-sdk/models/send_events200_response_destinations_inner_failures_inner.rb
+lib/zernio-sdk/models/send_events200_response_destinations_inner_processing_requests_inner.rb
 lib/zernio-sdk/models/send_events200_response_destinations_inner_skipped_inner.rb
-lib/zernio-sdk/models/send_events200_response_warnings_inner.rb
 lib/zernio-sdk/models/send_events202_response.rb
 lib/zernio-sdk/models/send_events_request.rb
 lib/zernio-sdk/models/send_events_request_destinations_inner.rb
@@ -8301,6 +8305,7 @@ lib/zernio-sdk/models/tracking_link_stats_revenue_inner.rb
 lib/zernio-sdk/models/tracking_site.rb
 lib/zernio-sdk/models/tracking_site_checks_inner.rb
 lib/zernio-sdk/models/tracking_site_consent_mode.rb
+lib/zernio-sdk/models/tracking_site_custom_events_inner.rb
 lib/zernio-sdk/models/tracking_site_custom_hostname.rb
 lib/zernio-sdk/models/tracking_site_custom_hostname_dns_record.rb
 lib/zernio-sdk/models/tracking_site_install.rb
@@ -8611,6 +8616,7 @@ lib/zernio-sdk/models/update_stripe_settings200_response.rb
 lib/zernio-sdk/models/update_stripe_settings_request.rb
 lib/zernio-sdk/models/update_tracking_link_request.rb
 lib/zernio-sdk/models/update_tracking_site_request.rb
+lib/zernio-sdk/models/update_tracking_site_request_custom_events_inner.rb
 lib/zernio-sdk/models/update_tracking_tag_request.rb
 lib/zernio-sdk/models/update_value_rule_set200_response.rb
 lib/zernio-sdk/models/update_value_rule_set_request.rb
@@ -10608,8 +10614,8 @@ spec/models/duplicate_ad_request_spec.rb
 spec/models/duplicate_ad_set200_response_spec.rb
 spec/models/duplicate_ad_set_request_spec.rb
 spec/models/duplicate_commerce_product_request_spec.rb
-spec/models/duplicate_workflow201_response_spec.rb
-spec/models/duplicate_workflow201_response_workflow_spec.rb
+spec/models/duplicate_workflow200_response_spec.rb
+spec/models/duplicate_workflow200_response_workflow_spec.rb
 spec/models/edit_ad_negative_keyword_list_keywords_request_spec.rb
 spec/models/edit_campaign_negative_keyword_lists_request_spec.rb
 spec/models/edit_campaign_negative_keywords200_response_spec.rb
@@ -10683,6 +10689,7 @@ spec/models/event_automation_definition_steps_inner_spec.rb
 spec/models/event_consent_spec.rb
 spec/models/event_correction_spec.rb
 spec/models/event_destination_spec.rb
+spec/models/event_send_warning_spec.rb
 spec/models/expired_spec.rb
 spec/models/external_post_media_item_spec.rb
 spec/models/external_post_summary_analytics_spec.rb
@@ -12596,10 +12603,10 @@ spec/models/send_email_message202_response_spec.rb
 spec/models/send_email_request_attachments_inner_spec.rb
 spec/models/send_email_request_spec.rb
 spec/models/send_events200_response_destinations_inner_failures_inner_spec.rb
+spec/models/send_events200_response_destinations_inner_processing_requests_inner_spec.rb
 spec/models/send_events200_response_destinations_inner_skipped_inner_spec.rb
 spec/models/send_events200_response_destinations_inner_spec.rb
 spec/models/send_events200_response_spec.rb
-spec/models/send_events200_response_warnings_inner_spec.rb
 spec/models/send_events202_response_spec.rb
 spec/models/send_events_request_destinations_inner_spec.rb
 spec/models/send_events_request_spec.rb
@@ -12841,6 +12848,7 @@ spec/models/tracking_link_stats_revenue_inner_spec.rb
 spec/models/tracking_link_stats_spec.rb
 spec/models/tracking_site_checks_inner_spec.rb
 spec/models/tracking_site_consent_mode_spec.rb
+spec/models/tracking_site_custom_events_inner_spec.rb
 spec/models/tracking_site_custom_hostname_dns_record_spec.rb
 spec/models/tracking_site_custom_hostname_spec.rb
 spec/models/tracking_site_install_spec.rb
@@ -13151,6 +13159,7 @@ spec/models/update_store_settings_request_spec.rb
 spec/models/update_stripe_settings200_response_spec.rb
 spec/models/update_stripe_settings_request_spec.rb
 spec/models/update_tracking_link_request_spec.rb
+spec/models/update_tracking_site_request_custom_events_inner_spec.rb
 spec/models/update_tracking_site_request_spec.rb
 spec/models/update_tracking_tag_request_spec.rb
 spec/models/update_value_rule_set200_response_spec.rb

@@ -1,4 +1,4 @@
-# Zernio::DuplicateWorkflow201ResponseWorkflow
+# Zernio::DuplicateWorkflow200ResponseWorkflow
 
 ## Properties
 
@@ -20,7 +20,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::DuplicateWorkflow201ResponseWorkflow.new(
+instance = Zernio::DuplicateWorkflow200ResponseWorkflow.new(
   id: null,
   name: null,
   description: null,

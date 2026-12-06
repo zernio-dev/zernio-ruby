@@ -1,4 +1,4 @@
-# Zernio::SendEvents200ResponseWarningsInner
+# Zernio::EventSendWarning
 
 ## Properties
 
@@ -12,7 +12,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::SendEvents200ResponseWarningsInner.new(
+instance = Zernio::EventSendWarning.new(
   code: null,
   message: null
 )

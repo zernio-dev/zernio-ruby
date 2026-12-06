@@ -231,7 +231,7 @@ end
 
 ## duplicate_workflow
 
-> <DuplicateWorkflow201Response> duplicate_workflow(workflow_id)
+> <DuplicateWorkflow200Response> duplicate_workflow(workflow_id)
 
 Duplicate a workflow
 
@@ -264,7 +264,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<DuplicateWorkflow201Response>, Integer, Hash)> duplicate_workflow_with_http_info(workflow_id)
+> <Array(<DuplicateWorkflow200Response>, Integer, Hash)> duplicate_workflow_with_http_info(workflow_id)
 
 ```ruby
 begin
@@ -272,7 +272,7 @@ begin
   data, status_code, headers = api_instance.duplicate_workflow_with_http_info(workflow_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <DuplicateWorkflow201Response>
+  p data # => <DuplicateWorkflow200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling WorkflowsApi->duplicate_workflow_with_http_info: #{e}"
 end
@@ -286,7 +286,7 @@ end
 
 ### Return type
 
-[**DuplicateWorkflow201Response**](DuplicateWorkflow201Response.md)
+[**DuplicateWorkflow200Response**](DuplicateWorkflow200Response.md)
 
 ### Authorization
 
