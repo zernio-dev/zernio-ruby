@@ -23,6 +23,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**connect_klaviyo_credentials**](ConnectApi.md#connect_klaviyo_credentials) | **POST** /v1/connect/klaviyo/credentials | Connect a Klaviyo account |
 | [**connect_line_credentials**](ConnectApi.md#connect_line_credentials) | **POST** /v1/connect/line/credentials | Connect LINE Official Account |
 | [**connect_mailchimp_credentials**](ConnectApi.md#connect_mailchimp_credentials) | **POST** /v1/connect/mailchimp/credentials | Connect a Mailchimp account |
+| [**connect_nextdoor_ads_credentials**](ConnectApi.md#connect_nextdoor_ads_credentials) | **POST** /v1/connect/nextdoor-ads/credentials | Connect Nextdoor Ads conversions |
 | [**connect_open_ai_ads_credentials**](ConnectApi.md#connect_open_ai_ads_credentials) | **POST** /v1/connect/openai-ads/credentials | Connect an OpenAI Ads account |
 | [**connect_outbrain_ads_credentials**](ConnectApi.md#connect_outbrain_ads_credentials) | **POST** /v1/connect/outbrain-ads/credentials | Connect an Outbrain marketer |
 | [**connect_paddle_credentials**](ConnectApi.md#connect_paddle_credentials) | **POST** /v1/connect/paddle/credentials | Connect a Paddle account |
@@ -1476,6 +1477,75 @@ end
 ### Return type
 
 [**ConnectMailchimpCredentials200Response**](ConnectMailchimpCredentials200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## connect_nextdoor_ads_credentials
+
+> <ConnectNextdoorAdsCredentials200Response> connect_nextdoor_ads_credentials(connect_nextdoor_ads_credentials_request)
+
+Connect Nextdoor Ads conversions
+
+Connect a Nextdoor pixel with its pixel ID and a Conversions API access token. The token is stored encrypted.  - Nextdoor must first approve Conversions API access for the advertiser: request it with the Ads and Conversion API Request Form (developer.nextdoor.com/reference/applying-for-access); Nextdoor signs a Conversions API agreement per advertiser. - Once approved, generate the token in Nextdoor Ads Manager under Business Settings, Ads API, Generate token. The pixel ID is under Assets, Pixels. - Nextdoor cannot check a token without an event, so it is not checked here. A token Nextdoor refuses later makes the connection ask to be reconnected.  The pixel then receives the conversion events you forward to it (`POST /v1/events`, forwarding rules).  - Each event needs `clickIds.ndclid` (the Nextdoor click id on the landing URL), an `email` or a US `phone`. Personal details are sent SHA-256 hashed. - `eventId` is sent as Nextdoor's `event_id` and the pixel ID as its `data_source_id`, so the same event from the Nextdoor pixel and from Zernio counts once. - `Purchase`, `Lead`, `CompleteRegistration` (`sign_up`), `AddToCart`, `InitiateCheckout`, `PageView`, `Search`, `ViewContent`, `AddToWishlist` and `Subscribe` map to Nextdoor's names; `custom_conversion_1` to `custom_conversion_10` pass through.  Requires the Ads add-on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConnectApi.new
+connect_nextdoor_ads_credentials_request = Zernio::ConnectNextdoorAdsCredentialsRequest.new({access_token: 'access_token_example', nextdoor_pixel_id: 'nextdoor_pixel_id_example', profile_id: 'profile_id_example'}) # ConnectNextdoorAdsCredentialsRequest | 
+
+begin
+  # Connect Nextdoor Ads conversions
+  result = api_instance.connect_nextdoor_ads_credentials(connect_nextdoor_ads_credentials_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_nextdoor_ads_credentials: #{e}"
+end
+```
+
+#### Using the connect_nextdoor_ads_credentials_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ConnectNextdoorAdsCredentials200Response>, Integer, Hash)> connect_nextdoor_ads_credentials_with_http_info(connect_nextdoor_ads_credentials_request)
+
+```ruby
+begin
+  # Connect Nextdoor Ads conversions
+  data, status_code, headers = api_instance.connect_nextdoor_ads_credentials_with_http_info(connect_nextdoor_ads_credentials_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ConnectNextdoorAdsCredentials200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConnectApi->connect_nextdoor_ads_credentials_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **connect_nextdoor_ads_credentials_request** | [**ConnectNextdoorAdsCredentialsRequest**](ConnectNextdoorAdsCredentialsRequest.md) |  |  |
+
+### Return type
+
+[**ConnectNextdoorAdsCredentials200Response**](ConnectNextdoorAdsCredentials200Response.md)
 
 ### Authorization
 
