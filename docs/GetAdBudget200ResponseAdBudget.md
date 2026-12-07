@@ -25,6 +25,7 @@
 | **resumes_above_cents** | **Integer** | Ads Zernio paused for the balance switch back on once it is above this, in cents. On Google accounts it equals &#x60;runsAboveCents&#x60;; elsewhere it is about twice it. Null when the balance does not pay the ads. |  |
 | **full_speed_above_cents** | **Integer** | Google: above this balance, in cents, your campaigns run at your own daily budgets. Under it, Zernio lowers them on Google so a day at twice the budget plus the fee fits the balance. Null where Zernio does not size budgets. | [optional] |
 | **first_ad_runs_above_cents** | **Integer** | Google, before any campaign has a budget: the balance, in cents, above which a first $1/day ad runs. Null otherwise. | [optional] |
+| **live_daily_budget_cents** | **Integer** | Google: the sum of the daily budgets that can deliver now on your accounts by Zernio, in cents before the fee, as they run on Google. The runway counts at least this plus the fee a day. 0 when none are known (Meta, or not synced yet). | [optional] |
 | **enrollment** | [**GetAdBudget200ResponseAdBudgetEnrollment**](GetAdBudget200ResponseAdBudgetEnrollment.md) |  |  |
 | **accounts** | [**Array&lt;GetAdBudget200ResponseAdBudgetAccountsInner&gt;**](GetAdBudget200ResponseAdBudgetAccountsInner.md) |  |  |
 
@@ -55,6 +56,7 @@ instance = Zernio::GetAdBudget200ResponseAdBudget.new(
   resumes_above_cents: null,
   full_speed_above_cents: null,
   first_ad_runs_above_cents: null,
+  live_daily_budget_cents: null,
   enrollment: null,
   accounts: null
 )
