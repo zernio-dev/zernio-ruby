@@ -107,6 +107,18 @@ All URIs are relative to *https://zernio.com/api*
 | [**on_file_picked**](WebhookEventsApi.md#on_file_picked) | **POST** /file.picked | Files picked |
 | [**on_file_updated**](WebhookEventsApi.md#on_file_updated) | **POST** /file.updated | File updated |
 | [**on_lead_received**](WebhookEventsApi.md#on_lead_received) | **POST** /lead.received | Lead received event |
+| [**on_managed_ads_account_opened**](WebhookEventsApi.md#on_managed_ads_account_opened) | **POST** /managed_ads.account.opened | Ad account opened event |
+| [**on_managed_ads_account_paused**](WebhookEventsApi.md#on_managed_ads_account_paused) | **POST** /managed_ads.account.paused | Ad account paused event |
+| [**on_managed_ads_account_ready**](WebhookEventsApi.md#on_managed_ads_account_ready) | **POST** /managed_ads.account.ready | Ad account ready event |
+| [**on_managed_ads_account_resumed**](WebhookEventsApi.md#on_managed_ads_account_resumed) | **POST** /managed_ads.account.resumed | Ad account resumed event |
+| [**on_managed_ads_ad_review**](WebhookEventsApi.md#on_managed_ads_ad_review) | **POST** /managed_ads.ad.review | Ad review event |
+| [**on_managed_ads_application_approved**](WebhookEventsApi.md#on_managed_ads_application_approved) | **POST** /managed_ads.application.approved | Application approved event |
+| [**on_managed_ads_application_needs_info**](WebhookEventsApi.md#on_managed_ads_application_needs_info) | **POST** /managed_ads.application.needs_info | Application needs info event |
+| [**on_managed_ads_application_rejected**](WebhookEventsApi.md#on_managed_ads_application_rejected) | **POST** /managed_ads.application.rejected | Application rejected event |
+| [**on_managed_ads_application_submitted**](WebhookEventsApi.md#on_managed_ads_application_submitted) | **POST** /managed_ads.application.submitted | Application submitted event |
+| [**on_managed_ads_balance_low**](WebhookEventsApi.md#on_managed_ads_balance_low) | **POST** /managed_ads.balance.low | Ads balance low event |
+| [**on_managed_ads_verification_action_needed**](WebhookEventsApi.md#on_managed_ads_verification_action_needed) | **POST** /managed_ads.verification.action_needed | Verification action needed event |
+| [**on_managed_ads_verification_verified**](WebhookEventsApi.md#on_managed_ads_verification_verified) | **POST** /managed_ads.verification.verified | Verification verified event |
 | [**on_mention_received**](WebhookEventsApi.md#on_mention_received) | **POST** /mention.received | Mention received event |
 | [**on_message_deleted**](WebhookEventsApi.md#on_message_deleted) | **POST** /message.deleted | Message deleted event |
 | [**on_message_delivered**](WebhookEventsApi.md#on_message_delivered) | **POST** /message.delivered | Message delivered event |
@@ -7162,6 +7174,822 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **webhook_payload_lead** | [**WebhookPayloadLead**](WebhookPayloadLead.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_account_opened
+
+> on_managed_ads_account_opened(webhook_payload_managed_ads)
+
+Ad account opened event
+
+Google or Meta created an ad account Zernio owns for the business. It runs ads once `managed_ads.account.ready` fires.  ### When it fires  Once per ad account, when the network returns its id (`platformAdAccountId`). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads =  # WebhookPayloadManagedAds | 
+
+begin
+  # Ad account opened event
+  api_instance.on_managed_ads_account_opened(webhook_payload_managed_ads)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_opened: #{e}"
+end
+```
+
+#### Using the on_managed_ads_account_opened_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_account_opened_with_http_info(webhook_payload_managed_ads)
+
+```ruby
+begin
+  # Ad account opened event
+  data, status_code, headers = api_instance.on_managed_ads_account_opened_with_http_info(webhook_payload_managed_ads)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_opened_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_account_paused
+
+> on_managed_ads_account_paused(webhook_payload_managed_ads)
+
+Ad account paused event
+
+An ad account by Zernio stopped delivering. `pauseReason` says why:  - `balance`: the ads balance reached the run line - `cap`: the monthly spend cap - `guard`: another Zernio spend limit - `policy`: Zernio paused it over a policy review - `customer`: the business paused it - `suspended`: the network disabled it  `pauseReasons` lists every reason that applied.  ### When it fires  When the account moves to a paused status. A pause that is already in place fires nothing. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the moment it paused. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads =  # WebhookPayloadManagedAds | 
+
+begin
+  # Ad account paused event
+  api_instance.on_managed_ads_account_paused(webhook_payload_managed_ads)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_paused: #{e}"
+end
+```
+
+#### Using the on_managed_ads_account_paused_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_account_paused_with_http_info(webhook_payload_managed_ads)
+
+```ruby
+begin
+  # Ad account paused event
+  data, status_code, headers = api_instance.on_managed_ads_account_paused_with_http_info(webhook_payload_managed_ads)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_paused_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_account_ready
+
+> on_managed_ads_account_ready(webhook_payload_managed_ads)
+
+Ad account ready event
+
+An ad account by Zernio can run ads: it is connected (`accountId`), billing is set up, and on Google no advertiser verification waits on the business.  ### When it fires  Once per ad account, from whichever of those steps finishes last (often `managed_ads.verification.verified` on Google). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads =  # WebhookPayloadManagedAds | 
+
+begin
+  # Ad account ready event
+  api_instance.on_managed_ads_account_ready(webhook_payload_managed_ads)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_ready: #{e}"
+end
+```
+
+#### Using the on_managed_ads_account_ready_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_account_ready_with_http_info(webhook_payload_managed_ads)
+
+```ruby
+begin
+  # Ad account ready event
+  data, status_code, headers = api_instance.on_managed_ads_account_ready_with_http_info(webhook_payload_managed_ads)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_ready_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_account_resumed
+
+> on_managed_ads_account_resumed(webhook_payload_managed_ads)
+
+Ad account resumed event
+
+A paused ad account by Zernio delivers again. `resumedFrom` is the reason it was paused for.  ### When it fires  When the account leaves a paused status for `active`. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the moment it resumed. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads =  # WebhookPayloadManagedAds | 
+
+begin
+  # Ad account resumed event
+  api_instance.on_managed_ads_account_resumed(webhook_payload_managed_ads)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_resumed: #{e}"
+end
+```
+
+#### Using the on_managed_ads_account_resumed_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_account_resumed_with_http_info(webhook_payload_managed_ads)
+
+```ruby
+begin
+  # Ad account resumed event
+  data, status_code, headers = api_instance.on_managed_ads_account_resumed_with_http_info(webhook_payload_managed_ads)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_account_resumed_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_ad_review
+
+> on_managed_ads_ad_review(webhook_payload_managed_ads)
+
+Ad review event
+
+Zernio's review of an ad on an ad account by Zernio moved. `review.status` is `held` (paused while a person checks it), `approved` (switched on) or `rejected` (stays paused; `review.reason` is the policy reason).  ### When it fires  When the review is decided or handed to a person, for each revision of the ad. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad, its revision and the decision. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads =  # WebhookPayloadManagedAds | 
+
+begin
+  # Ad review event
+  api_instance.on_managed_ads_ad_review(webhook_payload_managed_ads)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_ad_review: #{e}"
+end
+```
+
+#### Using the on_managed_ads_ad_review_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_ad_review_with_http_info(webhook_payload_managed_ads)
+
+```ruby
+begin
+  # Ad review event
+  data, status_code, headers = api_instance.on_managed_ads_ad_review_with_http_info(webhook_payload_managed_ads)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_ad_review_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_application_approved
+
+> on_managed_ads_application_approved(webhook_payload_managed_ads_workspace)
+
+Application approved event
+
+An application for ad accounts by Zernio is approved, automatically or by Zernio staff. Requested ad accounts open next (`managed_ads.account.opened`).  ### When it fires  Once per application, from the decision. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads_workspace =  # WebhookPayloadManagedAdsWorkspace | 
+
+begin
+  # Application approved event
+  api_instance.on_managed_ads_application_approved(webhook_payload_managed_ads_workspace)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_approved: #{e}"
+end
+```
+
+#### Using the on_managed_ads_application_approved_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_application_approved_with_http_info(webhook_payload_managed_ads_workspace)
+
+```ruby
+begin
+  # Application approved event
+  data, status_code, headers = api_instance.on_managed_ads_application_approved_with_http_info(webhook_payload_managed_ads_workspace)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_approved_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_application_needs_info
+
+> on_managed_ads_application_needs_info(webhook_payload_managed_ads_workspace)
+
+Application needs info event
+
+An application waits on the business: `application.needs` lists what (today `confirm_contact_email`, the 6-digit code Zernio emailed to the contact address).  ### When it fires  When the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application and the code it waits on. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads_workspace =  # WebhookPayloadManagedAdsWorkspace | 
+
+begin
+  # Application needs info event
+  api_instance.on_managed_ads_application_needs_info(webhook_payload_managed_ads_workspace)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_needs_info: #{e}"
+end
+```
+
+#### Using the on_managed_ads_application_needs_info_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_application_needs_info_with_http_info(webhook_payload_managed_ads_workspace)
+
+```ruby
+begin
+  # Application needs info event
+  data, status_code, headers = api_instance.on_managed_ads_application_needs_info_with_http_info(webhook_payload_managed_ads_workspace)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_needs_info_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_application_rejected
+
+> on_managed_ads_application_rejected(webhook_payload_managed_ads_workspace)
+
+Application rejected event
+
+An application for ad accounts by Zernio is rejected. `reason` is the reason the applicant reads.  ### When it fires  Once per application, from the decision. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads_workspace =  # WebhookPayloadManagedAdsWorkspace | 
+
+begin
+  # Application rejected event
+  api_instance.on_managed_ads_application_rejected(webhook_payload_managed_ads_workspace)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_rejected: #{e}"
+end
+```
+
+#### Using the on_managed_ads_application_rejected_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_application_rejected_with_http_info(webhook_payload_managed_ads_workspace)
+
+```ruby
+begin
+  # Application rejected event
+  data, status_code, headers = api_instance.on_managed_ads_application_rejected_with_http_info(webhook_payload_managed_ads_workspace)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_rejected_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_application_submitted
+
+> on_managed_ads_application_submitted(webhook_payload_managed_ads_workspace)
+
+Application submitted event
+
+A business applied for ad accounts by Zernio (`POST /v1/ads/managed/enrollment` or the dashboard).  ### When it fires  Once per application, when it is stored. Its decision follows as `managed_ads.application.approved`, `rejected` or `needs_info`. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads_workspace =  # WebhookPayloadManagedAdsWorkspace | 
+
+begin
+  # Application submitted event
+  api_instance.on_managed_ads_application_submitted(webhook_payload_managed_ads_workspace)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_submitted: #{e}"
+end
+```
+
+#### Using the on_managed_ads_application_submitted_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_application_submitted_with_http_info(webhook_payload_managed_ads_workspace)
+
+```ruby
+begin
+  # Application submitted event
+  data, status_code, headers = api_instance.on_managed_ads_application_submitted_with_http_info(webhook_payload_managed_ads_workspace)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_application_submitted_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_balance_low
+
+> on_managed_ads_balance_low(webhook_payload_managed_ads_workspace)
+
+Ads balance low event
+
+The ads balance that pays for a workspace's ad accounts by Zernio is running low. `balance.level` is `low` or `critical`; ads pause at `balance.runLineUsdCents`. `balance.autoTopUp` says whether automatic top-up refills it (from `balance.autoTopUpBelowUsdCents`).  ### When it fires  Once per level, from spend sync. It fires again after the balance is funded and runs low again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the workspace's billing owner, the level and the moment. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads_workspace =  # WebhookPayloadManagedAdsWorkspace | 
+
+begin
+  # Ads balance low event
+  api_instance.on_managed_ads_balance_low(webhook_payload_managed_ads_workspace)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_balance_low: #{e}"
+end
+```
+
+#### Using the on_managed_ads_balance_low_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_balance_low_with_http_info(webhook_payload_managed_ads_workspace)
+
+```ruby
+begin
+  # Ads balance low event
+  data, status_code, headers = api_instance.on_managed_ads_balance_low_with_http_info(webhook_payload_managed_ads_workspace)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_balance_low_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads_workspace** | [**WebhookPayloadManagedAdsWorkspace**](WebhookPayloadManagedAdsWorkspace.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_verification_action_needed
+
+> on_managed_ads_verification_action_needed(webhook_payload_managed_ads)
+
+Verification action needed event
+
+Google needs something from the end business to verify the advertiser of an ad account by Zernio. `verification.action` is `verify_with_google` (open `verification.actionUrl` and follow Google's steps) or `upload_documents` (upload `verification.documents` in the Zernio dashboard at `actionUrl`). Google pauses the account if it is not done by `verification.deadline`.  ### When it fires  When Zernio shares Google's verification link or asks for documents. A new link or a new request fires again; the same one does not. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account and the link or request. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads =  # WebhookPayloadManagedAds | 
+
+begin
+  # Verification action needed event
+  api_instance.on_managed_ads_verification_action_needed(webhook_payload_managed_ads)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_verification_action_needed: #{e}"
+end
+```
+
+#### Using the on_managed_ads_verification_action_needed_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_verification_action_needed_with_http_info(webhook_payload_managed_ads)
+
+```ruby
+begin
+  # Verification action needed event
+  data, status_code, headers = api_instance.on_managed_ads_verification_action_needed_with_http_info(webhook_payload_managed_ads)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_verification_action_needed_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_managed_ads_verification_verified
+
+> on_managed_ads_verification_verified(webhook_payload_managed_ads)
+
+Verification verified event
+
+Google verified the advertiser of an ad account by Zernio.  ### When it fires  Once, when Zernio first reads the verification as verified. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_managed_ads =  # WebhookPayloadManagedAds | 
+
+begin
+  # Verification verified event
+  api_instance.on_managed_ads_verification_verified(webhook_payload_managed_ads)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_verification_verified: #{e}"
+end
+```
+
+#### Using the on_managed_ads_verification_verified_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_managed_ads_verification_verified_with_http_info(webhook_payload_managed_ads)
+
+```ruby
+begin
+  # Verification verified event
+  data, status_code, headers = api_instance.on_managed_ads_verification_verified_with_http_info(webhook_payload_managed_ads)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_managed_ads_verification_verified_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_managed_ads** | [**WebhookPayloadManagedAds**](WebhookPayloadManagedAds.md) |  |  |
 
 ### Return type
 
