@@ -6,11 +6,11 @@
 | ---- | ---- | ----------- | ----- |
 | **url** | **String** | The normalized URL that was scanned. |  |
 | **domain** | **String** | The scanned host without &#x60;www.&#x60;. |  |
-| **score** | **Float** | Conversion tracking score, 0-100. Higher means a more complete setup and less signal at risk. |  |
+| **score** | **Float** | Conversion tracking score, 0-100. Higher means a more complete setup: server paths, consent handling, firing tags and matching. |  |
 | **grade** | **String** | Letter grade for the score. |  |
 | **score_range** | [**ConversionAuditReportScoreRange**](ConversionAuditReportScoreRange.md) |  | [optional] |
-| **estimated_signal_loss_pct** | **Float** | Share of the conversions across every network that fires which is at risk if the networks without a verified server path run browser-only, 0-100. A verified network counts as 0. Consent checks and tags that never fire are not counted here; &#x60;gradeReason&#x60; says how they affect the grade. |  |
-| **grade_reason** | **String** | One plain line tying the grade to &#x60;estimatedSignalLossPct&#x60;: whether the grade comes mostly from the conversions at risk or from what that share leaves out (consent, tags not firing, matching), named. Absent when the score lost no points. | [optional] |
+| **estimated_signal_loss_pct** | **Float** | Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use &#x60;networks[].setup&#x60; instead. |  |
+| **grade_reason** | **String** | One plain line naming what cost the grade points (networks with no verified server path, consent, tags not firing, matching). Absent when the score lost no points. | [optional] |
 | **platforms** | [**Array&lt;ConversionAuditReportPlatformsInner&gt;**](ConversionAuditReportPlatformsInner.md) | One finding per ad platform the scan looked for. |  |
 | **browser_only** | **Boolean** | True when every active platform is tracked browser-only. |  |
 | **consent_manager** | **String** | Consent manager found on the page, or null. |  |
