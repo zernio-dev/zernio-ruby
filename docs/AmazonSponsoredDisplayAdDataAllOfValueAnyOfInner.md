@@ -1,4 +1,4 @@
-# Zernio::AmazonSponsoredDisplayAdDataAllOfValueOneOfInner
+# Zernio::AmazonSponsoredDisplayAdDataAllOfValueAnyOfInner
 
 ## Properties
 
@@ -12,7 +12,7 @@
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::AmazonSponsoredDisplayAdDataAllOfValueOneOfInner.new(
+instance = Zernio::AmazonSponsoredDisplayAdDataAllOfValueAnyOfInner.new(
   type: null,
   value: null
 )

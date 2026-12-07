@@ -1639,6 +1639,36 @@
   },
   {
     "method": "GET",
+    "path": "/ads/managed-reviews",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-capabilities",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/page",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/merchant-center",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/app-authorizations/{appId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/high-demand-periods",
     "idempotencyRequired": false,
     "cursor": "query"
@@ -5474,6 +5504,18 @@
   {
     "method": "POST",
     "path": "/media/uploads/{uploadId}/complete",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/media/upload-links",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/media/upload-links/{uploadLinkId}",
     "idempotencyRequired": false,
     "cursor": null
   },
