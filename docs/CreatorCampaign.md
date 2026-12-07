@@ -50,6 +50,7 @@
 | **pending_participant_count** | **Integer** | Creators who asked to join through the open link and wait for a decision. Not counted in &#x60;participantCount&#x60;. |  |
 | **draft_counts** | [**CampaignDraftCounts**](CampaignDraftCounts.md) |  |  |
 | **sample_counts** | [**CampaignSampleCounts**](CampaignSampleCounts.md) |  |  |
+| **pay_terms** | [**CreatorCampaignPayTerms**](CreatorCampaignPayTerms.md) |  | [optional] |
 
 ## Example
 
@@ -102,7 +103,8 @@ instance = Zernio::CreatorCampaign.new(
   auto_payout: null,
   pending_participant_count: null,
   draft_counts: null,
-  sample_counts: null
+  sample_counts: null,
+  pay_terms: null
 )
 ```
 

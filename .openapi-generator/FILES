@@ -1342,6 +1342,7 @@ docs/CreatorCampaignEconomicsCpm.md
 docs/CreatorCampaignEconomicsPerPost.md
 docs/CreatorCampaignEconomicsPool.md
 docs/CreatorCampaignEconomicsRetainer.md
+docs/CreatorCampaignPayTerms.md
 docs/CreatorCampaignSampleProduct.md
 docs/CreatorCampaignSampleProductVariantsInner.md
 docs/CreatorCampaignViewBonuses.md
@@ -6053,6 +6054,7 @@ lib/zernio-sdk/models/creator_campaign_economics_cpm.rb
 lib/zernio-sdk/models/creator_campaign_economics_per_post.rb
 lib/zernio-sdk/models/creator_campaign_economics_pool.rb
 lib/zernio-sdk/models/creator_campaign_economics_retainer.rb
+lib/zernio-sdk/models/creator_campaign_pay_terms.rb
 lib/zernio-sdk/models/creator_campaign_sample_product.rb
 lib/zernio-sdk/models/creator_campaign_sample_product_variants_inner.rb
 lib/zernio-sdk/models/creator_campaign_view_bonuses.rb
@@ -10695,6 +10697,7 @@ spec/models/creator_campaign_economics_per_post_spec.rb
 spec/models/creator_campaign_economics_pool_spec.rb
 spec/models/creator_campaign_economics_retainer_spec.rb
 spec/models/creator_campaign_economics_spec.rb
+spec/models/creator_campaign_pay_terms_spec.rb
 spec/models/creator_campaign_sample_product_spec.rb
 spec/models/creator_campaign_sample_product_variants_inner_spec.rb
 spec/models/creator_campaign_spec.rb
