@@ -1896,6 +1896,42 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/labels",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/labels",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/labels/{labelId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/labels/{labelId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/labels/{labelId}/assignments",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/labels/{labelId}/assignments",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-accounts/{adAccountId}/ads/validations",
     "idempotencyRequired": false,
