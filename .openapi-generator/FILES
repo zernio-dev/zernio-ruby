@@ -3171,6 +3171,7 @@ docs/PostsListResponse.md
 docs/PostsListResponsePagination.md
 docs/PrefillManagedAdsEnrollment200Response.md
 docs/PrefillManagedAdsEnrollment200ResponsePrefill.md
+docs/PrefillManagedAdsEnrollment200ResponsePrefillWebsite.md
 docs/PrefillManagedAdsEnrollmentRequest.md
 docs/PreflightBrandedCallingIdentity200Response.md
 docs/PreflightBrandedCallingIdentity200ResponseFindingsInner.md
@@ -7784,6 +7785,7 @@ lib/zernio-sdk/models/posts_list_response.rb
 lib/zernio-sdk/models/posts_list_response_pagination.rb
 lib/zernio-sdk/models/prefill_managed_ads_enrollment200_response.rb
 lib/zernio-sdk/models/prefill_managed_ads_enrollment200_response_prefill.rb
+lib/zernio-sdk/models/prefill_managed_ads_enrollment200_response_prefill_website.rb
 lib/zernio-sdk/models/prefill_managed_ads_enrollment_request.rb
 lib/zernio-sdk/models/preflight_branded_calling_identity200_response.rb
 lib/zernio-sdk/models/preflight_branded_calling_identity200_response_findings_inner.rb
@@ -12359,6 +12361,7 @@ spec/models/post_user_id_spec.rb
 spec/models/posts_list_response_pagination_spec.rb
 spec/models/posts_list_response_spec.rb
 spec/models/prefill_managed_ads_enrollment200_response_prefill_spec.rb
+spec/models/prefill_managed_ads_enrollment200_response_prefill_website_spec.rb
 spec/models/prefill_managed_ads_enrollment200_response_spec.rb
 spec/models/prefill_managed_ads_enrollment_request_spec.rb
 spec/models/preflight_branded_calling_identity200_response_findings_inner_spec.rb

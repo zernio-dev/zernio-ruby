@@ -28,6 +28,7 @@
 | **resumed_at** | **Time** | When Zernio last switched the account&#39;s campaigns back on after a pause. |  |
 | **created_at** | **Time** | When the account was asked for. |  |
 | **conversions** | [**ManagedConversions**](ManagedConversions.md) |  |  |
+| **transition** | **String** | Zernio is switching the account back on (&#x60;switching_on&#x60;: paused for the balance, now above &#x60;resumesAboveCents&#x60;) or off (&#x60;switching_off&#x60;: the balance is at or under &#x60;runsAboveCents&#x60;). Set until the network confirms, a minute at most; read the budget again until it is null. |  |
 
 ## Example
 
@@ -58,7 +59,8 @@ instance = Zernio::GetAdBudget200ResponseAdBudgetAccountsInner.new(
   spend_month_cents: null,
   resumed_at: null,
   created_at: null,
-  conversions: null
+  conversions: null,
+  transition: null
 )
 ```
 
