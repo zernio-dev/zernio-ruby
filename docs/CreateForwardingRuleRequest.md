@@ -13,6 +13,8 @@
 | **value_override** | [**ForwardingRuleValueOverride**](ForwardingRuleValueOverride.md) |  | [optional] |
 | **value_condition** | [**ForwardingRuleValueCondition**](ForwardingRuleValueCondition.md) |  | [optional] |
 | **event_values** | [**Hash&lt;String, ForwardingRuleEventValue&gt;**](ForwardingRuleEventValue.md) | The value this destination gets for each event name, keyed by the name as received (before &#x60;eventNameMap&#x60; renames it), such as a &#x60;Lead&#x60; worth 20 EUR and a &#x60;QualifiedLead&#x60; worth 150 EUR. An event listed here ignores &#x60;valueOverride&#x60;; events not listed keep it.  The dashboard&#39;s Value sent section (Ads, Conversions, a destination) sets this map. | [optional] |
+| **agent_policy** | [**ForwardingRuleAgentPolicy**](ForwardingRuleAgentPolicy.md) |  | [optional] |
+| **agent_event_name** | **String** | The name a &#x60;rename&#x60; policy sends agent conversions under, &#x60;{event}&#x60; standing for the event name. Defaults to &#x60;{event}_agent&#x60;. | [optional] |
 | **api_secret** | **String** | Google Analytics streams only: the stream&#39;s Measurement Protocol API secret (GA4 Admin › Data streams). Optional when the connection has edit access, since Zernio then creates it. Checked against Google&#39;s validation server, stored encrypted, never returned. Change it with &#x60;PATCH /v1/events/forwarding-rules/{ruleId}&#x60;. | [optional] |
 
 ## Example
@@ -30,6 +32,8 @@ instance = Zernio::CreateForwardingRuleRequest.new(
   value_override: null,
   value_condition: null,
   event_values: {Lead&#x3D;{mode&#x3D;fixed, amount&#x3D;20, currency&#x3D;EUR}, QualifiedLead&#x3D;{mode&#x3D;fixed, amount&#x3D;150, currency&#x3D;EUR}, Purchase&#x3D;{mode&#x3D;original}},
+  agent_policy: null,
+  agent_event_name: null,
   api_secret: null
 )
 ```

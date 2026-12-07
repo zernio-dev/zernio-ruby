@@ -1628,6 +1628,7 @@ docs/FoodMenuLabel.md
 docs/FoodMenuSection.md
 docs/ForwardEmailRequest.md
 docs/ForwardingRule.md
+docs/ForwardingRuleAgentPolicy.md
 docs/ForwardingRuleEventValue.md
 docs/ForwardingRuleValueCondition.md
 docs/ForwardingRuleValueOverride.md
@@ -6357,6 +6358,7 @@ lib/zernio-sdk/models/food_menu_label.rb
 lib/zernio-sdk/models/food_menu_section.rb
 lib/zernio-sdk/models/forward_email_request.rb
 lib/zernio-sdk/models/forwarding_rule.rb
+lib/zernio-sdk/models/forwarding_rule_agent_policy.rb
 lib/zernio-sdk/models/forwarding_rule_event_value.rb
 lib/zernio-sdk/models/forwarding_rule_value_condition.rb
 lib/zernio-sdk/models/forwarding_rule_value_override.rb
@@ -11024,6 +11026,7 @@ spec/models/food_menu_label_spec.rb
 spec/models/food_menu_section_spec.rb
 spec/models/food_menu_spec.rb
 spec/models/forward_email_request_spec.rb
+spec/models/forwarding_rule_agent_policy_spec.rb
 spec/models/forwarding_rule_event_value_spec.rb
 spec/models/forwarding_rule_spec.rb
 spec/models/forwarding_rule_value_condition_spec.rb
