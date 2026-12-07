@@ -1417,6 +1417,18 @@
   },
   {
     "method": "GET",
+    "path": "/ads/managed-ad-accounts",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ads/managed-budget",
     "idempotencyRequired": false,
     "cursor": null
