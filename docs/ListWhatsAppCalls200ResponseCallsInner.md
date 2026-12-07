@@ -12,7 +12,7 @@
 | **started_at** | **Time** |  | [optional] |
 | **ended_at** | **Time** |  | [optional] |
 | **duration_seconds** | **Integer** |  | [optional] |
-| **end_reason** | **String** |  | [optional] |
+| **end_reason** | **String** | Why the call ended. &#x60;rejected&#x60;: the other party declined or was busy. &#x60;meta_rejected&#x60;: WhatsApp refused to place an outbound WhatsApp call before the person was rung, usually because they have not allowed calls from your business or the number cannot take business calls. | [optional] |
 | **recording_url** | **String** |  | [optional] |
 | **billing** | [**ListWhatsAppCalls200ResponseCallsInnerBilling**](ListWhatsAppCalls200ResponseCallsInnerBilling.md) |  | [optional] |
 
