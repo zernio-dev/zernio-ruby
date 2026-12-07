@@ -66,7 +66,7 @@ module ZernioV2
     def self.openapi_types
       {
         :'stage' => :'String',
-        :'created_objects' => :'Array<AdCreateJobErrorsInnerDetailsCreatedObjectsInner>'
+        :'created_objects' => :'Array<ErrorErrorDetailsAnyOf8CreatedObjectsInner>'
       }
     end
 

@@ -51,7 +51,7 @@ module ZernioV2
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'hashtag' => :'UpdateCreative200Response',
+        :'hashtag' => :'InstagramHashtagResearchHashtag',
         :'top_media' => :'Array<InstagramHashtagMedia>',
         :'recent_media' => :'Array<InstagramHashtagMedia>',
         :'recently_searched_count' => :'Integer',
@@ -62,6 +62,7 @@ module ZernioV2
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'hashtag',
         :'recently_searched_count',
       ])
     end
@@ -122,10 +123,6 @@ module ZernioV2
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @hashtag.nil?
-        invalid_properties.push('invalid value for "hashtag", hashtag cannot be nil.')
-      end
-
       if @top_media.nil?
         invalid_properties.push('invalid value for "top_media", top_media cannot be nil.')
       end
@@ -161,7 +158,6 @@ module ZernioV2
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @hashtag.nil?
       return false if @top_media.nil?
       return false if @recent_media.nil?
       return false if @recently_searched_count > 9007199254740991
@@ -170,16 +166,6 @@ module ZernioV2
       return false if @weekly_search_limit > 9007199254740991
       return false if @weekly_search_limit < -9007199254740991
       true
-    end
-
-    # Custom attribute writer method with validation
-    # @param [Object] hashtag Value to be assigned
-    def hashtag=(hashtag)
-      if hashtag.nil?
-        fail ArgumentError, 'hashtag cannot be nil'
-      end
-
-      @hashtag = hashtag
     end
 
     # Custom attribute writer method with validation

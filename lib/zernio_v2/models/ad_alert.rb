@@ -110,7 +110,7 @@ module ZernioV2
         :'account_id' => :'String',
         :'currency' => :'String',
         :'detected_at' => :'String',
-        :'fix' => :'AdAlertFix',
+        :'fix' => :'ErrorErrorDetailsAnyOf9Fix',
         :'dismissed' => :'Boolean'
       }
     end

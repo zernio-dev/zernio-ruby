@@ -27,7 +27,7 @@ module ZernioV2
     # On tls_hostname_mismatch: a name the certificate covers that resolves and verifies.
     attr_accessor :suggested_host
 
-    # With include=details: the listing the platform returned at the last discovery, such as minimumDailyBudget, selectable and unusableReason on Meta.
+    # The provider's fix (providerId, providerName, summary, steps, helpUrl, appPassword, preflight) when Zernio knows one; null otherwise.
     attr_accessor :guidance
 
     attr_accessor :stages

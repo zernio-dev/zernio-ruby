@@ -65,7 +65,7 @@ module ZernioV2
         :'authorized_at' => :'String',
         :'last_used_at' => :'String',
         :'token_count' => :'Float',
-        :'workspaces' => :'Array<VerifiedKeyWorkspace>'
+        :'workspaces' => :'Array<InstagramHashtagResearchHashtag>'
       }
     end
 

@@ -22,7 +22,7 @@ module ZernioV2
     # On payment_method_required: what the inline switch did (status needs_card).
     attr_accessor :switch
 
-    # With include=details: the listing the platform returned at the last discovery, such as minimumDailyBudget, selectable and unusableReason on Meta.
+    # The plan paid today against usage-based billing; null when it cannot be read.
     attr_accessor :pricing
 
     # On funding_total_changed: the total to confirm.

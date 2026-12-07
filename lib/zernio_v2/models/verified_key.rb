@@ -52,7 +52,7 @@ module ZernioV2
         :'key' => :'VerifiedKeyKey',
         :'user' => :'VerifiedKeyUser',
         :'team' => :'VerifiedKeyTeam',
-        :'workspace' => :'VerifiedKeyWorkspace',
+        :'workspace' => :'InstagramHashtagResearchHashtag',
         :'limits' => :'VerifiedKeyLimits'
       }
     end
