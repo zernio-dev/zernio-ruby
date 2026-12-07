@@ -1932,6 +1932,78 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/negative-keyword-lists",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/negative-keyword-lists",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/negative-keyword-lists/{listId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/negative-keyword-lists/{listId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/negative-keyword-lists/{listId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/user-invitations",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/user-invitations",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/user-invitations/{invitationId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/user-invitation-approvals",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/user-invitation-approvals/{multiPartyAuthReviewId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/manager-links",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/manager-links/{managerLinkId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-accounts/{adAccountId}/ads/validations",
     "idempotencyRequired": false,
