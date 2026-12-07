@@ -41,6 +41,8 @@ module ZernioV2
 
     def configuration_for(api_key:, base_url:, timeout:)
       uri = ::URI.parse(base_url)
+      raise ::ArgumentError, "base_url must be an absolute http(s) URL, got #{base_url.inspect}" unless uri.is_a?(::URI::HTTP) && uri.host
+
       Configuration.new.tap do |config|
         config.scheme = uri.scheme
         config.host = uri.port == uri.default_port ? uri.host : "#{uri.host}:#{uri.port}"

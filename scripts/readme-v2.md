@@ -40,7 +40,7 @@ end
 profile = zernio.profiles.create_profile({ name: 'Acme' })
 ```
 
-Operations that require an `Idempotency-Key` get a UUID v4 key automatically. To retry a write safely yourself, pass your own key and reuse it on the retry:
+Operations that require an `Idempotency-Key` get a new UUID v4 key on every call, so calling again after a timeout can repeat the write. To retry a write safely, pass your own key and reuse it on the retry:
 
 ```ruby
 zernio.profiles.create_profile({ name: 'Acme' }, idempotency_key: 'acme-profile-1')
@@ -52,7 +52,7 @@ Every non-2xx answer raises `Zernio::V2::ZernioV2Error`, parsed from the v2 erro
 
 ```ruby
 begin
-  zernio.accounts.list_accounts(limit: 500)
+  zernio.profiles.get_profile('prof_missing')
 rescue Zernio::V2::ZernioV2Error => e
   puts e.status
   puts e.code
@@ -63,5 +63,5 @@ rescue Zernio::V2::ZernioV2Error => e
 end
 ```
 
-It also carries `param`, `issues`, `accepted`, `details` and `doc_url`. A timeout or an unreachable host raises the same class with `status` 0, `type` `connection_error` and `code` `timeout` or `network_error`.
+It also carries `param`, `issues`, `accepted`, `details` and `doc_url`. A timeout or an unreachable host raises the same class with `status` 0, `type` `connection_error` and `code` `timeout` or `network_error`; `retryable?` is true for it only on a GET or on a write that carries your own `idempotency_key`. Arguments outside the spec's limits (for example `limit: 500`) raise `ArgumentError` before any request is sent.
 

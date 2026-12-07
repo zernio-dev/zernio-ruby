@@ -37,6 +37,23 @@ RSpec.describe ZernioV2::RequestClient do
     expect(header_of(requests.first, 'Idempotency-Key')).to match(uuid_v4)
   end
 
+  it 'marks a timed out write with a generated key as not retryable' do
+    Typhoeus.stub(/api\.example\.test/).and_return(Typhoeus::Response.new(code: 0, return_code: :operation_timedout))
+
+    expect { v2_client.profiles.create_profile({ name: 'Acme' }) }.to raise_error(ZernioV2::ZernioV2Error) { |error|
+      expect(error.code).to eq('timeout')
+      expect(error.retryable?).to be(false)
+    }
+  end
+
+  it 'marks a timed out write with the caller key as retryable' do
+    Typhoeus.stub(/api\.example\.test/).and_return(Typhoeus::Response.new(code: 0, return_code: :operation_timedout))
+
+    expect { v2_client.profiles.create_profile({ name: 'Acme' }, idempotency_key: 'caller-key-1') }.to raise_error(ZernioV2::ZernioV2Error) { |error|
+      expect(error.retryable?).to be(true)
+    }
+  end
+
   it 'adds no key to an operation that does not require it' do
     requests = stub_v2
     v2_client.profiles.list_profiles

@@ -12,6 +12,10 @@ RSpec.describe ZernioV2::Client do
     expect(config.timeout).to eq(60)
   end
 
+  it 'refuses a base url without scheme and host' do
+    expect { ZernioV2::Client.new(api_key: 'sk_test_key', base_url: 'api.zernio.com/v2') }.to raise_error(ArgumentError)
+  end
+
   it 'sends the bearer key and the zernio-ruby v2 user agent' do
     requests = stub_v2
     v2_client.accounts.list_accounts(limit: 2)

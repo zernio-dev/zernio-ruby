@@ -69,6 +69,7 @@ RSpec.describe ZernioV2::ZernioV2Error do
     error = described_class.from_api_error(api_error, replay_safe: false)
 
     expect(error.code).to eq('network_error')
+    expect(error.message).to eq("The API could not be reached: Couldn't resolve host name")
     expect(error.retryable?).to be(false)
   end
 end

@@ -56,20 +56,26 @@ module ZernioV2
         status: status,
         code: "http_#{status}",
         type: 'api_error',
-        message: raw_error.is_a?(::String) ? raw_error : "HTTP #{status}",
+        message: unrecognised_message(raw_error) || "HTTP #{status}",
         retryable: false,
         request_id: request_id,
         response_body: body
       )
     end
 
+    def self.unrecognised_message(raw_error)
+      message = raw_error.is_a?(::Hash) ? raw_error['message'] : raw_error
+      message if message.is_a?(::String) && !message.empty?
+    end
+
     def self.connection_error(api_error, replay_safe:)
-      timed_out = api_error.message.to_s.downcase.include?('timed out')
+      reason = api_error.message.to_s.lines.first.to_s.chomp
+      timed_out = reason.downcase.include?('timed out')
       new(
         status: 0,
         code: timed_out ? 'timeout' : 'network_error',
         type: 'connection_error',
-        message: timed_out ? 'The request timed out before the API answered' : "The API could not be reached: #{api_error.message}",
+        message: timed_out ? 'The request timed out before the API answered' : "The API could not be reached: #{reason}",
         retryable: replay_safe
       )
     end
@@ -91,6 +97,6 @@ module ZernioV2
       nil
     end
 
-    private_class_method :unrecognised_response, :connection_error, :parse_json, :header_value
+    private_class_method :unrecognised_response, :unrecognised_message, :connection_error, :parse_json, :header_value
   end
 end

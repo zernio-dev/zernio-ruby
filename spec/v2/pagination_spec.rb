@@ -24,6 +24,17 @@ RSpec.describe ZernioV2::Pagination do
     expect(calls).to eq(2)
   end
 
+  it 'stops when the api answers a cursor it already sent' do
+    pages = {
+      nil => page.new([1], page_pagination.new('a', true)),
+      'a' => page.new([2], page_pagination.new('b', true)),
+      'b' => page.new([3], page_pagination.new('a', true))
+    }
+    items = described_class.items { |cursor| pages.fetch(cursor) }.to_a
+
+    expect(items).to eq([1, 2, 3])
+  end
+
   it 'reads lazily' do
     calls = 0
     first = described_class.items { |_cursor| calls += 1; page.new([calls], page_pagination.new("c#{calls}", true)) }.first
