@@ -16,28 +16,28 @@ require 'time'
 module ZernioV2
   class ReviewSummaryRatingCounts < ApiModelBase
     # With include=total: the posts the list holds, counted on the first page and carried by the cursor.
-    attr_accessor :_1
+    attr_accessor :value_1
 
     # With include=total: the posts the list holds, counted on the first page and carried by the cursor.
-    attr_accessor :_2
+    attr_accessor :value_2
 
     # With include=total: the posts the list holds, counted on the first page and carried by the cursor.
-    attr_accessor :_3
+    attr_accessor :value_3
 
     # With include=total: the posts the list holds, counted on the first page and carried by the cursor.
-    attr_accessor :_4
+    attr_accessor :value_4
 
     # With include=total: the posts the list holds, counted on the first page and carried by the cursor.
-    attr_accessor :_5
+    attr_accessor :value_5
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'_1' => :'1',
-        :'_2' => :'2',
-        :'_3' => :'3',
-        :'_4' => :'4',
-        :'_5' => :'5'
+        :'value_1' => :'1',
+        :'value_2' => :'2',
+        :'value_3' => :'3',
+        :'value_4' => :'4',
+        :'value_5' => :'5'
       }
     end
 
@@ -54,22 +54,22 @@ module ZernioV2
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'_1' => :'Integer',
-        :'_2' => :'Integer',
-        :'_3' => :'Integer',
-        :'_4' => :'Integer',
-        :'_5' => :'Integer'
+        :'value_1' => :'Integer',
+        :'value_2' => :'Integer',
+        :'value_3' => :'Integer',
+        :'value_4' => :'Integer',
+        :'value_5' => :'Integer'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'_1',
-        :'_2',
-        :'_3',
-        :'_4',
-        :'_5'
+        :'value_1',
+        :'value_2',
+        :'value_3',
+        :'value_4',
+        :'value_5'
       ])
     end
 
@@ -89,34 +89,34 @@ module ZernioV2
         h[k.to_sym] = v
       }
 
-      if attributes.key?(:'_1')
-        self._1 = attributes[:'_1']
+      if attributes.key?(:'value_1')
+        self.value_1 = attributes[:'value_1']
       else
-        self._1 = nil
+        self.value_1 = nil
       end
 
-      if attributes.key?(:'_2')
-        self._2 = attributes[:'_2']
+      if attributes.key?(:'value_2')
+        self.value_2 = attributes[:'value_2']
       else
-        self._2 = nil
+        self.value_2 = nil
       end
 
-      if attributes.key?(:'_3')
-        self._3 = attributes[:'_3']
+      if attributes.key?(:'value_3')
+        self.value_3 = attributes[:'value_3']
       else
-        self._3 = nil
+        self.value_3 = nil
       end
 
-      if attributes.key?(:'_4')
-        self._4 = attributes[:'_4']
+      if attributes.key?(:'value_4')
+        self.value_4 = attributes[:'value_4']
       else
-        self._4 = nil
+        self.value_4 = nil
       end
 
-      if attributes.key?(:'_5')
-        self._5 = attributes[:'_5']
+      if attributes.key?(:'value_5')
+        self.value_5 = attributes[:'value_5']
       else
-        self._5 = nil
+        self.value_5 = nil
       end
     end
 
@@ -125,44 +125,44 @@ module ZernioV2
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
-      if @_1 > 9007199254740991
-        invalid_properties.push('invalid value for "_1", must be smaller than or equal to 9007199254740991.')
+      if @value_1 > 9007199254740991
+        invalid_properties.push('invalid value for "value_1", must be smaller than or equal to 9007199254740991.')
       end
 
-      if @_1 < -9007199254740991
-        invalid_properties.push('invalid value for "_1", must be greater than or equal to -9007199254740991.')
+      if @value_1 < -9007199254740991
+        invalid_properties.push('invalid value for "value_1", must be greater than or equal to -9007199254740991.')
       end
 
-      if @_2 > 9007199254740991
-        invalid_properties.push('invalid value for "_2", must be smaller than or equal to 9007199254740991.')
+      if @value_2 > 9007199254740991
+        invalid_properties.push('invalid value for "value_2", must be smaller than or equal to 9007199254740991.')
       end
 
-      if @_2 < -9007199254740991
-        invalid_properties.push('invalid value for "_2", must be greater than or equal to -9007199254740991.')
+      if @value_2 < -9007199254740991
+        invalid_properties.push('invalid value for "value_2", must be greater than or equal to -9007199254740991.')
       end
 
-      if @_3 > 9007199254740991
-        invalid_properties.push('invalid value for "_3", must be smaller than or equal to 9007199254740991.')
+      if @value_3 > 9007199254740991
+        invalid_properties.push('invalid value for "value_3", must be smaller than or equal to 9007199254740991.')
       end
 
-      if @_3 < -9007199254740991
-        invalid_properties.push('invalid value for "_3", must be greater than or equal to -9007199254740991.')
+      if @value_3 < -9007199254740991
+        invalid_properties.push('invalid value for "value_3", must be greater than or equal to -9007199254740991.')
       end
 
-      if @_4 > 9007199254740991
-        invalid_properties.push('invalid value for "_4", must be smaller than or equal to 9007199254740991.')
+      if @value_4 > 9007199254740991
+        invalid_properties.push('invalid value for "value_4", must be smaller than or equal to 9007199254740991.')
       end
 
-      if @_4 < -9007199254740991
-        invalid_properties.push('invalid value for "_4", must be greater than or equal to -9007199254740991.')
+      if @value_4 < -9007199254740991
+        invalid_properties.push('invalid value for "value_4", must be greater than or equal to -9007199254740991.')
       end
 
-      if @_5 > 9007199254740991
-        invalid_properties.push('invalid value for "_5", must be smaller than or equal to 9007199254740991.')
+      if @value_5 > 9007199254740991
+        invalid_properties.push('invalid value for "value_5", must be smaller than or equal to 9007199254740991.')
       end
 
-      if @_5 < -9007199254740991
-        invalid_properties.push('invalid value for "_5", must be greater than or equal to -9007199254740991.')
+      if @value_5 < -9007199254740991
+        invalid_properties.push('invalid value for "value_5", must be greater than or equal to -9007199254740991.')
       end
 
       invalid_properties
@@ -172,87 +172,87 @@ module ZernioV2
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      return false if @_1 > 9007199254740991
-      return false if @_1 < -9007199254740991
-      return false if @_2 > 9007199254740991
-      return false if @_2 < -9007199254740991
-      return false if @_3 > 9007199254740991
-      return false if @_3 < -9007199254740991
-      return false if @_4 > 9007199254740991
-      return false if @_4 < -9007199254740991
-      return false if @_5 > 9007199254740991
-      return false if @_5 < -9007199254740991
+      return false if @value_1 > 9007199254740991
+      return false if @value_1 < -9007199254740991
+      return false if @value_2 > 9007199254740991
+      return false if @value_2 < -9007199254740991
+      return false if @value_3 > 9007199254740991
+      return false if @value_3 < -9007199254740991
+      return false if @value_4 > 9007199254740991
+      return false if @value_4 < -9007199254740991
+      return false if @value_5 > 9007199254740991
+      return false if @value_5 < -9007199254740991
       true
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] _1 Value to be assigned
-    def _1=(_1)
-      if !_1.nil? && _1 > 9007199254740991
-        fail ArgumentError, 'invalid value for "_1", must be smaller than or equal to 9007199254740991.'
+    # @param [Object] value_1 Value to be assigned
+    def value_1=(value_1)
+      if !value_1.nil? && value_1 > 9007199254740991
+        fail ArgumentError, 'invalid value for "value_1", must be smaller than or equal to 9007199254740991.'
       end
 
-      if !_1.nil? && _1 < -9007199254740991
-        fail ArgumentError, 'invalid value for "_1", must be greater than or equal to -9007199254740991.'
+      if !value_1.nil? && value_1 < -9007199254740991
+        fail ArgumentError, 'invalid value for "value_1", must be greater than or equal to -9007199254740991.'
       end
 
-      @_1 = _1
+      @value_1 = value_1
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] _2 Value to be assigned
-    def _2=(_2)
-      if !_2.nil? && _2 > 9007199254740991
-        fail ArgumentError, 'invalid value for "_2", must be smaller than or equal to 9007199254740991.'
+    # @param [Object] value_2 Value to be assigned
+    def value_2=(value_2)
+      if !value_2.nil? && value_2 > 9007199254740991
+        fail ArgumentError, 'invalid value for "value_2", must be smaller than or equal to 9007199254740991.'
       end
 
-      if !_2.nil? && _2 < -9007199254740991
-        fail ArgumentError, 'invalid value for "_2", must be greater than or equal to -9007199254740991.'
+      if !value_2.nil? && value_2 < -9007199254740991
+        fail ArgumentError, 'invalid value for "value_2", must be greater than or equal to -9007199254740991.'
       end
 
-      @_2 = _2
+      @value_2 = value_2
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] _3 Value to be assigned
-    def _3=(_3)
-      if !_3.nil? && _3 > 9007199254740991
-        fail ArgumentError, 'invalid value for "_3", must be smaller than or equal to 9007199254740991.'
+    # @param [Object] value_3 Value to be assigned
+    def value_3=(value_3)
+      if !value_3.nil? && value_3 > 9007199254740991
+        fail ArgumentError, 'invalid value for "value_3", must be smaller than or equal to 9007199254740991.'
       end
 
-      if !_3.nil? && _3 < -9007199254740991
-        fail ArgumentError, 'invalid value for "_3", must be greater than or equal to -9007199254740991.'
+      if !value_3.nil? && value_3 < -9007199254740991
+        fail ArgumentError, 'invalid value for "value_3", must be greater than or equal to -9007199254740991.'
       end
 
-      @_3 = _3
+      @value_3 = value_3
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] _4 Value to be assigned
-    def _4=(_4)
-      if !_4.nil? && _4 > 9007199254740991
-        fail ArgumentError, 'invalid value for "_4", must be smaller than or equal to 9007199254740991.'
+    # @param [Object] value_4 Value to be assigned
+    def value_4=(value_4)
+      if !value_4.nil? && value_4 > 9007199254740991
+        fail ArgumentError, 'invalid value for "value_4", must be smaller than or equal to 9007199254740991.'
       end
 
-      if !_4.nil? && _4 < -9007199254740991
-        fail ArgumentError, 'invalid value for "_4", must be greater than or equal to -9007199254740991.'
+      if !value_4.nil? && value_4 < -9007199254740991
+        fail ArgumentError, 'invalid value for "value_4", must be greater than or equal to -9007199254740991.'
       end
 
-      @_4 = _4
+      @value_4 = value_4
     end
 
     # Custom attribute writer method with validation
-    # @param [Object] _5 Value to be assigned
-    def _5=(_5)
-      if !_5.nil? && _5 > 9007199254740991
-        fail ArgumentError, 'invalid value for "_5", must be smaller than or equal to 9007199254740991.'
+    # @param [Object] value_5 Value to be assigned
+    def value_5=(value_5)
+      if !value_5.nil? && value_5 > 9007199254740991
+        fail ArgumentError, 'invalid value for "value_5", must be smaller than or equal to 9007199254740991.'
       end
 
-      if !_5.nil? && _5 < -9007199254740991
-        fail ArgumentError, 'invalid value for "_5", must be greater than or equal to -9007199254740991.'
+      if !value_5.nil? && value_5 < -9007199254740991
+        fail ArgumentError, 'invalid value for "value_5", must be greater than or equal to -9007199254740991.'
       end
 
-      @_5 = _5
+      @value_5 = value_5
     end
 
     # Checks equality by comparing each attribute.
@@ -260,11 +260,11 @@ module ZernioV2
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          _1 == o._1 &&
-          _2 == o._2 &&
-          _3 == o._3 &&
-          _4 == o._4 &&
-          _5 == o._5
+          value_1 == o.value_1 &&
+          value_2 == o.value_2 &&
+          value_3 == o.value_3 &&
+          value_4 == o.value_4 &&
+          value_5 == o.value_5
     end
 
     # @see the `==` method
@@ -276,7 +276,7 @@ module ZernioV2
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [_1, _2, _3, _4, _5].hash
+      [value_1, value_2, value_3, value_4, value_5].hash
     end
 
     # Builds the object from hash

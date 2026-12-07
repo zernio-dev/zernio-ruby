@@ -9,6 +9,8 @@ max_gem_file_name_bytes=100
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 
+digit_property_name_mappings="$(jq -r '[.. | objects | .properties? | objects | keys[] | select(test("^[0-9]"))] | unique | map("\(.)=value_\(.)") | join(",")' "$spec")"
+
 java ${JAVA_OPTS:-} -jar "$jar" generate \
   -i "$spec" \
   -g ruby \
@@ -16,6 +18,7 @@ java ${JAVA_OPTS:-} -jar "$jar" generate \
   --skip-validate-spec \
   --global-property apiTests=false,modelTests=false,apiDocs=false,modelDocs=false \
   --additional-properties=gemName=zernio_v2,moduleName=ZernioV2,gemVersion=0.1.0 \
+  ${digit_property_name_mappings:+--name-mappings "$digit_property_name_mappings"} \
   > "$out/generator.log"
 
 shorten_model_file_names() {
