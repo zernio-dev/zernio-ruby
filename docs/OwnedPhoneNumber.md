@@ -51,6 +51,7 @@
 | **sms_registration_pending** | **Boolean** | True while a 10DLC registration covering this number is in review. | [optional] |
 | **sms_send_approved** | **Boolean** | True when outbound SMS is unlocked: an approved 10DLC covers the number, or the number is outside the US. | [optional] |
 | **sms_brand_name** | **String** | Brand of the 10DLC registration covering the number. | [optional] |
+| **sms_inbound_while_off** | [**OwnedPhoneNumberSmsInboundWhileOff**](OwnedPhoneNumberSmsInboundWhileOff.md) |  | [optional] |
 | **features** | [**OwnedPhoneNumberFeatures**](OwnedPhoneNumberFeatures.md) |  | [optional] |
 | **calling_enabled** | **Boolean** | Whether WhatsApp Business Calling is enabled on this number (manage via /v1/whatsapp/phone-numbers/{id}/calling). | [optional] |
 | **forward_to** | **String** | WhatsApp calling forward destination. | [optional] |
@@ -128,6 +129,7 @@ instance = Zernio::OwnedPhoneNumber.new(
   sms_registration_pending: null,
   sms_send_approved: null,
   sms_brand_name: null,
+  sms_inbound_while_off: null,
   features: null,
   calling_enabled: null,
   forward_to: null,
