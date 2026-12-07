@@ -7603,7 +7603,7 @@ nil (empty response body)
 
 Application needs info event
 
-An application waits on the business: `application.needs` lists what (today `confirm_contact_email`, the 6-digit code Zernio emailed to the contact address).  ### When it fires  When the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application and the code it waits on. Deduplicate on it. 
+An application waits on the business: `application.needs` lists what. `confirm_contact_email`: type the 6-digit code Zernio emailed to the contact address. `answer_review_question`: the review asks one more detail (`reason` is the question); answer it with `POST /v1/ads/managed/enrollment/info-answer`.  ### When it fires  When the application is submitted or its contact email changed and the code was sent. A new code (a changed email) fires again. Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the application and the code it waits on. Deduplicate on it. 
 
 ### Examples
 

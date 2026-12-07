@@ -8,6 +8,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**add_account_callouts**](AdAccountsApi.md#add_account_callouts) | **POST** /v1/ads/accounts/callouts | Add account callouts |
 | [**add_account_sitelinks**](AdAccountsApi.md#add_account_sitelinks) | **POST** /v1/ads/accounts/sitelinks | Add account sitelinks |
 | [**add_account_structured_snippets**](AdAccountsApi.md#add_account_structured_snippets) | **POST** /v1/ads/accounts/structured-snippets | Add account snippets |
+| [**answer_managed_ads_info_request**](AdAccountsApi.md#answer_managed_ads_info_request) | **POST** /v1/ads/managed/enrollment/info-answer | Answer the review&#39;s request for a detail |
 | [**ask_managed_ads_owner**](AdAccountsApi.md#ask_managed_ads_owner) | **POST** /v1/ads/managed/enrollment/ask-owner | Ask an owner to finish the application |
 | [**assign_ad_account_user**](AdAccountsApi.md#assign_ad_account_user) | **POST** /v1/ads/accounts/users | Assign a user to an ad account |
 | [**assign_page_user**](AdAccountsApi.md#assign_page_user) | **POST** /v1/ads/page-users | Assign a user to a Page |
@@ -378,6 +379,75 @@ end
 ### Return type
 
 [**AddAccountStructuredSnippets201Response**](AddAccountStructuredSnippets201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## answer_managed_ads_info_request
+
+> <UpdateManagedAdsEnrollment200Response> answer_managed_ads_info_request(answer_managed_ads_info_request_request)
+
+Answer the review's request for a detail
+
+Answers the detail Zernio's review asked for on a pending application (`enrollment.infoRequest`). The answer goes to the person deciding the application; answering again replaces it.  ### Errors  - 409 `invalid_resource_state`: the application is not waiting for a detail from you, or `requestId` is not the question asked now.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AdAccountsApi.new
+answer_managed_ads_info_request_request = Zernio::AnswerManagedAdsInfoRequestRequest.new({enrollment_id: 'enrollment_id_example', answer: 'answer_example'}) # AnswerManagedAdsInfoRequestRequest | 
+
+begin
+  # Answer the review's request for a detail
+  result = api_instance.answer_managed_ads_info_request(answer_managed_ads_info_request_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->answer_managed_ads_info_request: #{e}"
+end
+```
+
+#### Using the answer_managed_ads_info_request_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> answer_managed_ads_info_request_with_http_info(answer_managed_ads_info_request_request)
+
+```ruby
+begin
+  # Answer the review's request for a detail
+  data, status_code, headers = api_instance.answer_managed_ads_info_request_with_http_info(answer_managed_ads_info_request_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateManagedAdsEnrollment200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AdAccountsApi->answer_managed_ads_info_request_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **answer_managed_ads_info_request_request** | [**AnswerManagedAdsInfoRequestRequest**](AnswerManagedAdsInfoRequestRequest.md) |  |  |
+
+### Return type
+
+[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
 
 ### Authorization
 
@@ -1593,7 +1663,7 @@ end
 
 Apply for ad accounts by Zernio
 
-Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  - A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification. - A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).  ### Errors  - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN. - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state`: the workspace already applied or is approved. - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance, with a fee on media spend (`feeBps`). One live application per workspace.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  - A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification. - A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).  ### Errors  - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN. - 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client. - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state`: the workspace already applied or is approved. - 409 `usage_billing_required`: the workspace pays per seat and `switchBilling` was not sent. `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Examples
 

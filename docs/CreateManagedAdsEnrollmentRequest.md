@@ -15,7 +15,10 @@
 | **contact_email** | **String** | An address on the website&#39;s domain. A code to confirm it is emailed to it. |  |
 | **contact_phone** | **String** |  | [optional] |
 | **registered_address** | **String** | The registered address. Defaults to the workspace&#39;s billing address. | [optional] |
-| **registration_document_key** | **String** | A business only: the &#x60;documentKey&#x60; of its company registration document, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;. | [optional] |
+| **registration_document_key** | **String** | A business only: the &#x60;documentKey&#x60; of its company registration document, uploaded with &#x60;POST /v1/ads/managed/enrollment/document&#x60;. A document of another kind, or issued in another country than &#x60;country&#x60;, is refused (400) unless it could not be read clearly. | [optional] |
+| **brand_name** | **String** | The brand or trading name the ads and the website show, when it differs from the legal name. | [optional] |
+| **applying_for** | **String** | &#x60;own&#x60; for your own business, &#x60;client&#x60; when you apply for a client&#39;s business (an agency or freelancer). | [optional] |
+| **client_note** | **String** | Required with &#x60;applyingFor: client&#x60;: how you work with that client, in a sentence. | [optional] |
 | **accept_fee** | **Boolean** | Must be true: accepts the Zernio fee on media spend. |  |
 | **switch_billing** | **Boolean** | True to switch a per-seat workspace to usage-based billing in the same request. | [optional] |
 
@@ -37,6 +40,9 @@ instance = Zernio::CreateManagedAdsEnrollmentRequest.new(
   contact_phone: null,
   registered_address: null,
   registration_document_key: null,
+  brand_name: null,
+  applying_for: null,
+  client_note: null,
   accept_fee: null,
   switch_billing: null
 )

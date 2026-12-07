@@ -24,6 +24,10 @@
 | **registered_address** | **String** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. |  |
 | **registration_document_uploaded** | **Boolean** | Whether the company registration document is on file. |  |
 | **representative_id_uploaded** | **Boolean** | Whether the photo ID of the business&#39;s authorized representative is on file. |  |
+| **brand_name** | **String** | The brand or trading name the ads show, when it differs from the legal name. Null when not given. | [optional] |
+| **applying_for** | **String** | &#x60;own&#x60;: the applicant&#39;s own business; &#x60;client&#x60;: an agency or freelancer applying for a client&#39;s business. Null on applications made before it was asked. | [optional] |
+| **client_note** | **String** | With &#x60;applyingFor: client&#x60;: how the applicant works with that client. | [optional] |
+| **info_request** | [**ManagedAdsEnrollmentInfoRequest**](ManagedAdsEnrollmentInfoRequest.md) |  | [optional] |
 | **fee_bps** | **Integer** | The Zernio fee on media spend the applicant accepted, in basis points (500 &#x3D; 5%). |  |
 | **fee_accepted_at** | **Time** |  |  |
 | **decision_reason** | **String** | Why the application was rejected. Null otherwise. |  |
@@ -56,6 +60,10 @@ instance = Zernio::ManagedAdsEnrollment.new(
   registered_address: null,
   registration_document_uploaded: null,
   representative_id_uploaded: null,
+  brand_name: null,
+  applying_for: null,
+  client_note: null,
+  info_request: null,
   fee_bps: null,
   fee_accepted_at: null,
   decision_reason: null,
