@@ -10,16 +10,19 @@ All URIs are relative to *https://zernio.com/api*
 | [**confirm_topup**](TreasuryApi.md#confirm_topup) | **POST** /v1/balance/top-ups/{topupId}/confirm | Confirm a top-up |
 | [**create_hosted_topup**](TreasuryApi.md#create_hosted_topup) | **POST** /v1/balance/top-ups/hosted | Add funds on a hosted payment page |
 | [**create_payee_onboarding_link**](TreasuryApi.md#create_payee_onboarding_link) | **POST** /v1/payees/{payeeId}/onboarding-link | Create a payee onboarding link |
+| [**create_payment_method_setup_link**](TreasuryApi.md#create_payment_method_setup_link) | **POST** /v1/billing/payment-methods/setup-link | Get a link to add a card |
 | [**create_topup**](TreasuryApi.md#create_topup) | **POST** /v1/balance/top-ups | Add funds |
 | [**create_transfer**](TreasuryApi.md#create_transfer) | **POST** /v1/transfers | Create a transfer (removed) |
 | [**get_auto_recharge**](TreasuryApi.md#get_auto_recharge) | **GET** /v1/balance/auto-recharge | Get auto top-up settings |
 | [**get_balance**](TreasuryApi.md#get_balance) | **GET** /v1/balance | Get balance |
+| [**get_payment_method_setup_link**](TreasuryApi.md#get_payment_method_setup_link) | **GET** /v1/billing/payment-methods/setup-link/{sessionId} | Get where a card link stands |
 | [**get_payout_batch**](TreasuryApi.md#get_payout_batch) | **GET** /v1/payout-batches/{batchId} | Get a payout batch |
 | [**get_topup_invoice**](TreasuryApi.md#get_topup_invoice) | **GET** /v1/balance/top-ups/{topupId}/invoice | Get a top-up invoice |
 | [**get_topup_receipt**](TreasuryApi.md#get_topup_receipt) | **GET** /v1/balance/top-ups/{topupId}/receipt | Get a top-up receipt |
 | [**get_topup_statement**](TreasuryApi.md#get_topup_statement) | **GET** /v1/balance/top-ups/{topupId}/statement | Get a top-up invoice (alias) |
 | [**get_transfer**](TreasuryApi.md#get_transfer) | **GET** /v1/transfers/{transferId} | Get a transfer |
 | [**list_payees**](TreasuryApi.md#list_payees) | **GET** /v1/payees | List payees |
+| [**list_payment_methods**](TreasuryApi.md#list_payment_methods) | **GET** /v1/billing/payment-methods | List saved cards |
 | [**list_topups**](TreasuryApi.md#list_topups) | **GET** /v1/balance/top-ups | List top-ups |
 | [**list_transfers**](TreasuryApi.md#list_transfers) | **GET** /v1/transfers | List transfers |
 | [**preview_topup**](TreasuryApi.md#preview_topup) | **POST** /v1/balance/top-ups/preview | Preview a top-up&#39;s tax |
@@ -440,13 +443,84 @@ end
 - **Accept**: application/json
 
 
+## create_payment_method_setup_link
+
+> <CreatePaymentMethodSetupLink201Response> create_payment_method_setup_link(opts)
+
+Get a link to add a card
+
+Opens a Stripe-hosted page where a person saves a card on the billing owner's account. Charges nothing. Hand `url` to the person: an agent or script must never fill in a card form itself, and Stripe may ask a person on that page to prove they are human.  - The link is valid until `expiresAt` (about 30 minutes). - After saving, Stripe sends the person to the Billing page of the dashboard. They need not sign in there. - Zernio saves the card within seconds of the save, whether or not the person comes back. - The card becomes the default unless `makeDefault` is false. A card that pays a bill already owed always becomes the default.  Read where the link stands with `GET /v1/billing/payment-methods/setup-link/{sessionId}`, then see the card in `GET /v1/billing/payment-methods`.  A workspace paid from its payer's own wallet saves the card on that wallet, next to the payer's other cards, and leaves the wallet's default card as it is.  An account that owes the $10 card check (`verification.required` in the link's status) still has to pay it from the Billing page of the dashboard: saving the card through the link does not charge it.  ### Errors  - 400 `too_many_payment_methods`: the account already holds 3 saved cards. Remove one in Billing first. - 400 `billing_setup_incomplete`: the account has no Stripe customer yet. - 409 `plan_managed_manually`: the plan is managed by the Zernio team. - 429 `payment_attempts_limited`: five card payments were declined in 24 hours. No link opens until `Retry-After` runs out.  Only someone who manages billing with access to every profile: the owner or a billing manager, signed in or through a full-access key they created. A workspace admin who does not manage billing, a profile-scoped key, a connect token, a member and a viewer get 403. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::TreasuryApi.new
+opts = {
+  create_payment_method_setup_link_request: Zernio::CreatePaymentMethodSetupLinkRequest.new # CreatePaymentMethodSetupLinkRequest | 
+}
+
+begin
+  # Get a link to add a card
+  result = api_instance.create_payment_method_setup_link(opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->create_payment_method_setup_link: #{e}"
+end
+```
+
+#### Using the create_payment_method_setup_link_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreatePaymentMethodSetupLink201Response>, Integer, Hash)> create_payment_method_setup_link_with_http_info(opts)
+
+```ruby
+begin
+  # Get a link to add a card
+  data, status_code, headers = api_instance.create_payment_method_setup_link_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreatePaymentMethodSetupLink201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->create_payment_method_setup_link_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_payment_method_setup_link_request** | [**CreatePaymentMethodSetupLinkRequest**](CreatePaymentMethodSetupLinkRequest.md) |  | [optional] |
+
+### Return type
+
+[**CreatePaymentMethodSetupLink201Response**](CreatePaymentMethodSetupLink201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_topup
 
 > <CreateTopup201Response> create_topup(create_topup_request, opts)
 
 Add funds
 
-Charges the billing owner's saved card (the default one, or `paymentMethodId`) `amountCents` plus tax, while the payer is present, and credits your balance `amountCents`. There is no card fee.  Tax is added on top of the amount (`taxCents`, `totalCents`): VAT at 21% in Spain, at the customer's country rate for EU consumers; an EU business whose VAT id VIES confirms is reverse charged (no VAT, `reverseCharge: true`); outside the EU there is none.  The invoice also states the VAT in euros at the ECB rate of its date. Usage paid from the balance carries no further VAT. Get the figures before paying with `POST /v1/balance/top-ups/preview`.  Each top-up has an invoice, with VAT where it applies (`GET /v1/balance/top-ups/{topupId}/invoice`), and a card receipt (`GET /v1/balance/top-ups/{topupId}/receipt`).  - `status: succeeded`: the card was charged. `amountCents` is credited to `availableCents` within seconds. Transfers to payees can use it from 7 days after the charge. - `status: requires_action`: the bank asked for 3D Secure. Complete it with Stripe.js `handleNextAction({ clientSecret })`, then call `POST /v1/balance/top-ups/{topupId}/confirm`. One left unconfirmed is cancelled after 30 minutes.  ### Errors  - 402 `payment_required`: no saved card. - 402 `card_declined`: the bank's reason. - 400: `method: bank_transfer` (bank transfers are not available yet). - 400 `invalid_billing_address`: the billing address gives no tax location. Add it in Billing, then retry. - 400 `billing_address_required`: the total with tax is over EUR 400 (at the day's ECB rate) and the billing details hold no name and street address. An invoice over that amount must name the buyer and their address. Add them in Billing > Billing details, then retry. Nothing is charged. - 429 `payment_attempts_limited`: five card payments were declined in 24 hours. Nothing reaches the bank until `Retry-After` runs out.  Needs an owner, admin or billing admin, signed in or through a full-access key they created. 
+Charges the billing owner's saved card (the default one, or `paymentMethodId`) `amountCents` plus tax, while the payer is present, and credits your balance `amountCents`. There is no card fee.  Tax is added on top of the amount (`taxCents`, `totalCents`): VAT at 21% in Spain, at the customer's country rate for EU consumers; an EU business whose VAT id VIES confirms is reverse charged (no VAT, `reverseCharge: true`); outside the EU there is none.  The invoice also states the VAT in euros at the ECB rate of its date. Usage paid from the balance carries no further VAT. Get the figures before paying with `POST /v1/balance/top-ups/preview`.  Each top-up has an invoice, with VAT where it applies (`GET /v1/balance/top-ups/{topupId}/invoice`), and a card receipt (`GET /v1/balance/top-ups/{topupId}/receipt`).  - `status: succeeded`: the card was charged. `amountCents` is credited to `availableCents` within seconds. Transfers to payees can use it from 7 days after the charge. - `status: requires_action`: the bank asked for 3D Secure. Complete it with Stripe.js `handleNextAction({ clientSecret })`, then call `POST /v1/balance/top-ups/{topupId}/confirm`. One left unconfirmed is cancelled after 30 minutes.  ### Errors  - 402 `payment_required`: no saved card. Hand a person the link from `POST /v1/billing/payment-methods/setup-link` to add one, then retry. - 402 `card_declined`: the bank's reason. - 400: `method: bank_transfer` (bank transfers are not available yet). - 400 `invalid_billing_address`: the billing address gives no tax location. Add it in Billing, then retry. - 400 `billing_address_required`: the total with tax is over EUR 400 (at the day's ECB rate) and the billing details hold no name and street address. An invoice over that amount must name the buyer and their address. Add them in Billing > Billing details, then retry. Nothing is charged. - 429 `payment_attempts_limited`: five card payments were declined in 24 hours. Nothing reaches the bank until `Retry-After` runs out.  Needs an owner, admin or billing admin, signed in or through a full-access key they created. 
 
 ### Examples
 
@@ -706,6 +780,75 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**GetBalance200Response**](GetBalance200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_payment_method_setup_link
+
+> <GetPaymentMethodSetupLink200Response> get_payment_method_setup_link(session_id)
+
+Get where a card link stands
+
+Where a link from `POST /v1/billing/payment-methods/setup-link` stands.  - `status: open`: no card saved yet. The person can still use `url` until `expiresAt`. - `status: complete`: the card is saved (`paymentMethodId`). It shows in `GET /v1/billing/payment-methods` within seconds. - `status: expired`: the link ended with no card. Get a new one.  `verification.required` true: the account owes the $10 card check, which is paid from the Billing page of the dashboard.  Same callers as `POST /v1/billing/payment-methods/setup-link`. A session of another account answers 404. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::TreasuryApi.new
+session_id = 'session_id_example' # String | The `sessionId` the link was created with.
+
+begin
+  # Get where a card link stands
+  result = api_instance.get_payment_method_setup_link(session_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->get_payment_method_setup_link: #{e}"
+end
+```
+
+#### Using the get_payment_method_setup_link_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPaymentMethodSetupLink200Response>, Integer, Hash)> get_payment_method_setup_link_with_http_info(session_id)
+
+```ruby
+begin
+  # Get where a card link stands
+  data, status_code, headers = api_instance.get_payment_method_setup_link_with_http_info(session_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPaymentMethodSetupLink200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->get_payment_method_setup_link_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **session_id** | **String** | The &#x60;sessionId&#x60; the link was created with. |  |
+
+### Return type
+
+[**GetPaymentMethodSetupLink200Response**](GetPaymentMethodSetupLink200Response.md)
 
 ### Authorization
 
@@ -1119,6 +1262,72 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**ListPayees200Response**](ListPayees200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_payment_methods
+
+> <ListPaymentMethods200Response> list_payment_methods
+
+List saved cards
+
+The billing owner's saved cards (and Stripe Link wallets), the default first: the cards top-ups, auto top-ups and bills are charged to. The same list as the dashboard's Billing page.  A workspace paid from its payer's own wallet lists the one card that pays it, with `payerWallet: true`. A plan managed by the Zernio team lists none.  To add a card, get a link for a person with `POST /v1/billing/payment-methods/setup-link`.  Needs an owner, admin or billing admin, signed in or through a full-access key they created. A profile-scoped key, a member or a viewer gets 403. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::TreasuryApi.new
+
+begin
+  # List saved cards
+  result = api_instance.list_payment_methods
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->list_payment_methods: #{e}"
+end
+```
+
+#### Using the list_payment_methods_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListPaymentMethods200Response>, Integer, Hash)> list_payment_methods_with_http_info
+
+```ruby
+begin
+  # List saved cards
+  data, status_code, headers = api_instance.list_payment_methods_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListPaymentMethods200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling TreasuryApi->list_payment_methods_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ListPaymentMethods200Response**](ListPaymentMethods200Response.md)
 
 ### Authorization
 

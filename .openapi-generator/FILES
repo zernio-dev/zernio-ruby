@@ -1158,6 +1158,8 @@ docs/CreateOAuthAppRequest.md
 docs/CreatePartnershipAdCode201Response.md
 docs/CreatePartnershipAdCodeRequest.md
 docs/CreatePayeeOnboardingLink200Response.md
+docs/CreatePaymentMethodSetupLink201Response.md
+docs/CreatePaymentMethodSetupLinkRequest.md
 docs/CreatePhoneNumberKycLink200Response.md
 docs/CreatePhoneNumberKycLinkRequest.md
 docs/CreatePhoneNumberKycLinkRequestBranding.md
@@ -2044,6 +2046,8 @@ docs/GetMetaSavedAudience200Response.md
 docs/GetOAuthUserInfo200Response.md
 docs/GetPaddleSettings200Response.md
 docs/GetPageWebhookSubscription200Response.md
+docs/GetPaymentMethodSetupLink200Response.md
+docs/GetPaymentMethodSetupLink200ResponseVerification.md
 docs/GetPayoutBatch200Response.md
 docs/GetPendingOAuthData200Response.md
 docs/GetPendingOAuthData200ResponseOrganizationsInner.md
@@ -2828,6 +2832,8 @@ docs/ListPartnershipBoostAccess200Response.md
 docs/ListPartnershipCreatorPosts200Response.md
 docs/ListPartnershipCreatorPosts200ResponsePostsInner.md
 docs/ListPayees200Response.md
+docs/ListPaymentMethods200Response.md
+docs/ListPaymentMethods200ResponsePaymentMethodsInner.md
 docs/ListPhoneNumberCountries200Response.md
 docs/ListPhoneNumberCountries200ResponseCountriesInner.md
 docs/ListPhoneNumberCountries200ResponseCountriesInnerTypesInner.md
@@ -5790,6 +5796,8 @@ lib/zernio-sdk/models/create_o_auth_app_request.rb
 lib/zernio-sdk/models/create_partnership_ad_code201_response.rb
 lib/zernio-sdk/models/create_partnership_ad_code_request.rb
 lib/zernio-sdk/models/create_payee_onboarding_link200_response.rb
+lib/zernio-sdk/models/create_payment_method_setup_link201_response.rb
+lib/zernio-sdk/models/create_payment_method_setup_link_request.rb
 lib/zernio-sdk/models/create_phone_number_kyc_link200_response.rb
 lib/zernio-sdk/models/create_phone_number_kyc_link_request.rb
 lib/zernio-sdk/models/create_phone_number_kyc_link_request_branding.rb
@@ -6661,6 +6669,8 @@ lib/zernio-sdk/models/get_meta_saved_audience200_response.rb
 lib/zernio-sdk/models/get_o_auth_user_info200_response.rb
 lib/zernio-sdk/models/get_paddle_settings200_response.rb
 lib/zernio-sdk/models/get_page_webhook_subscription200_response.rb
+lib/zernio-sdk/models/get_payment_method_setup_link200_response.rb
+lib/zernio-sdk/models/get_payment_method_setup_link200_response_verification.rb
 lib/zernio-sdk/models/get_payout_batch200_response.rb
 lib/zernio-sdk/models/get_pending_o_auth_data200_response.rb
 lib/zernio-sdk/models/get_pending_o_auth_data200_response_organizations_inner.rb
@@ -7438,6 +7448,8 @@ lib/zernio-sdk/models/list_partnership_boost_access200_response.rb
 lib/zernio-sdk/models/list_partnership_creator_posts200_response.rb
 lib/zernio-sdk/models/list_partnership_creator_posts200_response_posts_inner.rb
 lib/zernio-sdk/models/list_payees200_response.rb
+lib/zernio-sdk/models/list_payment_methods200_response.rb
+lib/zernio-sdk/models/list_payment_methods200_response_payment_methods_inner.rb
 lib/zernio-sdk/models/list_phone_number_countries200_response.rb
 lib/zernio-sdk/models/list_phone_number_countries200_response_countries_inner.rb
 lib/zernio-sdk/models/list_phone_number_countries200_response_countries_inner_types_inner.rb
@@ -10354,6 +10366,8 @@ spec/models/create_o_auth_app_request_spec.rb
 spec/models/create_partnership_ad_code201_response_spec.rb
 spec/models/create_partnership_ad_code_request_spec.rb
 spec/models/create_payee_onboarding_link200_response_spec.rb
+spec/models/create_payment_method_setup_link201_response_spec.rb
+spec/models/create_payment_method_setup_link_request_spec.rb
 spec/models/create_phone_number_kyc_link200_response_spec.rb
 spec/models/create_phone_number_kyc_link_request_branding_spec.rb
 spec/models/create_phone_number_kyc_link_request_spec.rb
@@ -11225,6 +11239,8 @@ spec/models/get_meta_saved_audience200_response_spec.rb
 spec/models/get_o_auth_user_info200_response_spec.rb
 spec/models/get_paddle_settings200_response_spec.rb
 spec/models/get_page_webhook_subscription200_response_spec.rb
+spec/models/get_payment_method_setup_link200_response_spec.rb
+spec/models/get_payment_method_setup_link200_response_verification_spec.rb
 spec/models/get_payout_batch200_response_spec.rb
 spec/models/get_pending_o_auth_data200_response_organizations_inner_spec.rb
 spec/models/get_pending_o_auth_data200_response_spec.rb
@@ -12002,6 +12018,8 @@ spec/models/list_partnership_boost_access200_response_spec.rb
 spec/models/list_partnership_creator_posts200_response_posts_inner_spec.rb
 spec/models/list_partnership_creator_posts200_response_spec.rb
 spec/models/list_payees200_response_spec.rb
+spec/models/list_payment_methods200_response_payment_methods_inner_spec.rb
+spec/models/list_payment_methods200_response_spec.rb
 spec/models/list_phone_number_countries200_response_countries_inner_spec.rb
 spec/models/list_phone_number_countries200_response_countries_inner_types_inner_spec.rb
 spec/models/list_phone_number_countries200_response_spec.rb
