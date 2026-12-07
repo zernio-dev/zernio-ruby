@@ -1393,6 +1393,24 @@
   },
   {
     "method": "POST",
+    "path": "/ads/managed-registry-lookups",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-document-uploads",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-owner-requests",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/ads/managed-ad-accounts",
     "idempotencyRequired": true,
     "cursor": null
