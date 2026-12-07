@@ -15,6 +15,7 @@
 | **managed_ad_account_id** | **String** |  |  |
 | **created_at** | **Time** |  |  |
 | **decided_at** | **Time** |  |  |
+| **requested_status** | **String** | What the create asked for: &#x60;active&#x60; switches the ad on when the Zernio check passes; &#x60;paused&#x60; (\&quot;Create as paused\&quot;) leaves it off. Null on older reviews. | [optional] |
 | **pending_change** | [**ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange**](ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md) |  |  |
 
 ## Example
@@ -34,6 +35,7 @@ instance = Zernio::ListManagedAdReviews200ResponseReviewsInner.new(
   managed_ad_account_id: null,
   created_at: null,
   decided_at: null,
+  requested_status: null,
   pending_change: null
 )
 ```

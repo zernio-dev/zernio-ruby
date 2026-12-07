@@ -29,7 +29,7 @@
 | **daily_budget_limit** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md) |  | [optional] |
 | **created_at** | **Time** | When the account was asked for. |  |
 | **conversions** | [**ManagedConversions**](ManagedConversions.md) |  |  |
-| **transition** | **String** | Zernio is switching the account back on (&#x60;switching_on&#x60;: paused for the balance, now above &#x60;resumesAboveCents&#x60;) or off (&#x60;switching_off&#x60;: the balance is at or under &#x60;runsAboveCents&#x60;). Set until the network confirms, a minute at most; read the budget again until it is null. |  |
+| **transition** | **String** | Zernio is switching the account back on (&#x60;switching_on&#x60;: paused for the balance, now above &#x60;resumesAboveCents&#x60;) or off (&#x60;switching_off&#x60;: while its pause call runs). Set until the network confirms, a minute at most; read the budget again until it is null. |  |
 
 ## Example
 
