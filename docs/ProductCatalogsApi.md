@@ -474,7 +474,7 @@ api_instance = Zernio::ProductCatalogsApi.new
 catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /v1/ads/catalogs)
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -510,7 +510,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -550,7 +550,7 @@ catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /
 product_id = 'product_id_example' # String | Meta product item ID (from the products list; not the retailer id)
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -587,7 +587,7 @@ end
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **product_id** | **String** | Meta product item ID (from the products list; not the retailer id) |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -627,7 +627,7 @@ catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /
 product_set_id = 'product_set_id_example' # String | 
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -664,7 +664,7 @@ end
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **product_set_id** | **String** |  |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -703,7 +703,7 @@ api_instance = Zernio::ProductCatalogsApi.new
 catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /v1/ads/catalogs)
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -739,7 +739,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -779,7 +779,7 @@ catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /
 handle = 'handle_example' # String | Handle returned by the batch call
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -816,7 +816,7 @@ end
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **handle** | **String** | Handle returned by the batch call |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -856,7 +856,7 @@ catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /
 product_id = 'product_id_example' # String | Meta product item ID (from the products list; not the retailer id)
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -893,7 +893,7 @@ end
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **product_id** | **String** | Meta product item ID (from the products list; not the retailer id) |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -933,7 +933,7 @@ catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /
 feed_id = 'feed_id_example' # String | 
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -970,7 +970,7 @@ end
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **feed_id** | **String** |  |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1009,7 +1009,7 @@ api_instance = Zernio::ProductCatalogsApi.new
 catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /v1/ads/catalogs)
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -1045,7 +1045,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1084,7 +1084,7 @@ api_instance = Zernio::ProductCatalogsApi.new
 catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /v1/ads/catalogs)
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example' # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
 }
 
 begin
@@ -1120,7 +1120,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 
 ### Return type
 
@@ -1159,7 +1159,7 @@ api_instance = Zernio::ProductCatalogsApi.new
 catalog_id = 'catalog_id_example' # String | Meta product catalog ID (from GET /v1/ads/catalogs)
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example', # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own
+  catalog_account_id: 'catalog_account_id_example', # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account's own. catalog_management is pending Meta App Review, so your connections do not hold it yet
   limit: 56, # Integer | 
   after: 'after_example', # String | Cursor from the previous page's `nextCursor`
   retailer_id: 'retailer_id_example' # String | Only the product with this retailer id (your SKU)
@@ -1198,7 +1198,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **catalog_id** | **String** | Meta product catalog ID (from GET /v1/ads/catalogs) |  |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token performs the call instead of the account&#39;s own. catalog_management is pending Meta App Review, so your connections do not hold it yet | [optional] |
 | **limit** | **Integer** |  | [optional][default to 25] |
 | **after** | **String** | Cursor from the previous page&#39;s &#x60;nextCursor&#x60; | [optional] |
 | **retailer_id** | **String** | Only the product with this retailer id (your SKU) | [optional] |
@@ -1223,7 +1223,7 @@ end
 
 List Meta product catalogs
 
-Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. `businessId` 2. the ad account's owner (`adAccountId`) 3. the WhatsApp Business Account's owner, when `accountId` is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review and is not requested on connect yet.  So most logins get the 403 below (Meta's code 100 \"This application has not been approved to use this api\"). Pass catalogAccountId naming a facebook, instagram or metaads connection whose Meta login already holds it.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
+Lists the Meta product catalogs a business portfolio owns or has been shared, for catalog and shopping ads.  ### Which business  The business comes from the first that applies:  1. `businessId` 2. the ad account's owner (`adAccountId`) 3. the WhatsApp Business Account's owner, when `accountId` is a WhatsApp connection 4. the only business the Meta login can see  ### Permission  Listing catalogs needs catalog_management on the Meta login. The permission is pending Meta App Review: until it is approved, Meta grants it only to people with a role on Zernio's Meta app.  So your connections get the 403 below (Meta's code 100 \"This application has not been approved to use this api\"), and neither reconnecting nor passing catalogAccountId changes that.  Creating a catalog_sales ad from a known product set ID does not need it (see promotedObject.productSetId on POST /v1/ads/create). 
 
 ### Examples
 
@@ -1239,7 +1239,7 @@ end
 api_instance = Zernio::ProductCatalogsApi.new
 account_id = 'account_id_example' # String | A facebook, instagram, metaads or whatsapp account ID
 opts = {
-  catalog_account_id: 'catalog_account_id_example', # String | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs).
+  catalog_account_id: 'catalog_account_id_example', # String | A facebook, instagram or metaads account whose token is used instead of the account's own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet.
   ad_account_id: 'ad_account_id_example', # String | Meta ad account ID (act_...) whose owner business to list
   business_id: 'business_id_example' # String | Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries `details.businesses` (id + name) so a client can offer the choice.
 }
@@ -1276,7 +1276,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **account_id** | **String** | A facebook, instagram, metaads or whatsapp account ID |  |
-| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose Meta login carries catalog_management; its token is used instead of the account&#39;s own (needed for WhatsApp connections, whose token cannot manage catalogs). | [optional] |
+| **catalog_account_id** | **String** | A facebook, instagram or metaads account whose token is used instead of the account&#39;s own (needed for WhatsApp connections, whose token cannot manage catalogs). It works only when its Meta login carries catalog_management, and catalog_management is pending Meta App Review, so your connections do not hold it yet. | [optional] |
 | **ad_account_id** | **String** | Meta ad account ID (act_...) whose owner business to list | [optional] |
 | **business_id** | **String** | Meta business portfolio ID to list. When it is omitted and the Meta login can see several portfolios, the 400 carries &#x60;details.businesses&#x60; (id + name) so a client can offer the choice. | [optional] |
 

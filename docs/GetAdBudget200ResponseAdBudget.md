@@ -9,6 +9,10 @@
 | **balance_cents** | **Integer** | The balance available, in cents. Negative while something is owed. |  |
 | **owed_cents** | **Integer** | What the balance is below zero (usually ad spend reported late); the next top-up pays it first. 0 when nothing is owed. |  |
 | **owed_explanation** | **String** | The sentence to show while something is owed. |  |
+| **total_balance_cents** | **Integer** | The whole balance, as Billing shows it: balanceCents plus promo and bonus credit, less usage not posted yet. Absent before billing is set up. | [optional] |
+| **credit_cents** | **Integer** | Promo and bonus credit in totalBalanceCents. Ad spend never uses it; only balanceCents pays ads. 0 when there is none. | [optional] |
+| **internal_billing** | **Boolean** | True for a Zernio internal-testing workspace, whose ads are not paid from the balance. | [optional] |
+| **ads_ever_spent** | **Boolean** | Whether these ad accounts by Zernio have spent anything yet. False for new accounts with no spend. | [optional] |
 | **negative_breakdown** | [**GetAdBudget200ResponseAdBudgetNegativeBreakdown**](GetAdBudget200ResponseAdBudgetNegativeBreakdown.md) |  | [optional] |
 | **fee_bps** | **Integer** | The Zernio fee on media spend, in basis points (500 &#x3D; 5%). |  |
 | **spend_today_cents** | **Integer** |  |  |
@@ -34,6 +38,10 @@ instance = Zernio::GetAdBudget200ResponseAdBudget.new(
   balance_cents: null,
   owed_cents: null,
   owed_explanation: null,
+  total_balance_cents: null,
+  credit_cents: null,
+  internal_billing: null,
+  ads_ever_spent: null,
   negative_breakdown: null,
   fee_bps: null,
   spend_today_cents: null,
