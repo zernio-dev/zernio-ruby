@@ -1,6 +1,12 @@
 [
   {
     "method": "POST",
+    "path": "/accounts/{accountId}/custom-endpoint-tests",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/connections/imap/discovery",
     "idempotencyRequired": false,
     "cursor": null
@@ -2296,6 +2302,24 @@
     "path": "/metrics/platform-queries/google-analytics",
     "idempotencyRequired": false,
     "cursor": "body"
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/platform-queries/google-analytics/metadata",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/platform-queries/google-search-console/sitemaps",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/metrics/platform-queries/google-search-console/url-inspections",
+    "idempotencyRequired": false,
+    "cursor": null
   },
   {
     "method": "POST",
@@ -5832,6 +5856,60 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/tracking/sites/{siteId}/checks",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/tracking/sites/{siteId}/tag-manager-installs",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/tracking/sites/{siteId}/install-retries",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/tracking/sites/{siteId}/install-emails",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/tracking/sites/{siteId}/seen-events",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/tracking/sites/{siteId}/ad-clicks",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/tracking/ad-accounts",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/tracking/ad-account-links",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/tracking/tag-manager-containers",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/tracking/links",
     "idempotencyRequired": false,
@@ -6163,6 +6241,12 @@
   },
   {
     "method": "PATCH",
+    "path": "/tracking/tags/{tagId}/users/{userId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
     "path": "/tracking/tags/{tagId}/users/{userId}",
     "idempotencyRequired": false,
     "cursor": null
