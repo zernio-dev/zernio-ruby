@@ -33,6 +33,7 @@
 | **decision_reason** | **String** | Why the application was rejected. Null otherwise. |  |
 | **decided_at** | **Time** |  |  |
 | **created_at** | **Time** |  |  |
+| **profile_id** | **String** | The profile the business is linked to, if any. Set when the business applies (&#x60;profileId&#x60;). | [optional] |
 
 ## Example
 
@@ -68,7 +69,8 @@ instance = Zernio::ManagedAdsEnrollment.new(
   fee_accepted_at: null,
   decision_reason: null,
   decided_at: null,
-  created_at: null
+  created_at: null,
+  profile_id: null
 )
 ```
 

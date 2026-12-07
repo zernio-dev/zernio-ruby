@@ -1345,6 +1345,72 @@
   },
   {
     "method": "GET",
+    "path": "/ads/managed-businesses",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-businesses",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-businesses/{enrollmentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ads/managed-businesses/{enrollmentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-businesses/{enrollmentId}/verify-email",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-businesses/{enrollmentId}/resend-verification",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-businesses/{enrollmentId}/contact-email",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-businesses/{enrollmentId}/info-answer",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-budget",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-spend-statement",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ads/{adId}/url-tags",
     "idempotencyRequired": false,
     "cursor": null

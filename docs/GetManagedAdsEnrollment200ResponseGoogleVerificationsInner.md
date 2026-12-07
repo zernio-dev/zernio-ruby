@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **managed_ad_account_id** | **String** |  |  |
+| **enrollment_id** | **String** | The business the account was opened for: Google verifies that business. | [optional] |
 | **name** | **String** |  |  |
 | **platform_ad_account_id** | **String** | The Google Ads customer id. |  |
 | **display** | **String** | &#x60;handled&#x60;: Zernio completes the verification, nothing for you to do. &#x60;documents_needed&#x60;: upload what &#x60;needs&#x60; lists. &#x60;verify_with_google&#x60;: verify at Google, at &#x60;link&#x60;, which Zernio shared (usually for an individual applicant). |  |
@@ -21,6 +22,7 @@ require 'zernio-sdk'
 
 instance = Zernio::GetManagedAdsEnrollment200ResponseGoogleVerificationsInner.new(
   managed_ad_account_id: null,
+  enrollment_id: null,
   name: null,
   platform_ad_account_id: null,
   display: null,

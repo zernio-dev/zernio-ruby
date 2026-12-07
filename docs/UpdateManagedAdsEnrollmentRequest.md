@@ -4,6 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **enrollment_id** | **String** | Which business, when several wait (the &#x60;id&#x60; from &#x60;GET /v1/ads/managed/enrollment&#x60;, &#x60;enrollments&#x60;). Optional with one. | [optional] |
 | **registered_address** | **String** |  | [optional] |
 | **registration_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded company registration document. | [optional] |
 | **representative_id_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative. | [optional] |
@@ -14,6 +15,7 @@
 require 'zernio-sdk'
 
 instance = Zernio::UpdateManagedAdsEnrollmentRequest.new(
+  enrollment_id: null,
   registered_address: null,
   registration_document_key: null,
   representative_id_document_key: null

@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** | The ad account by Zernio&#39;s id (&#x60;managedAdAccountId&#x60;). |  |
+| **enrollment_id** | **String** | The business (application) the account was opened for. | [optional] |
 | **account_id** | **String** | The ads account id to use with the other ads endpoints. Null until the account is open. |  |
 | **platform** | **String** |  |  |
 | **ad_account_id** | **String** | The ad account id on the network. Null until it is created. |  |
@@ -23,6 +24,7 @@ require 'zernio-sdk'
 
 instance = Zernio::OpenedManagedAdAccountAccount.new(
   id: null,
+  enrollment_id: null,
   account_id: null,
   platform: null,
   ad_account_id: null,
