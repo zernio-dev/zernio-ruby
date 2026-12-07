@@ -18,7 +18,8 @@
 | **runway_days** | **Integer** | Whole days of spend the balance covers at the last 7 days&#39; rate. Null without spend. |  |
 | **low_balance** | **String** | &#x60;low&#x60; under 2 days of spend, &#x60;critical&#x60; under 6 hours. |  |
 | **runs_above_cents** | **Integer** | Ads run only while the balance is above this, in cents. At or under it, Zernio pauses ads at the next spend check. It comes from the spend guard and rises with fast spend or a large past balance. Null when the balance does not pay ads. |  |
-| **resumes_above_cents** | **Integer** | Ads Zernio paused for the balance switch back on once it is above this, in cents: about twice &#x60;runsAboveCents&#x60;, so they do not switch off again right away. Null when the balance does not pay the ads. |  |
+| **resumes_above_cents** | **Integer** | Ads Zernio paused for the balance switch back on once it is above this, in cents. On Google accounts it equals &#x60;runsAboveCents&#x60;; elsewhere it is about twice it. Null when the balance does not pay the ads. |  |
+| **full_speed_above_cents** | **Integer** | Google: above this balance, in cents, your campaigns run at your own daily budgets. Under it, Zernio lowers them on Google so a day at twice the budget plus the fee fits the balance. Null where Zernio does not size budgets. | [optional] |
 | **enrollment** | [**GetAdBudget200ResponseAdBudgetEnrollment**](GetAdBudget200ResponseAdBudgetEnrollment.md) |  |  |
 | **accounts** | [**Array&lt;GetAdBudget200ResponseAdBudgetAccountsInner&gt;**](GetAdBudget200ResponseAdBudgetAccountsInner.md) |  |  |
 
@@ -43,6 +44,7 @@ instance = Zernio::GetAdBudget200ResponseAdBudget.new(
   low_balance: null,
   runs_above_cents: null,
   resumes_above_cents: null,
+  full_speed_above_cents: null,
   enrollment: null,
   accounts: null
 )

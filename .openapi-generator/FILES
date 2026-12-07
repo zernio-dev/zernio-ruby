@@ -262,6 +262,17 @@ docs/AnalyticsOff.md
 docs/AnalyticsOffAccount.md
 docs/AnalyticsOverview.md
 docs/AnalyticsOverviewDataStaleness.md
+docs/AnalyticsShareCard.md
+docs/AnalyticsShareCardExposure.md
+docs/AnalyticsShareCardFollowers.md
+docs/AnalyticsShareCardInteractions.md
+docs/AnalyticsShareCardPeriod.md
+docs/AnalyticsShareCardSubject.md
+docs/AnalyticsShareCardSubjectOneOf.md
+docs/AnalyticsShareCardSubjectOneOf1.md
+docs/AnalyticsShareCardSubjectOneOf1PlatformsInner.md
+docs/AnalyticsShareCardSubjectOneOf1PlatformsInnerExposure.md
+docs/AnalyticsShareCardTopPost.md
 docs/AnalyticsSinglePostResponse.md
 docs/AnalyticsSinglePostResponseMediaItemsInner.md
 docs/AnyWebsite.md
@@ -524,6 +535,11 @@ docs/BudgetLevel.md
 docs/BulkCreateContacts200Response.md
 docs/BulkCreateContactsRequest.md
 docs/BulkCreateContactsRequestContactsInner.md
+docs/BulkDeletePosts200Response.md
+docs/BulkDeletePosts400Response.md
+docs/BulkDeletePosts400ResponseOneOf.md
+docs/BulkDeletePostsRequest.md
+docs/BulkDeletePostsRequestFilters.md
 docs/BulkUpdateAdCampaignStatus200Response.md
 docs/BulkUpdateAdCampaignStatus200ResponseResultsInner.md
 docs/BulkUpdateAdCampaignStatus200ResponseTotals.md
@@ -1395,6 +1411,7 @@ docs/DeleteAdCreative200Response.md
 docs/DeleteAdNegativeKeywordList200Response.md
 docs/DeleteAdSet200Response.md
 docs/DeleteAdVideo200Response.md
+docs/DeleteAiProviderKey200Response.md
 docs/DeleteAutomationTemplate200Response.md
 docs/DeleteBrandedCallingEnterprise200Response.md
 docs/DeleteCommerceCatalogSync200Response.md
@@ -1677,6 +1694,7 @@ docs/GetAdAudience200Response.md
 docs/GetAdBudget200Response.md
 docs/GetAdBudget200ResponseAdBudget.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInner.md
+docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfDailyBudgetLimit.md
 docs/GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md
 docs/GetAdBudget200ResponseAdBudgetEnrollment.md
 docs/GetAdBudget200ResponseAdBudgetNegativeBreakdown.md
@@ -1725,6 +1743,7 @@ docs/GetAdVideoStatus200Response.md
 docs/GetAdVideoStatus200ResponseVideo.md
 docs/GetAdsActivityLog200Response.md
 docs/GetAdsActivityLog200ResponsePaging.md
+docs/GetAdsAddonAccess200Response.md
 docs/GetAdsSearchTerms200Response.md
 docs/GetAdsSearchTerms200ResponseDataInner.md
 docs/GetAdsSearchTerms200ResponsePaging.md
@@ -1739,6 +1758,10 @@ docs/GetAmazonAdsConnectUrl200Response.md
 docs/GetAnalytics200Response.md
 docs/GetAnalytics400Response.md
 docs/GetAnalytics402Response.md
+docs/GetAnalyticsAddonAccess200Response.md
+docs/GetAnalyticsAddonAccess200ResponseAnalytics.md
+docs/GetAnalyticsAddonAccess200ResponseAppSumoTier.md
+docs/GetAnalyticsAddonAccess200ResponsePlan.md
 docs/GetAnalyticsDashboard200Response.md
 docs/GetAnalyticsDashboard200ResponseDailyInner.md
 docs/GetAnalyticsDashboard200ResponseDateRange.md
@@ -1802,6 +1825,7 @@ docs/GetCampaignTargeting200ResponseLanguagesInner.md
 docs/GetCampaignTargeting200ResponseLocationsInner.md
 docs/GetCommentAutomation200Response.md
 docs/GetCommentAutomation200ResponseAutomation.md
+docs/GetCommentLinkTracking200Response.md
 docs/GetCommerceCustomer200Response.md
 docs/GetCommerceOrder200Response.md
 docs/GetCommerceStore200Response.md
@@ -1813,6 +1837,9 @@ docs/GetContactChannels200Response.md
 docs/GetContactChannels200ResponseChannelsInner.md
 docs/GetContentDecay200Response.md
 docs/GetContentDecay200ResponseBucketsInner.md
+docs/GetContentFormatBreakdown200Response.md
+docs/GetContentFormatBreakdown200ResponseFormatsInner.md
+docs/GetContentFormatBreakdown200ResponseOverall.md
 docs/GetConversionPaths200Response.md
 docs/GetConversionPaths200ResponsePathsInner.md
 docs/GetConversionsQuality200Response.md
@@ -1938,6 +1965,8 @@ docs/GetImessageGroup200Response.md
 docs/GetImessageGroup200ResponseGroup.md
 docs/GetImessageSender200Response.md
 docs/GetImessageSender200ResponseHealth.md
+docs/GetInboxAddonAccess200Response.md
+docs/GetInboxAddonAccess200ResponseSubscription.md
 docs/GetInboxConversation200Response.md
 docs/GetInboxConversation200ResponseData.md
 docs/GetInboxConversationAnalytics200Response.md
@@ -2020,6 +2049,8 @@ docs/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInner.md
 docs/GetLinkedInSupplyForecast200ResponseForecastInnerTimeSeriesInnerAdForecastRange.md
 docs/GetLinkedInSupplyForecastRequest.md
 docs/GetLinkedInSupplyForecastRequestCompetingBid.md
+docs/GetLogFacets200Response.md
+docs/GetLogFacets200ResponseFacets.md
 docs/GetLtvCohorts200Response.md
 docs/GetLtvCohorts200ResponseCohortsInner.md
 docs/GetLtvCohorts200ResponseCohortsInnerRevenue.md
@@ -2136,6 +2167,7 @@ docs/GetTikTokSmartPlusMaterialReport200ResponseRowsInner.md
 docs/GetTikTokSmartPlusMaterialReport200ResponseRowsInnerMetrics.md
 docs/GetTopupInvoice200Response.md
 docs/GetTopupReceipt200Response.md
+docs/GetTrackingSiteDnsSetup200Response.md
 docs/GetTrackingTag200Response.md
 docs/GetTrackingTagDiagnostics200Response.md
 docs/GetTrackingTagStats200Response.md
@@ -2157,6 +2189,11 @@ docs/GetVoiceCallEstimate200ResponseBreakdown.md
 docs/GetVoiceCallEstimate200ResponseRates.md
 docs/GetVoiceCallEstimate200ResponseTrunk.md
 docs/GetWebflowConnectUrl200Response.md
+docs/GetWebhookDeliveryStats200Response.md
+docs/GetWebhookDeliveryStats200ResponseStatsValue.md
+docs/GetWebhookLogFacets200Response.md
+docs/GetWebhookLogFacets200ResponseFacets.md
+docs/GetWebhookLogHistogram200Response.md
 docs/GetWebhookLogs200Response.md
 docs/GetWebhookLogs200ResponsePagination.md
 docs/GetWebhookSettings200Response.md
@@ -2340,6 +2377,7 @@ docs/HideAdComment200Response.md
 docs/HideAdCommentRequest.md
 docs/HideInboxComment200Response.md
 docs/HideInboxCommentRequest.md
+docs/HidePost200Response.md
 docs/HubSpotContactProperty.md
 docs/HubSpotContactPropertyOptionsInner.md
 docs/HubSpotQualifiedLeads.md
@@ -2446,6 +2484,7 @@ docs/InstagramVideoFallback.md
 docs/InstagramVideoFallbackPlatformError.md
 docs/InstallAutomationTemplate207Response.md
 docs/InstallAutomationTemplate400Response.md
+docs/InstallTrackingSiteWithTagManagerRequest.md
 docs/InstallTrackingTagOnStore200Response.md
 docs/InstallTrackingTagOnStore200ResponseInstall.md
 docs/InstallTrackingTagOnStore422Response.md
@@ -2469,6 +2508,8 @@ docs/LikeInboxComment200Response.md
 docs/LikeInboxCommentRequest.md
 docs/LikePost200Response.md
 docs/LikePostRequest.md
+docs/LinkTrackingSiteAdAccount201Response.md
+docs/LinkTrackingSiteAdAccountRequest.md
 docs/LinkWhatsAppCatalogRequest.md
 docs/LinkedInAdsPlatformData.md
 docs/LinkedInAdsPlatformDataCarousel.md
@@ -2591,6 +2632,8 @@ docs/ListAdsTikTokIdentities200Response.md
 docs/ListAdsTikTokIdentities200ResponseIdentitiesInner.md
 docs/ListAdvertisableApplications200Response.md
 docs/ListAdvertisableApplications200ResponseApplicationsInner.md
+docs/ListAiProviderKeys200Response.md
+docs/ListAiProviderKeys200ResponseProviders.md
 docs/ListApiKeys200Response.md
 docs/ListAutomationActions200Response.md
 docs/ListAutomationApprovals200Response.md
@@ -2881,6 +2924,8 @@ docs/ListSmsSenderIds200ResponseSenderIdsInner.md
 docs/ListSnapchatProfiles200Response.md
 docs/ListSnapchatProfiles200ResponsePublicProfilesInner.md
 docs/ListSupportAnswers200Response.md
+docs/ListTagManagerContainers200Response.md
+docs/ListTagManagerContainers200ResponseContainersInner.md
 docs/ListTikTokAdPixels200Response.md
 docs/ListTikTokAdPixels200ResponsePixelsInner.md
 docs/ListTikTokAdPixels200ResponsePixelsInnerEventDetailsInner.md
@@ -2897,6 +2942,16 @@ docs/ListTikTokSmartPlusReviews200ResponseListingError.md
 docs/ListTikTokSmartPlusReviews200ResponseReviewError.md
 docs/ListTopups200Response.md
 docs/ListTrackingLinks200Response.md
+docs/ListTrackingSiteAdAccounts200Response.md
+docs/ListTrackingSiteAdAccounts200ResponseAdAccountsInner.md
+docs/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerDestinationsInner.md
+docs/ListTrackingSiteAdAccounts200ResponseAdAccountsInnerRulesInner.md
+docs/ListTrackingSiteAdClicks200Response.md
+docs/ListTrackingSiteAdClicks200ResponseAdClicksInner.md
+docs/ListTrackingSiteRecentHits200Response.md
+docs/ListTrackingSiteRecentHits200ResponseHitsInner.md
+docs/ListTrackingSiteSeenEvents200Response.md
+docs/ListTrackingSiteSeenEvents200ResponseEventsInner.md
 docs/ListTrackingSites200Response.md
 docs/ListTrackingSites200ResponsePagination.md
 docs/ListTrackingTagEvents200Response.md
@@ -2949,6 +3004,7 @@ docs/ListWorkflows200ResponseWorkflowsInner.md
 docs/ListWorkspaces200Response.md
 docs/ListWorkspaces200ResponsePagination.md
 docs/ListedAccount.md
+docs/LogHistogramBucket.md
 docs/LogsApi.md
 docs/LookupSmsNumber200Response.md
 docs/ManagedAdAccount.md
@@ -3047,6 +3103,7 @@ docs/MoveCampaignParticipantRequest.md
 docs/MoveWhatsAppNumberToProfile200Response.md
 docs/MoveWhatsAppNumberToProfileRequest.md
 docs/NameOrGoal.md
+docs/NotSupported.md
 docs/OAuthApp.md
 docs/OAuthAppSetup.md
 docs/OAuthAppSetupScopeAreasInner.md
@@ -3583,6 +3640,8 @@ docs/SendRcsMessage200Response.md
 docs/SendRcsMessageRequest.md
 docs/SendSms200Response.md
 docs/SendSmsRequest.md
+docs/SendTrackingSiteInstallEmail200Response.md
+docs/SendTrackingSiteInstallEmailRequest.md
 docs/SendTypingIndicatorRequest.md
 docs/SendWhatsAppConversion200Response.md
 docs/SendWhatsAppConversion200ResponseFailuresInner.md
@@ -3595,6 +3654,8 @@ docs/SequenceAutomationDefinition.md
 docs/SequenceAutomationDefinitionLimits.md
 docs/SequenceAutomationDefinitionTrigger.md
 docs/SequencesApi.md
+docs/SetAiProviderKey200Response.md
+docs/SetAiProviderKeyRequest.md
 docs/SetBusinessAgentConnectorCredentialsRequest.md
 docs/SetBusinessAgentConnectorCredentialsRequestOneOf.md
 docs/SetBusinessAgentConnectorCredentialsRequestOneOf1.md
@@ -3634,7 +3695,6 @@ docs/SetPartnershipBoostAccessRequest.md
 docs/SetPostCommentsEnabledRequest.md
 docs/SetPostCommentsEnabledResponse.md
 docs/SetRedditPostFlairRequest.md
-docs/SetTagNewAds200Response.md
 docs/SetTagNewAdsRequest.md
 docs/SetTelegramCommandsRequest.md
 docs/SetTelegramCommandsRequestCommandsInner.md
@@ -3726,6 +3786,7 @@ docs/SupportRun.md
 docs/SupportRunDiagnosis.md
 docs/SupportRunSupportTicket.md
 docs/SupportRunUsage.md
+docs/Supported.md
 docs/SyncExternalPosts200Response.md
 docs/SyncExternalPosts200ResponseSynced.md
 docs/SyncExternalPostsRequest.md
@@ -3898,7 +3959,11 @@ docs/UpdateAdTrackingTags200Response.md
 docs/UpdateAdTrackingTagsRequest.md
 docs/UpdateAdTrackingTagsRequestCreative.md
 docs/UpdateAdTrackingTagsRequestUrlTagsInner.md
+docs/UpdateAiProviderFallback200Response.md
+docs/UpdateAiProviderFallbackRequest.md
 docs/UpdateAutoRechargeRequest.md
+docs/UpdateAutoUpgrade200Response.md
+docs/UpdateAutoUpgradeRequest.md
 docs/UpdateAutomationAdAccountControlsRequest.md
 docs/UpdateAutomationControlsRequest.md
 docs/UpdateAutomationRequest.md
@@ -4925,6 +4990,17 @@ lib/zernio-sdk/models/analytics_off.rb
 lib/zernio-sdk/models/analytics_off_account.rb
 lib/zernio-sdk/models/analytics_overview.rb
 lib/zernio-sdk/models/analytics_overview_data_staleness.rb
+lib/zernio-sdk/models/analytics_share_card.rb
+lib/zernio-sdk/models/analytics_share_card_exposure.rb
+lib/zernio-sdk/models/analytics_share_card_followers.rb
+lib/zernio-sdk/models/analytics_share_card_interactions.rb
+lib/zernio-sdk/models/analytics_share_card_period.rb
+lib/zernio-sdk/models/analytics_share_card_subject.rb
+lib/zernio-sdk/models/analytics_share_card_subject_one_of.rb
+lib/zernio-sdk/models/analytics_share_card_subject_one_of1.rb
+lib/zernio-sdk/models/analytics_share_card_subject_one_of1_platforms_inner.rb
+lib/zernio-sdk/models/analytics_share_card_subject_one_of1_platforms_inner_exposure.rb
+lib/zernio-sdk/models/analytics_share_card_top_post.rb
 lib/zernio-sdk/models/analytics_single_post_response.rb
 lib/zernio-sdk/models/analytics_single_post_response_media_items_inner.rb
 lib/zernio-sdk/models/any_website.rb
@@ -5183,6 +5259,11 @@ lib/zernio-sdk/models/budget_level.rb
 lib/zernio-sdk/models/bulk_create_contacts200_response.rb
 lib/zernio-sdk/models/bulk_create_contacts_request.rb
 lib/zernio-sdk/models/bulk_create_contacts_request_contacts_inner.rb
+lib/zernio-sdk/models/bulk_delete_posts200_response.rb
+lib/zernio-sdk/models/bulk_delete_posts400_response.rb
+lib/zernio-sdk/models/bulk_delete_posts400_response_one_of.rb
+lib/zernio-sdk/models/bulk_delete_posts_request.rb
+lib/zernio-sdk/models/bulk_delete_posts_request_filters.rb
 lib/zernio-sdk/models/bulk_update_ad_campaign_status200_response.rb
 lib/zernio-sdk/models/bulk_update_ad_campaign_status200_response_results_inner.rb
 lib/zernio-sdk/models/bulk_update_ad_campaign_status200_response_totals.rb
@@ -6037,6 +6118,7 @@ lib/zernio-sdk/models/delete_ad_creative200_response.rb
 lib/zernio-sdk/models/delete_ad_negative_keyword_list200_response.rb
 lib/zernio-sdk/models/delete_ad_set200_response.rb
 lib/zernio-sdk/models/delete_ad_video200_response.rb
+lib/zernio-sdk/models/delete_ai_provider_key200_response.rb
 lib/zernio-sdk/models/delete_automation_template200_response.rb
 lib/zernio-sdk/models/delete_branded_calling_enterprise200_response.rb
 lib/zernio-sdk/models/delete_commerce_catalog_sync200_response.rb
@@ -6307,6 +6389,7 @@ lib/zernio-sdk/models/get_ad_audience200_response.rb
 lib/zernio-sdk/models/get_ad_budget200_response.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_accounts_inner.rb
+lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_accounts_inner_all_of_daily_budget_limit.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_accounts_inner_all_of_pause.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_enrollment.rb
 lib/zernio-sdk/models/get_ad_budget200_response_ad_budget_negative_breakdown.rb
@@ -6355,6 +6438,7 @@ lib/zernio-sdk/models/get_ad_video_status200_response.rb
 lib/zernio-sdk/models/get_ad_video_status200_response_video.rb
 lib/zernio-sdk/models/get_ads_activity_log200_response.rb
 lib/zernio-sdk/models/get_ads_activity_log200_response_paging.rb
+lib/zernio-sdk/models/get_ads_addon_access200_response.rb
 lib/zernio-sdk/models/get_ads_search_terms200_response.rb
 lib/zernio-sdk/models/get_ads_search_terms200_response_data_inner.rb
 lib/zernio-sdk/models/get_ads_search_terms200_response_paging.rb
@@ -6369,6 +6453,10 @@ lib/zernio-sdk/models/get_amazon_ads_connect_url200_response.rb
 lib/zernio-sdk/models/get_analytics200_response.rb
 lib/zernio-sdk/models/get_analytics400_response.rb
 lib/zernio-sdk/models/get_analytics402_response.rb
+lib/zernio-sdk/models/get_analytics_addon_access200_response.rb
+lib/zernio-sdk/models/get_analytics_addon_access200_response_analytics.rb
+lib/zernio-sdk/models/get_analytics_addon_access200_response_app_sumo_tier.rb
+lib/zernio-sdk/models/get_analytics_addon_access200_response_plan.rb
 lib/zernio-sdk/models/get_analytics_dashboard200_response.rb
 lib/zernio-sdk/models/get_analytics_dashboard200_response_daily_inner.rb
 lib/zernio-sdk/models/get_analytics_dashboard200_response_date_range.rb
@@ -6432,6 +6520,7 @@ lib/zernio-sdk/models/get_campaign_targeting200_response_languages_inner.rb
 lib/zernio-sdk/models/get_campaign_targeting200_response_locations_inner.rb
 lib/zernio-sdk/models/get_comment_automation200_response.rb
 lib/zernio-sdk/models/get_comment_automation200_response_automation.rb
+lib/zernio-sdk/models/get_comment_link_tracking200_response.rb
 lib/zernio-sdk/models/get_commerce_customer200_response.rb
 lib/zernio-sdk/models/get_commerce_order200_response.rb
 lib/zernio-sdk/models/get_commerce_store200_response.rb
@@ -6443,6 +6532,9 @@ lib/zernio-sdk/models/get_contact_channels200_response.rb
 lib/zernio-sdk/models/get_contact_channels200_response_channels_inner.rb
 lib/zernio-sdk/models/get_content_decay200_response.rb
 lib/zernio-sdk/models/get_content_decay200_response_buckets_inner.rb
+lib/zernio-sdk/models/get_content_format_breakdown200_response.rb
+lib/zernio-sdk/models/get_content_format_breakdown200_response_formats_inner.rb
+lib/zernio-sdk/models/get_content_format_breakdown200_response_overall.rb
 lib/zernio-sdk/models/get_conversion_paths200_response.rb
 lib/zernio-sdk/models/get_conversion_paths200_response_paths_inner.rb
 lib/zernio-sdk/models/get_conversions_quality200_response.rb
@@ -6568,6 +6660,8 @@ lib/zernio-sdk/models/get_imessage_group200_response.rb
 lib/zernio-sdk/models/get_imessage_group200_response_group.rb
 lib/zernio-sdk/models/get_imessage_sender200_response.rb
 lib/zernio-sdk/models/get_imessage_sender200_response_health.rb
+lib/zernio-sdk/models/get_inbox_addon_access200_response.rb
+lib/zernio-sdk/models/get_inbox_addon_access200_response_subscription.rb
 lib/zernio-sdk/models/get_inbox_conversation200_response.rb
 lib/zernio-sdk/models/get_inbox_conversation200_response_data.rb
 lib/zernio-sdk/models/get_inbox_conversation_analytics200_response.rb
@@ -6650,6 +6744,8 @@ lib/zernio-sdk/models/get_linked_in_supply_forecast200_response_forecast_inner_t
 lib/zernio-sdk/models/get_linked_in_supply_forecast200_response_forecast_inner_time_series_inner_ad_forecast_range.rb
 lib/zernio-sdk/models/get_linked_in_supply_forecast_request.rb
 lib/zernio-sdk/models/get_linked_in_supply_forecast_request_competing_bid.rb
+lib/zernio-sdk/models/get_log_facets200_response.rb
+lib/zernio-sdk/models/get_log_facets200_response_facets.rb
 lib/zernio-sdk/models/get_ltv_cohorts200_response.rb
 lib/zernio-sdk/models/get_ltv_cohorts200_response_cohorts_inner.rb
 lib/zernio-sdk/models/get_ltv_cohorts200_response_cohorts_inner_revenue.rb
@@ -6766,6 +6862,7 @@ lib/zernio-sdk/models/get_tik_tok_smart_plus_material_report200_response_rows_in
 lib/zernio-sdk/models/get_tik_tok_smart_plus_material_report200_response_rows_inner_metrics.rb
 lib/zernio-sdk/models/get_topup_invoice200_response.rb
 lib/zernio-sdk/models/get_topup_receipt200_response.rb
+lib/zernio-sdk/models/get_tracking_site_dns_setup200_response.rb
 lib/zernio-sdk/models/get_tracking_tag200_response.rb
 lib/zernio-sdk/models/get_tracking_tag_diagnostics200_response.rb
 lib/zernio-sdk/models/get_tracking_tag_stats200_response.rb
@@ -6787,6 +6884,11 @@ lib/zernio-sdk/models/get_voice_call_estimate200_response_breakdown.rb
 lib/zernio-sdk/models/get_voice_call_estimate200_response_rates.rb
 lib/zernio-sdk/models/get_voice_call_estimate200_response_trunk.rb
 lib/zernio-sdk/models/get_webflow_connect_url200_response.rb
+lib/zernio-sdk/models/get_webhook_delivery_stats200_response.rb
+lib/zernio-sdk/models/get_webhook_delivery_stats200_response_stats_value.rb
+lib/zernio-sdk/models/get_webhook_log_facets200_response.rb
+lib/zernio-sdk/models/get_webhook_log_facets200_response_facets.rb
+lib/zernio-sdk/models/get_webhook_log_histogram200_response.rb
 lib/zernio-sdk/models/get_webhook_logs200_response.rb
 lib/zernio-sdk/models/get_webhook_logs200_response_pagination.rb
 lib/zernio-sdk/models/get_webhook_settings200_response.rb
@@ -6970,6 +7072,7 @@ lib/zernio-sdk/models/hide_ad_comment200_response.rb
 lib/zernio-sdk/models/hide_ad_comment_request.rb
 lib/zernio-sdk/models/hide_inbox_comment200_response.rb
 lib/zernio-sdk/models/hide_inbox_comment_request.rb
+lib/zernio-sdk/models/hide_post200_response.rb
 lib/zernio-sdk/models/hub_spot_contact_property.rb
 lib/zernio-sdk/models/hub_spot_contact_property_options_inner.rb
 lib/zernio-sdk/models/hub_spot_qualified_leads.rb
@@ -7073,6 +7176,7 @@ lib/zernio-sdk/models/instagram_video_fallback.rb
 lib/zernio-sdk/models/instagram_video_fallback_platform_error.rb
 lib/zernio-sdk/models/install_automation_template207_response.rb
 lib/zernio-sdk/models/install_automation_template400_response.rb
+lib/zernio-sdk/models/install_tracking_site_with_tag_manager_request.rb
 lib/zernio-sdk/models/install_tracking_tag_on_store200_response.rb
 lib/zernio-sdk/models/install_tracking_tag_on_store200_response_install.rb
 lib/zernio-sdk/models/install_tracking_tag_on_store422_response.rb
@@ -7093,6 +7197,8 @@ lib/zernio-sdk/models/like_inbox_comment200_response.rb
 lib/zernio-sdk/models/like_inbox_comment_request.rb
 lib/zernio-sdk/models/like_post200_response.rb
 lib/zernio-sdk/models/like_post_request.rb
+lib/zernio-sdk/models/link_tracking_site_ad_account201_response.rb
+lib/zernio-sdk/models/link_tracking_site_ad_account_request.rb
 lib/zernio-sdk/models/link_whats_app_catalog_request.rb
 lib/zernio-sdk/models/linked_in_ads_platform_data.rb
 lib/zernio-sdk/models/linked_in_ads_platform_data_carousel.rb
@@ -7214,6 +7320,8 @@ lib/zernio-sdk/models/list_ads_tik_tok_identities200_response.rb
 lib/zernio-sdk/models/list_ads_tik_tok_identities200_response_identities_inner.rb
 lib/zernio-sdk/models/list_advertisable_applications200_response.rb
 lib/zernio-sdk/models/list_advertisable_applications200_response_applications_inner.rb
+lib/zernio-sdk/models/list_ai_provider_keys200_response.rb
+lib/zernio-sdk/models/list_ai_provider_keys200_response_providers.rb
 lib/zernio-sdk/models/list_api_keys200_response.rb
 lib/zernio-sdk/models/list_automation_actions200_response.rb
 lib/zernio-sdk/models/list_automation_approvals200_response.rb
@@ -7504,6 +7612,8 @@ lib/zernio-sdk/models/list_sms_sender_ids200_response_sender_ids_inner.rb
 lib/zernio-sdk/models/list_snapchat_profiles200_response.rb
 lib/zernio-sdk/models/list_snapchat_profiles200_response_public_profiles_inner.rb
 lib/zernio-sdk/models/list_support_answers200_response.rb
+lib/zernio-sdk/models/list_tag_manager_containers200_response.rb
+lib/zernio-sdk/models/list_tag_manager_containers200_response_containers_inner.rb
 lib/zernio-sdk/models/list_tik_tok_ad_pixels200_response.rb
 lib/zernio-sdk/models/list_tik_tok_ad_pixels200_response_pixels_inner.rb
 lib/zernio-sdk/models/list_tik_tok_ad_pixels200_response_pixels_inner_event_details_inner.rb
@@ -7520,6 +7630,16 @@ lib/zernio-sdk/models/list_tik_tok_smart_plus_reviews200_response_listing_error.
 lib/zernio-sdk/models/list_tik_tok_smart_plus_reviews200_response_review_error.rb
 lib/zernio-sdk/models/list_topups200_response.rb
 lib/zernio-sdk/models/list_tracking_links200_response.rb
+lib/zernio-sdk/models/list_tracking_site_ad_accounts200_response.rb
+lib/zernio-sdk/models/list_tracking_site_ad_accounts200_response_ad_accounts_inner.rb
+lib/zernio-sdk/models/list_tracking_site_ad_accounts200_response_ad_accounts_inner_destinations_inner.rb
+lib/zernio-sdk/models/list_tracking_site_ad_accounts200_response_ad_accounts_inner_rules_inner.rb
+lib/zernio-sdk/models/list_tracking_site_ad_clicks200_response.rb
+lib/zernio-sdk/models/list_tracking_site_ad_clicks200_response_ad_clicks_inner.rb
+lib/zernio-sdk/models/list_tracking_site_recent_hits200_response.rb
+lib/zernio-sdk/models/list_tracking_site_recent_hits200_response_hits_inner.rb
+lib/zernio-sdk/models/list_tracking_site_seen_events200_response.rb
+lib/zernio-sdk/models/list_tracking_site_seen_events200_response_events_inner.rb
 lib/zernio-sdk/models/list_tracking_sites200_response.rb
 lib/zernio-sdk/models/list_tracking_sites200_response_pagination.rb
 lib/zernio-sdk/models/list_tracking_tag_events200_response.rb
@@ -7572,6 +7692,7 @@ lib/zernio-sdk/models/list_workflows200_response_workflows_inner.rb
 lib/zernio-sdk/models/list_workspaces200_response.rb
 lib/zernio-sdk/models/list_workspaces200_response_pagination.rb
 lib/zernio-sdk/models/listed_account.rb
+lib/zernio-sdk/models/log_histogram_bucket.rb
 lib/zernio-sdk/models/lookup_sms_number200_response.rb
 lib/zernio-sdk/models/managed_ad_account.rb
 lib/zernio-sdk/models/managed_ad_account_state.rb
@@ -7664,6 +7785,7 @@ lib/zernio-sdk/models/move_campaign_participant_request.rb
 lib/zernio-sdk/models/move_whats_app_number_to_profile200_response.rb
 lib/zernio-sdk/models/move_whats_app_number_to_profile_request.rb
 lib/zernio-sdk/models/name_or_goal.rb
+lib/zernio-sdk/models/not_supported.rb
 lib/zernio-sdk/models/o_auth_app.rb
 lib/zernio-sdk/models/o_auth_app_setup.rb
 lib/zernio-sdk/models/o_auth_app_setup_scope_areas_inner.rb
@@ -8188,6 +8310,8 @@ lib/zernio-sdk/models/send_rcs_message200_response.rb
 lib/zernio-sdk/models/send_rcs_message_request.rb
 lib/zernio-sdk/models/send_sms200_response.rb
 lib/zernio-sdk/models/send_sms_request.rb
+lib/zernio-sdk/models/send_tracking_site_install_email200_response.rb
+lib/zernio-sdk/models/send_tracking_site_install_email_request.rb
 lib/zernio-sdk/models/send_typing_indicator_request.rb
 lib/zernio-sdk/models/send_whats_app_conversion200_response.rb
 lib/zernio-sdk/models/send_whats_app_conversion200_response_failures_inner.rb
@@ -8199,6 +8323,8 @@ lib/zernio-sdk/models/send_whats_app_flow_message_request_header.rb
 lib/zernio-sdk/models/sequence_automation_definition.rb
 lib/zernio-sdk/models/sequence_automation_definition_limits.rb
 lib/zernio-sdk/models/sequence_automation_definition_trigger.rb
+lib/zernio-sdk/models/set_ai_provider_key200_response.rb
+lib/zernio-sdk/models/set_ai_provider_key_request.rb
 lib/zernio-sdk/models/set_business_agent_connector_credentials_request.rb
 lib/zernio-sdk/models/set_business_agent_connector_credentials_request_one_of.rb
 lib/zernio-sdk/models/set_business_agent_connector_credentials_request_one_of1.rb
@@ -8238,7 +8364,6 @@ lib/zernio-sdk/models/set_partnership_boost_access_request.rb
 lib/zernio-sdk/models/set_post_comments_enabled_request.rb
 lib/zernio-sdk/models/set_post_comments_enabled_response.rb
 lib/zernio-sdk/models/set_reddit_post_flair_request.rb
-lib/zernio-sdk/models/set_tag_new_ads200_response.rb
 lib/zernio-sdk/models/set_tag_new_ads_request.rb
 lib/zernio-sdk/models/set_telegram_commands_request.rb
 lib/zernio-sdk/models/set_telegram_commands_request_commands_inner.rb
@@ -8328,6 +8453,7 @@ lib/zernio-sdk/models/support_run.rb
 lib/zernio-sdk/models/support_run_diagnosis.rb
 lib/zernio-sdk/models/support_run_support_ticket.rb
 lib/zernio-sdk/models/support_run_usage.rb
+lib/zernio-sdk/models/supported.rb
 lib/zernio-sdk/models/sync_external_posts200_response.rb
 lib/zernio-sdk/models/sync_external_posts200_response_synced.rb
 lib/zernio-sdk/models/sync_external_posts_request.rb
@@ -8496,7 +8622,11 @@ lib/zernio-sdk/models/update_ad_tracking_tags200_response.rb
 lib/zernio-sdk/models/update_ad_tracking_tags_request.rb
 lib/zernio-sdk/models/update_ad_tracking_tags_request_creative.rb
 lib/zernio-sdk/models/update_ad_tracking_tags_request_url_tags_inner.rb
+lib/zernio-sdk/models/update_ai_provider_fallback200_response.rb
+lib/zernio-sdk/models/update_ai_provider_fallback_request.rb
 lib/zernio-sdk/models/update_auto_recharge_request.rb
+lib/zernio-sdk/models/update_auto_upgrade200_response.rb
+lib/zernio-sdk/models/update_auto_upgrade_request.rb
 lib/zernio-sdk/models/update_automation_ad_account_controls_request.rb
 lib/zernio-sdk/models/update_automation_controls_request.rb
 lib/zernio-sdk/models/update_automation_request.rb
@@ -9502,6 +9632,17 @@ spec/models/analytics_off_account_spec.rb
 spec/models/analytics_off_spec.rb
 spec/models/analytics_overview_data_staleness_spec.rb
 spec/models/analytics_overview_spec.rb
+spec/models/analytics_share_card_exposure_spec.rb
+spec/models/analytics_share_card_followers_spec.rb
+spec/models/analytics_share_card_interactions_spec.rb
+spec/models/analytics_share_card_period_spec.rb
+spec/models/analytics_share_card_spec.rb
+spec/models/analytics_share_card_subject_one_of1_platforms_inner_exposure_spec.rb
+spec/models/analytics_share_card_subject_one_of1_platforms_inner_spec.rb
+spec/models/analytics_share_card_subject_one_of1_spec.rb
+spec/models/analytics_share_card_subject_one_of_spec.rb
+spec/models/analytics_share_card_subject_spec.rb
+spec/models/analytics_share_card_top_post_spec.rb
 spec/models/analytics_single_post_response_media_items_inner_spec.rb
 spec/models/analytics_single_post_response_spec.rb
 spec/models/any_website_spec.rb
@@ -9760,6 +9901,11 @@ spec/models/budget_level_spec.rb
 spec/models/bulk_create_contacts200_response_spec.rb
 spec/models/bulk_create_contacts_request_contacts_inner_spec.rb
 spec/models/bulk_create_contacts_request_spec.rb
+spec/models/bulk_delete_posts200_response_spec.rb
+spec/models/bulk_delete_posts400_response_one_of_spec.rb
+spec/models/bulk_delete_posts400_response_spec.rb
+spec/models/bulk_delete_posts_request_filters_spec.rb
+spec/models/bulk_delete_posts_request_spec.rb
 spec/models/bulk_update_ad_campaign_status200_response_results_inner_spec.rb
 spec/models/bulk_update_ad_campaign_status200_response_spec.rb
 spec/models/bulk_update_ad_campaign_status200_response_totals_spec.rb
@@ -10614,6 +10760,7 @@ spec/models/delete_ad_creative200_response_spec.rb
 spec/models/delete_ad_negative_keyword_list200_response_spec.rb
 spec/models/delete_ad_set200_response_spec.rb
 spec/models/delete_ad_video200_response_spec.rb
+spec/models/delete_ai_provider_key200_response_spec.rb
 spec/models/delete_automation_template200_response_spec.rb
 spec/models/delete_branded_calling_enterprise200_response_spec.rb
 spec/models/delete_commerce_catalog_sync200_response_spec.rb
@@ -10881,6 +11028,7 @@ spec/models/get_ad_account_live_entities200_response_paging_spec.rb
 spec/models/get_ad_account_live_entities200_response_spec.rb
 spec/models/get_ad_analytics202_response_spec.rb
 spec/models/get_ad_audience200_response_spec.rb
+spec/models/get_ad_budget200_response_ad_budget_accounts_inner_all_of_daily_budget_limit_spec.rb
 spec/models/get_ad_budget200_response_ad_budget_accounts_inner_all_of_pause_spec.rb
 spec/models/get_ad_budget200_response_ad_budget_accounts_inner_spec.rb
 spec/models/get_ad_budget200_response_ad_budget_enrollment_spec.rb
@@ -10932,6 +11080,7 @@ spec/models/get_ad_video_status200_response_spec.rb
 spec/models/get_ad_video_status200_response_video_spec.rb
 spec/models/get_ads_activity_log200_response_paging_spec.rb
 spec/models/get_ads_activity_log200_response_spec.rb
+spec/models/get_ads_addon_access200_response_spec.rb
 spec/models/get_ads_search_terms200_response_data_inner_spec.rb
 spec/models/get_ads_search_terms200_response_paging_spec.rb
 spec/models/get_ads_search_terms200_response_spec.rb
@@ -10946,6 +11095,10 @@ spec/models/get_amazon_ads_connect_url200_response_spec.rb
 spec/models/get_analytics200_response_spec.rb
 spec/models/get_analytics400_response_spec.rb
 spec/models/get_analytics402_response_spec.rb
+spec/models/get_analytics_addon_access200_response_analytics_spec.rb
+spec/models/get_analytics_addon_access200_response_app_sumo_tier_spec.rb
+spec/models/get_analytics_addon_access200_response_plan_spec.rb
+spec/models/get_analytics_addon_access200_response_spec.rb
 spec/models/get_analytics_dashboard200_response_daily_inner_spec.rb
 spec/models/get_analytics_dashboard200_response_date_range_spec.rb
 spec/models/get_analytics_dashboard200_response_spec.rb
@@ -11009,6 +11162,7 @@ spec/models/get_campaign_targeting200_response_locations_inner_spec.rb
 spec/models/get_campaign_targeting200_response_spec.rb
 spec/models/get_comment_automation200_response_automation_spec.rb
 spec/models/get_comment_automation200_response_spec.rb
+spec/models/get_comment_link_tracking200_response_spec.rb
 spec/models/get_commerce_customer200_response_spec.rb
 spec/models/get_commerce_order200_response_spec.rb
 spec/models/get_commerce_store200_response_spec.rb
@@ -11020,6 +11174,9 @@ spec/models/get_contact_channels200_response_channels_inner_spec.rb
 spec/models/get_contact_channels200_response_spec.rb
 spec/models/get_content_decay200_response_buckets_inner_spec.rb
 spec/models/get_content_decay200_response_spec.rb
+spec/models/get_content_format_breakdown200_response_formats_inner_spec.rb
+spec/models/get_content_format_breakdown200_response_overall_spec.rb
+spec/models/get_content_format_breakdown200_response_spec.rb
 spec/models/get_conversion_paths200_response_paths_inner_spec.rb
 spec/models/get_conversion_paths200_response_spec.rb
 spec/models/get_conversions_quality200_response_rows_inner_match_keys_inner_spec.rb
@@ -11145,6 +11302,8 @@ spec/models/get_imessage_group200_response_group_spec.rb
 spec/models/get_imessage_group200_response_spec.rb
 spec/models/get_imessage_sender200_response_health_spec.rb
 spec/models/get_imessage_sender200_response_spec.rb
+spec/models/get_inbox_addon_access200_response_spec.rb
+spec/models/get_inbox_addon_access200_response_subscription_spec.rb
 spec/models/get_inbox_conversation200_response_data_spec.rb
 spec/models/get_inbox_conversation200_response_spec.rb
 spec/models/get_inbox_conversation_analytics200_response_by_source_inner_spec.rb
@@ -11227,6 +11386,8 @@ spec/models/get_linked_in_supply_forecast200_response_forecast_inner_time_series
 spec/models/get_linked_in_supply_forecast200_response_spec.rb
 spec/models/get_linked_in_supply_forecast_request_competing_bid_spec.rb
 spec/models/get_linked_in_supply_forecast_request_spec.rb
+spec/models/get_log_facets200_response_facets_spec.rb
+spec/models/get_log_facets200_response_spec.rb
 spec/models/get_ltv_cohorts200_response_cohorts_inner_revenue_spec.rb
 spec/models/get_ltv_cohorts200_response_cohorts_inner_spec.rb
 spec/models/get_ltv_cohorts200_response_spec.rb
@@ -11343,6 +11504,7 @@ spec/models/get_tik_tok_smart_plus_material_report200_response_rows_inner_spec.r
 spec/models/get_tik_tok_smart_plus_material_report200_response_spec.rb
 spec/models/get_topup_invoice200_response_spec.rb
 spec/models/get_topup_receipt200_response_spec.rb
+spec/models/get_tracking_site_dns_setup200_response_spec.rb
 spec/models/get_tracking_tag200_response_spec.rb
 spec/models/get_tracking_tag_diagnostics200_response_spec.rb
 spec/models/get_tracking_tag_stats200_response_spec.rb
@@ -11364,6 +11526,11 @@ spec/models/get_voice_call_estimate200_response_rates_spec.rb
 spec/models/get_voice_call_estimate200_response_spec.rb
 spec/models/get_voice_call_estimate200_response_trunk_spec.rb
 spec/models/get_webflow_connect_url200_response_spec.rb
+spec/models/get_webhook_delivery_stats200_response_spec.rb
+spec/models/get_webhook_delivery_stats200_response_stats_value_spec.rb
+spec/models/get_webhook_log_facets200_response_facets_spec.rb
+spec/models/get_webhook_log_facets200_response_spec.rb
+spec/models/get_webhook_log_histogram200_response_spec.rb
 spec/models/get_webhook_logs200_response_pagination_spec.rb
 spec/models/get_webhook_logs200_response_spec.rb
 spec/models/get_webhook_settings200_response_spec.rb
@@ -11547,6 +11714,7 @@ spec/models/hide_ad_comment200_response_spec.rb
 spec/models/hide_ad_comment_request_spec.rb
 spec/models/hide_inbox_comment200_response_spec.rb
 spec/models/hide_inbox_comment_request_spec.rb
+spec/models/hide_post200_response_spec.rb
 spec/models/hub_spot_contact_property_options_inner_spec.rb
 spec/models/hub_spot_contact_property_spec.rb
 spec/models/hub_spot_qualified_leads_spec.rb
@@ -11650,6 +11818,7 @@ spec/models/instagram_video_fallback_platform_error_spec.rb
 spec/models/instagram_video_fallback_spec.rb
 spec/models/install_automation_template207_response_spec.rb
 spec/models/install_automation_template400_response_spec.rb
+spec/models/install_tracking_site_with_tag_manager_request_spec.rb
 spec/models/install_tracking_tag_on_store200_response_install_spec.rb
 spec/models/install_tracking_tag_on_store200_response_spec.rb
 spec/models/install_tracking_tag_on_store422_response_details_spec.rb
@@ -11670,6 +11839,8 @@ spec/models/like_inbox_comment200_response_spec.rb
 spec/models/like_inbox_comment_request_spec.rb
 spec/models/like_post200_response_spec.rb
 spec/models/like_post_request_spec.rb
+spec/models/link_tracking_site_ad_account201_response_spec.rb
+spec/models/link_tracking_site_ad_account_request_spec.rb
 spec/models/link_whats_app_catalog_request_spec.rb
 spec/models/linked_in_ads_platform_data_carousel_cards_inner_spec.rb
 spec/models/linked_in_ads_platform_data_carousel_spec.rb
@@ -11791,6 +11962,8 @@ spec/models/list_ads_tik_tok_identities200_response_identities_inner_spec.rb
 spec/models/list_ads_tik_tok_identities200_response_spec.rb
 spec/models/list_advertisable_applications200_response_applications_inner_spec.rb
 spec/models/list_advertisable_applications200_response_spec.rb
+spec/models/list_ai_provider_keys200_response_providers_spec.rb
+spec/models/list_ai_provider_keys200_response_spec.rb
 spec/models/list_api_keys200_response_spec.rb
 spec/models/list_automation_actions200_response_spec.rb
 spec/models/list_automation_approvals200_response_spec.rb
@@ -12081,6 +12254,8 @@ spec/models/list_sms_sender_ids200_response_spec.rb
 spec/models/list_snapchat_profiles200_response_public_profiles_inner_spec.rb
 spec/models/list_snapchat_profiles200_response_spec.rb
 spec/models/list_support_answers200_response_spec.rb
+spec/models/list_tag_manager_containers200_response_containers_inner_spec.rb
+spec/models/list_tag_manager_containers200_response_spec.rb
 spec/models/list_tik_tok_ad_pixels200_response_pixels_inner_event_details_inner_spec.rb
 spec/models/list_tik_tok_ad_pixels200_response_pixels_inner_spec.rb
 spec/models/list_tik_tok_ad_pixels200_response_spec.rb
@@ -12097,6 +12272,16 @@ spec/models/list_tik_tok_smart_plus_reviews200_response_review_error_spec.rb
 spec/models/list_tik_tok_smart_plus_reviews200_response_spec.rb
 spec/models/list_topups200_response_spec.rb
 spec/models/list_tracking_links200_response_spec.rb
+spec/models/list_tracking_site_ad_accounts200_response_ad_accounts_inner_destinations_inner_spec.rb
+spec/models/list_tracking_site_ad_accounts200_response_ad_accounts_inner_rules_inner_spec.rb
+spec/models/list_tracking_site_ad_accounts200_response_ad_accounts_inner_spec.rb
+spec/models/list_tracking_site_ad_accounts200_response_spec.rb
+spec/models/list_tracking_site_ad_clicks200_response_ad_clicks_inner_spec.rb
+spec/models/list_tracking_site_ad_clicks200_response_spec.rb
+spec/models/list_tracking_site_recent_hits200_response_hits_inner_spec.rb
+spec/models/list_tracking_site_recent_hits200_response_spec.rb
+spec/models/list_tracking_site_seen_events200_response_events_inner_spec.rb
+spec/models/list_tracking_site_seen_events200_response_spec.rb
 spec/models/list_tracking_sites200_response_pagination_spec.rb
 spec/models/list_tracking_sites200_response_spec.rb
 spec/models/list_tracking_tag_events200_response_spec.rb
@@ -12149,6 +12334,7 @@ spec/models/list_workflows200_response_workflows_inner_spec.rb
 spec/models/list_workspaces200_response_pagination_spec.rb
 spec/models/list_workspaces200_response_spec.rb
 spec/models/listed_account_spec.rb
+spec/models/log_histogram_bucket_spec.rb
 spec/models/lookup_sms_number200_response_spec.rb
 spec/models/managed_ad_account_spec.rb
 spec/models/managed_ad_account_state_spec.rb
@@ -12241,6 +12427,7 @@ spec/models/move_campaign_participant_request_spec.rb
 spec/models/move_whats_app_number_to_profile200_response_spec.rb
 spec/models/move_whats_app_number_to_profile_request_spec.rb
 spec/models/name_or_goal_spec.rb
+spec/models/not_supported_spec.rb
 spec/models/o_auth_app_setup_scope_areas_inner_spec.rb
 spec/models/o_auth_app_setup_spec.rb
 spec/models/o_auth_app_slack_events_spec.rb
@@ -12765,6 +12952,8 @@ spec/models/send_rcs_message200_response_spec.rb
 spec/models/send_rcs_message_request_spec.rb
 spec/models/send_sms200_response_spec.rb
 spec/models/send_sms_request_spec.rb
+spec/models/send_tracking_site_install_email200_response_spec.rb
+spec/models/send_tracking_site_install_email_request_spec.rb
 spec/models/send_typing_indicator_request_spec.rb
 spec/models/send_whats_app_conversion200_response_failures_inner_spec.rb
 spec/models/send_whats_app_conversion200_response_spec.rb
@@ -12776,6 +12965,8 @@ spec/models/send_whats_app_flow_message_request_spec.rb
 spec/models/sequence_automation_definition_limits_spec.rb
 spec/models/sequence_automation_definition_spec.rb
 spec/models/sequence_automation_definition_trigger_spec.rb
+spec/models/set_ai_provider_key200_response_spec.rb
+spec/models/set_ai_provider_key_request_spec.rb
 spec/models/set_business_agent_connector_credentials_request_one_of1_spec.rb
 spec/models/set_business_agent_connector_credentials_request_one_of2_spec.rb
 spec/models/set_business_agent_connector_credentials_request_one_of_spec.rb
@@ -12815,7 +13006,6 @@ spec/models/set_partnership_boost_access_request_spec.rb
 spec/models/set_post_comments_enabled_request_spec.rb
 spec/models/set_post_comments_enabled_response_spec.rb
 spec/models/set_reddit_post_flair_request_spec.rb
-spec/models/set_tag_new_ads200_response_spec.rb
 spec/models/set_tag_new_ads_request_spec.rb
 spec/models/set_telegram_commands_request_commands_inner_spec.rb
 spec/models/set_telegram_commands_request_spec.rb
@@ -12905,6 +13095,7 @@ spec/models/support_run_diagnosis_spec.rb
 spec/models/support_run_spec.rb
 spec/models/support_run_support_ticket_spec.rb
 spec/models/support_run_usage_spec.rb
+spec/models/supported_spec.rb
 spec/models/sync_external_posts200_response_spec.rb
 spec/models/sync_external_posts200_response_synced_spec.rb
 spec/models/sync_external_posts_request_spec.rb
@@ -13073,7 +13264,11 @@ spec/models/update_ad_tracking_tags200_response_spec.rb
 spec/models/update_ad_tracking_tags_request_creative_spec.rb
 spec/models/update_ad_tracking_tags_request_spec.rb
 spec/models/update_ad_tracking_tags_request_url_tags_inner_spec.rb
+spec/models/update_ai_provider_fallback200_response_spec.rb
+spec/models/update_ai_provider_fallback_request_spec.rb
 spec/models/update_auto_recharge_request_spec.rb
+spec/models/update_auto_upgrade200_response_spec.rb
+spec/models/update_auto_upgrade_request_spec.rb
 spec/models/update_automation_ad_account_controls_request_spec.rb
 spec/models/update_automation_controls_request_spec.rb
 spec/models/update_automation_request_spec.rb

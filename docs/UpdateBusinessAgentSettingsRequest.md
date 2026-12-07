@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **rollout** | [**SetTagNewAds200Response**](SetTagNewAds200Response.md) |  | [optional] |
+| **rollout** | [**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md) |  | [optional] |
 | **handoff** | [**UpdateBusinessAgentSettingsRequestHandoff**](UpdateBusinessAgentSettingsRequestHandoff.md) |  | [optional] |
 | **followup** | [**UpdateBusinessAgentSettingsRequestFollowup**](UpdateBusinessAgentSettingsRequestFollowup.md) |  | [optional] |
 | **ai_audience** | **String** |  | [optional] |

@@ -8,10 +8,13 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_analytics**](AnalyticsApi.md#get_analytics) | **GET** /v1/analytics | Get post analytics |
 | [**get_analytics_dashboard**](AnalyticsApi.md#get_analytics_dashboard) | **GET** /v1/analytics/dashboard | Get an analytics dashboard |
 | [**get_analytics_delta**](AnalyticsApi.md#get_analytics_delta) | **GET** /v1/analytics/delta | Analytics changed since a cursor |
+| [**get_analytics_share_card**](AnalyticsApi.md#get_analytics_share_card) | **GET** /v1/analytics/share-card | Get a period&#39;s shareable stats |
+| [**get_analytics_share_card_image**](AnalyticsApi.md#get_analytics_share_card_image) | **GET** /v1/analytics/share-card/image | Get a period&#39;s share card image |
 | [**get_best_time_to_post**](AnalyticsApi.md#get_best_time_to_post) | **GET** /v1/analytics/best-time | Get best times to post |
 | [**get_campaign_manager_floodlight_report**](AnalyticsApi.md#get_campaign_manager_floodlight_report) | **GET** /v1/analytics/campaignmanager360/reports/floodlight | Get a Campaign Manager 360 Floodlight report |
 | [**get_campaign_manager_standard_report**](AnalyticsApi.md#get_campaign_manager_standard_report) | **GET** /v1/analytics/campaignmanager360/reports/standard | Get a Campaign Manager 360 standard report |
 | [**get_content_decay**](AnalyticsApi.md#get_content_decay) | **GET** /v1/analytics/content-decay | Get content performance decay |
+| [**get_content_format_breakdown**](AnalyticsApi.md#get_content_format_breakdown) | **GET** /v1/analytics/format-breakdown | Get performance by content format |
 | [**get_daily_metrics**](AnalyticsApi.md#get_daily_metrics) | **GET** /v1/analytics/daily-metrics | Get daily aggregated metrics |
 | [**get_facebook_demographics**](AnalyticsApi.md#get_facebook_demographics) | **GET** /v1/analytics/facebook/demographics | Get Facebook Page demographics |
 | [**get_facebook_page_insights**](AnalyticsApi.md#get_facebook_page_insights) | **GET** /v1/analytics/facebook/page-insights | Get Facebook Page insights |
@@ -380,6 +383,180 @@ end
 - **Accept**: application/json
 
 
+## get_analytics_share_card
+
+> <AnalyticsShareCard> get_analytics_share_card(from_date, opts)
+
+Get a period's shareable stats
+
+The figures of a shareable summary card for one period: exposure (views, or impressions on platforms that report no views), followers, engagement rate, interactions, posts published and the top post by views.  With `accountId`, or when the scope holds a single account, the card is about that account (`subject.kind` `account`). Otherwise it covers the workspace (`subject.kind` `workspace`) and ranks up to 6 platforms by exposure.  `GET /v1/analytics/share-card/image` draws the same figures as a PNG. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AnalyticsApi.new
+from_date = Date.parse('2013-10-20') # Date | First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+opts = {
+  to_date: Date.parse('2013-10-20'), # Date | Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+  platform: 'platform_example', # String | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms.
+  profile_id: 'profile_id_example', # String | Filter by profile ID. Omit for all profiles.
+  account_id: 'account_id_example', # String | One account to make the card about. Omit for the whole scope.
+  source: 'all' # String | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms.
+}
+
+begin
+  # Get a period's shareable stats
+  result = api_instance.get_analytics_share_card(from_date, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_analytics_share_card: #{e}"
+end
+```
+
+#### Using the get_analytics_share_card_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<AnalyticsShareCard>, Integer, Hash)> get_analytics_share_card_with_http_info(from_date, opts)
+
+```ruby
+begin
+  # Get a period's shareable stats
+  data, status_code, headers = api_instance.get_analytics_share_card_with_http_info(from_date, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <AnalyticsShareCard>
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_analytics_share_card_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **from_date** | **Date** | First day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). The period covers at most 366 days. |  |
+| **to_date** | **Date** | Last day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). Defaults to today (UTC). | [optional] |
+| **platform** | **String** | Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional][default to &#39;all&#39;] |
+| **profile_id** | **String** | Filter by profile ID. Omit for all profiles. | [optional][default to &#39;all&#39;] |
+| **account_id** | **String** | One account to make the card about. Omit for the whole scope. | [optional] |
+| **source** | **String** | Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional][default to &#39;all&#39;] |
+
+### Return type
+
+[**AnalyticsShareCard**](AnalyticsShareCard.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_analytics_share_card_image
+
+> File get_analytics_share_card_image(from_date, opts)
+
+Get a period's share card image
+
+Draws the figures of `GET /v1/analytics/share-card` as a PNG to post or send: 1080x1080 (`square`), 1080x1350 (`portrait`) or 1080x1920 (`story`).  `hero`, `stats` and `topPost` pick what the card shows. Every one is optional, so a URL without them draws the default card. A stat with no value in the period (a 0) is left out, and `bestPlatform` is never the headline. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AnalyticsApi.new
+from_date = Date.parse('2013-10-20') # Date | First day of the period (`YYYY-MM-DD`, inclusive). The period covers at most 366 days.
+opts = {
+  to_date: Date.parse('2013-10-20'), # Date | Last day of the period (`YYYY-MM-DD`, inclusive). Defaults to today (UTC).
+  platform: 'platform_example', # String | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms.
+  profile_id: 'profile_id_example', # String | Filter by profile ID. Omit for all profiles.
+  account_id: 'account_id_example', # String | One account to make the card about. Omit for the whole scope.
+  source: 'all', # String | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms.
+  format: 'square', # String | The image size.
+  theme: 'coral', # String | 
+  hero: 'views', # String | The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value.
+  stats: 'stats_example', # String | Up to 4 stats under the headline, comma-separated, in the order drawn, from the `hero` values (e.g. `followersGained,engagementRate,posts,bestPlatform`). The headline is not repeated.
+  top_post: true, # Boolean | Whether to draw the top post. Defaults to true.
+  download: true # Boolean | With true, the response carries `Content-Disposition` attachment with a file name naming the period and format.
+}
+
+begin
+  # Get a period's share card image
+  result = api_instance.get_analytics_share_card_image(from_date, opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_analytics_share_card_image: #{e}"
+end
+```
+
+#### Using the get_analytics_share_card_image_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(File, Integer, Hash)> get_analytics_share_card_image_with_http_info(from_date, opts)
+
+```ruby
+begin
+  # Get a period's share card image
+  data, status_code, headers = api_instance.get_analytics_share_card_image_with_http_info(from_date, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => File
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_analytics_share_card_image_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **from_date** | **Date** | First day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). The period covers at most 366 days. |  |
+| **to_date** | **Date** | Last day of the period (&#x60;YYYY-MM-DD&#x60;, inclusive). Defaults to today (UTC). | [optional] |
+| **platform** | **String** | Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional][default to &#39;all&#39;] |
+| **profile_id** | **String** | Filter by profile ID. Omit for all profiles. | [optional][default to &#39;all&#39;] |
+| **account_id** | **String** | One account to make the card about. Omit for the whole scope. | [optional] |
+| **source** | **String** | Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional][default to &#39;all&#39;] |
+| **format** | **String** | The image size. | [optional][default to &#39;square&#39;] |
+| **theme** | **String** |  | [optional][default to &#39;coral&#39;] |
+| **hero** | **String** | The headline figure. Defaults to the first of views, likes, engagementRate, followers and posts with a value. | [optional] |
+| **stats** | **String** | Up to 4 stats under the headline, comma-separated, in the order drawn, from the &#x60;hero&#x60; values (e.g. &#x60;followersGained,engagementRate,posts,bestPlatform&#x60;). The headline is not repeated. | [optional] |
+| **top_post** | **Boolean** | Whether to draw the top post. Defaults to true. | [optional] |
+| **download** | **Boolean** | With true, the response carries &#x60;Content-Disposition&#x60; attachment with a file name naming the period and format. | [optional] |
+
+### Return type
+
+**File**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: image/png, application/json
+
+
 ## get_best_time_to_post
 
 > <GetBestTimeToPost200Response> get_best_time_to_post(opts)
@@ -677,6 +854,87 @@ end
 ### Return type
 
 [**GetContentDecay200Response**](GetContentDecay200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_content_format_breakdown
+
+> <GetContentFormatBreakdown200Response> get_content_format_breakdown(opts)
+
+Get performance by content format
+
+Compares content formats (image, video, carousel, text) over a date range: how many posts of each format were published and what they received. A GIF counts as `image` and a document as `text`. `formats` is sorted by `avgEngagementRate`, the best first, and lists only formats with posts in the range.  `postCount` counts every post in the range. The metric totals and engagement rates read the newest 4,000 posts of the range.  Defaults to the last 30 days. Accounts on Telegram are left out when `platform` is omitted. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AnalyticsApi.new
+opts = {
+  platform: 'platform_example', # String | Filter by platform (e.g. \"instagram\", \"tiktok\"). Omit for all platforms.
+  profile_id: 'profile_id_example', # String | Filter by profile ID. Omit for all profiles.
+  account_id: 'account_id_example', # String | Filter by account ID. Omit for all accounts.
+  source: 'all', # String | Filter by post origin. \"late\" for posts published via Zernio, \"external\" for posts imported from platforms.
+  from_date: Date.parse('2013-10-20'), # Date | Inclusive start day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago.
+  to_date: Date.parse('2013-10-20') # Date | Inclusive end day (`YYYY-MM-DD` or an ISO 8601 timestamp, read as its UTC day). Defaults to today.
+}
+
+begin
+  # Get performance by content format
+  result = api_instance.get_content_format_breakdown(opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_content_format_breakdown: #{e}"
+end
+```
+
+#### Using the get_content_format_breakdown_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetContentFormatBreakdown200Response>, Integer, Hash)> get_content_format_breakdown_with_http_info(opts)
+
+```ruby
+begin
+  # Get performance by content format
+  data, status_code, headers = api_instance.get_content_format_breakdown_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetContentFormatBreakdown200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AnalyticsApi->get_content_format_breakdown_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **platform** | **String** | Filter by platform (e.g. \&quot;instagram\&quot;, \&quot;tiktok\&quot;). Omit for all platforms. | [optional][default to &#39;all&#39;] |
+| **profile_id** | **String** | Filter by profile ID. Omit for all profiles. | [optional][default to &#39;all&#39;] |
+| **account_id** | **String** | Filter by account ID. Omit for all accounts. | [optional] |
+| **source** | **String** | Filter by post origin. \&quot;late\&quot; for posts published via Zernio, \&quot;external\&quot; for posts imported from platforms. | [optional][default to &#39;all&#39;] |
+| **from_date** | **Date** | Inclusive start day (&#x60;YYYY-MM-DD&#x60; or an ISO 8601 timestamp, read as its UTC day). Defaults to 30 days ago. | [optional] |
+| **to_date** | **Date** | Inclusive end day (&#x60;YYYY-MM-DD&#x60; or an ISO 8601 timestamp, read as its UTC day). Defaults to today. | [optional] |
+
+### Return type
+
+[**GetContentFormatBreakdown200Response**](GetContentFormatBreakdown200Response.md)
 
 ### Authorization
 

@@ -6,6 +6,9 @@ All URIs are relative to *https://zernio.com/api*
 | ------ | ------------ | ----------- |
 | [**create_webhook_settings**](WebhooksApi.md#create_webhook_settings) | **POST** /v1/webhooks/settings | Create webhook |
 | [**delete_webhook_settings**](WebhooksApi.md#delete_webhook_settings) | **DELETE** /v1/webhooks/settings | Delete webhook |
+| [**get_webhook_delivery_stats**](WebhooksApi.md#get_webhook_delivery_stats) | **GET** /v1/webhooks/logs/stats | Get delivery stats per webhook |
+| [**get_webhook_log_facets**](WebhooksApi.md#get_webhook_log_facets) | **GET** /v1/webhooks/logs/facets | Count webhook deliveries by status and event |
+| [**get_webhook_log_histogram**](WebhooksApi.md#get_webhook_log_histogram) | **GET** /v1/webhooks/logs/histogram | Count webhook deliveries over time |
 | [**get_webhook_logs**](WebhooksApi.md#get_webhook_logs) | **GET** /v1/webhooks/logs | List webhook delivery logs |
 | [**get_webhook_settings**](WebhooksApi.md#get_webhook_settings) | **GET** /v1/webhooks/settings | List webhooks |
 | [**redeliver_webhook_event**](WebhooksApi.md#redeliver_webhook_event) | **POST** /v1/webhooks/logs/redeliver | Redeliver a webhook event |
@@ -144,6 +147,229 @@ end
 ### Return type
 
 [**UpdateYoutubeDefaultPlaylist200Response**](UpdateYoutubeDefaultPlaylist200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_webhook_delivery_stats
+
+> <GetWebhookDeliveryStats200Response> get_webhook_delivery_stats(opts)
+
+Get delivery stats per webhook
+
+For each webhook subscription with deliveries in the last `days` days: how many deliveries were attempted, how many failed, and when the last one was. Use it to spot a subscription whose endpoint keeps failing.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are listed. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhooksApi.new
+opts = {
+  days: 56 # Integer | Number of days to look back
+}
+
+begin
+  # Get delivery stats per webhook
+  result = api_instance.get_webhook_delivery_stats(opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_delivery_stats: #{e}"
+end
+```
+
+#### Using the get_webhook_delivery_stats_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetWebhookDeliveryStats200Response>, Integer, Hash)> get_webhook_delivery_stats_with_http_info(opts)
+
+```ruby
+begin
+  # Get delivery stats per webhook
+  data, status_code, headers = api_instance.get_webhook_delivery_stats_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetWebhookDeliveryStats200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_delivery_stats_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **days** | **Integer** | Number of days to look back | [optional][default to 7] |
+
+### Return type
+
+[**GetWebhookDeliveryStats200Response**](GetWebhookDeliveryStats200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_webhook_log_facets
+
+> <GetWebhookLogFacets200Response> get_webhook_log_facets(opts)
+
+Count webhook deliveries by status and event
+
+Counts the recorded webhook deliveries of the last `days` days per delivery status and per event type, plus the average and 95th-percentile response time of your endpoints. Pass `webhookId` to count one subscription's deliveries.  The counts ignore the `status` and `event` filters of `GET /v1/webhooks/logs`, so they stay the same while you narrow the list with them.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are counted; a `webhookId` outside the workspace counts nothing. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhooksApi.new
+opts = {
+  webhook_id: 'webhook_id_example', # String | Filter by webhook configuration ID
+  days: 56 # Integer | Number of days to look back
+}
+
+begin
+  # Count webhook deliveries by status and event
+  result = api_instance.get_webhook_log_facets(opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_log_facets: #{e}"
+end
+```
+
+#### Using the get_webhook_log_facets_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetWebhookLogFacets200Response>, Integer, Hash)> get_webhook_log_facets_with_http_info(opts)
+
+```ruby
+begin
+  # Count webhook deliveries by status and event
+  data, status_code, headers = api_instance.get_webhook_log_facets_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetWebhookLogFacets200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_log_facets_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_id** | **String** | Filter by webhook configuration ID | [optional] |
+| **days** | **Integer** | Number of days to look back | [optional][default to 7] |
+
+### Return type
+
+[**GetWebhookLogFacets200Response**](GetWebhookLogFacets200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_webhook_log_histogram
+
+> <GetWebhookLogHistogram200Response> get_webhook_log_histogram(opts)
+
+Count webhook deliveries over time
+
+Recorded webhook deliveries of the last `days` days in time buckets of `bucketSeconds`, oldest first, with how many failed. Buckets with no deliveries are included with zero counts.  Only the account owner or a full-access team member (and their full-access API keys) can call this. A profile-scoped or handed-over API key, or any other team member, gets 403. In a workspace, only the workspace's webhooks are counted. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhooksApi.new
+opts = {
+  status: 'success', # String | Filter by delivery outcome
+  event: 'event_example', # String | Filter by event type (e.g. post.published)
+  webhook_id: 'webhook_id_example', # String | Filter by webhook configuration ID
+  days: 56, # Integer | Number of days to look back
+  bucket_seconds: 56 # Integer | Bucket width in seconds (60 to 86400; 3600 is hourly, 86400 daily)
+}
+
+begin
+  # Count webhook deliveries over time
+  result = api_instance.get_webhook_log_histogram(opts)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_log_histogram: #{e}"
+end
+```
+
+#### Using the get_webhook_log_histogram_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetWebhookLogHistogram200Response>, Integer, Hash)> get_webhook_log_histogram_with_http_info(opts)
+
+```ruby
+begin
+  # Count webhook deliveries over time
+  data, status_code, headers = api_instance.get_webhook_log_histogram_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetWebhookLogHistogram200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhooksApi->get_webhook_log_histogram_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **status** | **String** | Filter by delivery outcome | [optional] |
+| **event** | **String** | Filter by event type (e.g. post.published) | [optional] |
+| **webhook_id** | **String** | Filter by webhook configuration ID | [optional] |
+| **days** | **Integer** | Number of days to look back | [optional][default to 7] |
+| **bucket_seconds** | **Integer** | Bucket width in seconds (60 to 86400; 3600 is hourly, 86400 daily) | [optional][default to 3600] |
+
+### Return type
+
+[**GetWebhookLogHistogram200Response**](GetWebhookLogHistogram200Response.md)
 
 ### Authorization
 

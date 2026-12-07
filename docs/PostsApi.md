@@ -4,11 +4,13 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**bulk_delete_posts**](PostsApi.md#bulk_delete_posts) | **DELETE** /v1/posts/bulk-delete | Delete posts in bulk |
 | [**bulk_upload_posts**](PostsApi.md#bulk_upload_posts) | **POST** /v1/posts/bulk-upload | Bulk upload from CSV |
 | [**create_post**](PostsApi.md#create_post) | **POST** /v1/posts | Create post |
 | [**delete_post**](PostsApi.md#delete_post) | **DELETE** /v1/posts/{postId} | Delete post |
 | [**edit_post**](PostsApi.md#edit_post) | **POST** /v1/posts/{postId}/edit | Edit published post |
 | [**get_post**](PostsApi.md#get_post) | **GET** /v1/posts/{postId} | Get post |
+| [**hide_post**](PostsApi.md#hide_post) | **POST** /v1/posts/{postId}/hide | Hide post |
 | [**list_posts**](PostsApi.md#list_posts) | **GET** /v1/posts | List posts |
 | [**pin_post**](PostsApi.md#pin_post) | **POST** /v1/posts/{postId}/pin | Pin post |
 | [**retry_post**](PostsApi.md#retry_post) | **POST** /v1/posts/{postId}/retry | Retry failed post |
@@ -18,6 +20,75 @@ All URIs are relative to *https://zernio.com/api*
 | [**unpublish_post**](PostsApi.md#unpublish_post) | **POST** /v1/posts/{postId}/unpublish | Unpublish post |
 | [**update_post**](PostsApi.md#update_post) | **PUT** /v1/posts/{postId} | Update post |
 | [**update_post_metadata**](PostsApi.md#update_post_metadata) | **POST** /v1/posts/{postId}/update-metadata | Update post metadata |
+
+
+## bulk_delete_posts
+
+> <BulkDeletePosts200Response> bulk_delete_posts(bulk_delete_posts_request)
+
+Delete posts in bulk
+
+Deletes several posts in one call, chosen by ID or by filter.  - `postIds`: up to 100 post IDs. - `filters`: the same filters as `GET /v1/posts` (`status`, `platform`, `profileId`, `createdBy`, `dateFrom`, `dateTo`, `timezone`). Up to 500 matching posts are deleted per call; call again until the answer's counts are 0. Hidden posts are not matched.  When both are sent, `filters` wins.  Posts in any status other than `published` are deleted, with the same refunds and side effects as `DELETE /v1/posts/{postId}`. Published posts are not deleted: they are hidden from your post list (as `POST /v1/posts/{postId}/hide` does) and stay live on the platforms. Use `POST /v1/posts/{postId}/unpublish` to remove them from a platform.  The call is all or nothing on access: when any matched post is outside what the caller may delete, nothing is deleted and the answer is 400 with the IDs sorted into `unauthorizedPosts`, `publishedPosts` and `validPosts`. A profile-scoped API key must reach every account of every matched post. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::PostsApi.new
+bulk_delete_posts_request = Zernio::BulkDeletePostsRequest.new # BulkDeletePostsRequest | 
+
+begin
+  # Delete posts in bulk
+  result = api_instance.bulk_delete_posts(bulk_delete_posts_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling PostsApi->bulk_delete_posts: #{e}"
+end
+```
+
+#### Using the bulk_delete_posts_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<BulkDeletePosts200Response>, Integer, Hash)> bulk_delete_posts_with_http_info(bulk_delete_posts_request)
+
+```ruby
+begin
+  # Delete posts in bulk
+  data, status_code, headers = api_instance.bulk_delete_posts_with_http_info(bulk_delete_posts_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <BulkDeletePosts200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling PostsApi->bulk_delete_posts_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **bulk_delete_posts_request** | [**BulkDeletePostsRequest**](BulkDeletePostsRequest.md) |  |  |
+
+### Return type
+
+[**BulkDeletePosts200Response**](BulkDeletePosts200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## bulk_upload_posts
@@ -366,6 +437,75 @@ end
 ### Return type
 
 [**PostGetResponse**](PostGetResponse.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## hide_post
+
+> <HidePost200Response> hide_post(post_id)
+
+Hide post
+
+Hides a post from your Zernio post list and calendar. Works in any status, published included. Nothing changes on the platforms: a published post stays live. To remove it from a platform, use `POST /v1/posts/{postId}/unpublish`; to remove a post that is not published, use `DELETE /v1/posts/{postId}`.  `GET /v1/posts` leaves hidden posts out unless `includeHidden=true`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::PostsApi.new
+post_id = 'post_id_example' # String | 
+
+begin
+  # Hide post
+  result = api_instance.hide_post(post_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling PostsApi->hide_post: #{e}"
+end
+```
+
+#### Using the hide_post_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<HidePost200Response>, Integer, Hash)> hide_post_with_http_info(post_id)
+
+```ruby
+begin
+  # Hide post
+  data, status_code, headers = api_instance.hide_post_with_http_info(post_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <HidePost200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling PostsApi->hide_post_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **post_id** | **String** |  |  |
+
+### Return type
+
+[**HidePost200Response**](HidePost200Response.md)
 
 ### Authorization
 

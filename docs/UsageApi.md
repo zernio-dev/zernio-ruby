@@ -4,14 +4,150 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**get_ads_addon_access**](UsageApi.md#get_ads_addon_access) | **GET** /v1/user/ads-access | Check Ads add-on access |
+| [**get_analytics_addon_access**](UsageApi.md#get_analytics_addon_access) | **GET** /v1/user/analytics-access | Check Analytics add-on access |
 | [**get_billing**](UsageApi.md#get_billing) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status) |
 | [**get_billing_details**](UsageApi.md#get_billing_details) | **GET** /v1/billing/details | Get billing details |
 | [**get_calls_usage**](UsageApi.md#get_calls_usage) | **GET** /v1/usage/calls | Calling usage and cost |
+| [**get_inbox_addon_access**](UsageApi.md#get_inbox_addon_access) | **GET** /v1/user/inbox-access | Check Inbox add-on access |
 | [**get_sms_usage**](UsageApi.md#get_sms_usage) | **GET** /v1/usage/sms | SMS usage (volumes) |
 | [**get_usage**](UsageApi.md#get_usage) | **GET** /v1/usage | Usage snapshot (default) or billed-spend metering (with params) |
 | [**get_usage_stats**](UsageApi.md#get_usage_stats) | **GET** /v1/usage-stats | Get plan and usage snapshot (plan, limits, payment status) |
 | [**get_x_api_pricing**](UsageApi.md#get_x_api_pricing) | **GET** /v1/billing/x-pricing | Get X API pricing table |
+| [**update_auto_upgrade**](UsageApi.md#update_auto_upgrade) | **PATCH** /v1/user/auto-upgrade | Turn plan auto-upgrade on or off |
 | [**update_billing_details**](UsageApi.md#update_billing_details) | **PATCH** /v1/billing/details | Update billing details |
+
+
+## get_ads_addon_access
+
+> <GetAdsAddonAccess200Response> get_ads_addon_access
+
+Check Ads add-on access
+
+Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and what the ads add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::UsageApi.new
+
+begin
+  # Check Ads add-on access
+  result = api_instance.get_ads_addon_access
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_ads_addon_access: #{e}"
+end
+```
+
+#### Using the get_ads_addon_access_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetAdsAddonAccess200Response>, Integer, Hash)> get_ads_addon_access_with_http_info
+
+```ruby
+begin
+  # Check Ads add-on access
+  data, status_code, headers = api_instance.get_ads_addon_access_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetAdsAddonAccess200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_ads_addon_access_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetAdsAddonAccess200Response**](GetAdsAddonAccess200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_analytics_addon_access
+
+> <GetAnalyticsAddonAccess200Response> get_analytics_addon_access
+
+Check Analytics add-on access
+
+Whether the caller can use the Analytics endpoints, and what the analytics add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::UsageApi.new
+
+begin
+  # Check Analytics add-on access
+  result = api_instance.get_analytics_addon_access
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_analytics_addon_access: #{e}"
+end
+```
+
+#### Using the get_analytics_addon_access_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetAnalyticsAddonAccess200Response>, Integer, Hash)> get_analytics_addon_access_with_http_info
+
+```ruby
+begin
+  # Check Analytics add-on access
+  data, status_code, headers = api_instance.get_analytics_addon_access_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetAnalyticsAddonAccess200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_analytics_addon_access_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetAnalyticsAddonAccess200Response**](GetAnalyticsAddonAccess200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 
 ## get_billing
@@ -218,6 +354,72 @@ end
 ### Return type
 
 [**GetCallsUsage200Response**](GetCallsUsage200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_inbox_addon_access
+
+> <GetInboxAddonAccess200Response> get_inbox_addon_access
+
+Check Inbox add-on access
+
+Whether the caller can use the Inbox (comments, DMs and reviews), and what the inbox add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`). On current plans the Inbox is included; the add-on is needed only on legacy plans. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::UsageApi.new
+
+begin
+  # Check Inbox add-on access
+  result = api_instance.get_inbox_addon_access
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_inbox_addon_access: #{e}"
+end
+```
+
+#### Using the get_inbox_addon_access_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetInboxAddonAccess200Response>, Integer, Hash)> get_inbox_addon_access_with_http_info
+
+```ruby
+begin
+  # Check Inbox add-on access
+  data, status_code, headers = api_instance.get_inbox_addon_access_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetInboxAddonAccess200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_inbox_addon_access_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetInboxAddonAccess200Response**](GetInboxAddonAccess200Response.md)
 
 ### Authorization
 
@@ -535,6 +737,75 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## update_auto_upgrade
+
+> <UpdateAutoUpgrade200Response> update_auto_upgrade(update_auto_upgrade_request)
+
+Turn plan auto-upgrade on or off
+
+When on, a legacy paid plan moves to the next tier instead of refusing a post or account over its limit. Set on the account that pays: a billing admin changes the owner's setting.  Only the owner or a billing admin may call this, with a full-access API key: a restricted (`zrk_`) key gets 403. Not available on the Free or Unlimited plans or to AppSumo users (403 `feature_not_available`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::UsageApi.new
+update_auto_upgrade_request = Zernio::UpdateAutoUpgradeRequest.new({auto_upgrade_enabled: false}) # UpdateAutoUpgradeRequest | 
+
+begin
+  # Turn plan auto-upgrade on or off
+  result = api_instance.update_auto_upgrade(update_auto_upgrade_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->update_auto_upgrade: #{e}"
+end
+```
+
+#### Using the update_auto_upgrade_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateAutoUpgrade200Response>, Integer, Hash)> update_auto_upgrade_with_http_info(update_auto_upgrade_request)
+
+```ruby
+begin
+  # Turn plan auto-upgrade on or off
+  data, status_code, headers = api_instance.update_auto_upgrade_with_http_info(update_auto_upgrade_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateAutoUpgrade200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->update_auto_upgrade_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_auto_upgrade_request** | [**UpdateAutoUpgradeRequest**](UpdateAutoUpgradeRequest.md) |  |  |
+
+### Return type
+
+[**UpdateAutoUpgrade200Response**](UpdateAutoUpgrade200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

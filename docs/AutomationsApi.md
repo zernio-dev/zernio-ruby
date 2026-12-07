@@ -10,6 +10,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**backtest_automation_draft**](AutomationsApi.md#backtest_automation_draft) | **POST** /v1/automations/backtest | Backtest an unsaved automation |
 | [**create_automation**](AutomationsApi.md#create_automation) | **POST** /v1/automations | Create an automation |
 | [**create_automation_template**](AutomationsApi.md#create_automation_template) | **POST** /v1/automations/templates | Create an automation template |
+| [**delete_ai_provider_key**](AutomationsApi.md#delete_ai_provider_key) | **DELETE** /v1/me/ai-providers/{provider} | Remove an AI provider key |
 | [**delete_automation**](AutomationsApi.md#delete_automation) | **DELETE** /v1/automations/{automationId} | Delete an automation |
 | [**delete_automation_template**](AutomationsApi.md#delete_automation_template) | **DELETE** /v1/automations/templates/{templateId} | Delete an automation template |
 | [**get_automation**](AutomationsApi.md#get_automation) | **GET** /v1/automations/{automationId} | Get an automation |
@@ -24,6 +25,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**install_automation_template**](AutomationsApi.md#install_automation_template) | **POST** /v1/automations/templates/{templateId}/install | Install an automation template |
 | [**install_shared_automation_template**](AutomationsApi.md#install_shared_automation_template) | **POST** /v1/automations/templates/shared/{shareToken}/install | Install a shared automation template |
 | [**install_zernio_automation_template**](AutomationsApi.md#install_zernio_automation_template) | **POST** /v1/automations/templates/zernio/{templateId}/install | Install a Zernio automation template |
+| [**list_ai_provider_keys**](AutomationsApi.md#list_ai_provider_keys) | **GET** /v1/me/ai-providers | List AI provider keys |
 | [**list_automation_actions**](AutomationsApi.md#list_automation_actions) | **GET** /v1/automations/actions | List automation actions |
 | [**list_automation_approvals**](AutomationsApi.md#list_automation_approvals) | **GET** /v1/automations/{automationId}/approvals | List an automation&#39;s approval requests |
 | [**list_automation_checks**](AutomationsApi.md#list_automation_checks) | **GET** /v1/automations/{automationId}/checks | List an automation&#39;s checks |
@@ -34,8 +36,10 @@ All URIs are relative to *https://zernio.com/api*
 | [**preview_automation**](AutomationsApi.md#preview_automation) | **POST** /v1/automations/{automationId}/preview | Preview a saved automation |
 | [**preview_automation_draft**](AutomationsApi.md#preview_automation_draft) | **POST** /v1/automations/preview | Preview an unsaved automation |
 | [**reject_automation_approval**](AutomationsApi.md#reject_automation_approval) | **POST** /v1/automations/{automationId}/approvals/{approvalId}/reject | Reject an approval request |
+| [**set_ai_provider_key**](AutomationsApi.md#set_ai_provider_key) | **PUT** /v1/me/ai-providers/{provider} | Set an AI provider key |
 | [**take_over_automation**](AutomationsApi.md#take_over_automation) | **POST** /v1/automations/{automationId}/take-over | Take over an automation |
 | [**test_automation**](AutomationsApi.md#test_automation) | **POST** /v1/automations/{automationId}/test | Test an automation on a sample event |
+| [**update_ai_provider_fallback**](AutomationsApi.md#update_ai_provider_fallback) | **PATCH** /v1/me/ai-providers | Let members use the workspace&#39;s AI keys |
 | [**update_automation**](AutomationsApi.md#update_automation) | **PATCH** /v1/automations/{automationId} | Edit an automation |
 | [**update_automation_ad_account_controls**](AutomationsApi.md#update_automation_ad_account_controls) | **PATCH** /v1/automations/controls/ad-accounts | Update one ad account&#39;s controls |
 | [**update_automation_controls**](AutomationsApi.md#update_automation_controls) | **PATCH** /v1/automations/controls | Turn every ad automation off or on |
@@ -475,6 +479,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## delete_ai_provider_key
+
+> <DeleteAiProviderKey200Response> delete_ai_provider_key(provider)
+
+Remove an AI provider key
+
+Removes your key for one provider; AI steps go back to Zernio's. Succeeds when no key was set. In a workspace this removes the workspace's key, which only its owner or an admin may do.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AutomationsApi.new
+provider = 'anthropic' # String | 
+
+begin
+  # Remove an AI provider key
+  result = api_instance.delete_ai_provider_key(provider)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->delete_ai_provider_key: #{e}"
+end
+```
+
+#### Using the delete_ai_provider_key_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeleteAiProviderKey200Response>, Integer, Hash)> delete_ai_provider_key_with_http_info(provider)
+
+```ruby
+begin
+  # Remove an AI provider key
+  data, status_code, headers = api_instance.delete_ai_provider_key_with_http_info(provider)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeleteAiProviderKey200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->delete_ai_provider_key_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **provider** | **String** |  |  |
+
+### Return type
+
+[**DeleteAiProviderKey200Response**](DeleteAiProviderKey200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -1458,6 +1531,72 @@ end
 - **Accept**: application/json
 
 
+## list_ai_provider_keys
+
+> <ListAiProviderKeys200Response> list_ai_provider_keys
+
+List AI provider keys
+
+Which AI providers have a key of yours on file (bring your own key), used by the AI steps of automations and workflows. Keys are never returned, only whether each is set.  In a workspace the keys are the workspace's, and the answer also says whether members without a key of their own may use them (`workspaceFallback`) and whether the caller may change them (`canManage`). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AutomationsApi.new
+
+begin
+  # List AI provider keys
+  result = api_instance.list_ai_provider_keys
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->list_ai_provider_keys: #{e}"
+end
+```
+
+#### Using the list_ai_provider_keys_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListAiProviderKeys200Response>, Integer, Hash)> list_ai_provider_keys_with_http_info
+
+```ruby
+begin
+  # List AI provider keys
+  data, status_code, headers = api_instance.list_ai_provider_keys_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListAiProviderKeys200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->list_ai_provider_keys_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ListAiProviderKeys200Response**](ListAiProviderKeys200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_automation_actions
 
 > <ListAutomationActions200Response> list_automation_actions(opts)
@@ -2212,6 +2351,77 @@ end
 - **Accept**: application/json
 
 
+## set_ai_provider_key
+
+> <SetAiProviderKey200Response> set_ai_provider_key(provider, set_ai_provider_key_request)
+
+Set an AI provider key
+
+Stores your key for one provider, encrypted. AI steps of automations and workflows then run on it instead of Zernio's. Replaces any key already set. The key is checked only for its format, not against the provider, and is never returned.  In a workspace this sets the workspace's key, which only its owner or an admin may do. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AutomationsApi.new
+provider = 'anthropic' # String | 
+set_ai_provider_key_request = Zernio::SetAiProviderKeyRequest.new({api_key: 'api_key_example'}) # SetAiProviderKeyRequest | 
+
+begin
+  # Set an AI provider key
+  result = api_instance.set_ai_provider_key(provider, set_ai_provider_key_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->set_ai_provider_key: #{e}"
+end
+```
+
+#### Using the set_ai_provider_key_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SetAiProviderKey200Response>, Integer, Hash)> set_ai_provider_key_with_http_info(provider, set_ai_provider_key_request)
+
+```ruby
+begin
+  # Set an AI provider key
+  data, status_code, headers = api_instance.set_ai_provider_key_with_http_info(provider, set_ai_provider_key_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SetAiProviderKey200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->set_ai_provider_key_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **provider** | **String** |  |  |
+| **set_ai_provider_key_request** | [**SetAiProviderKeyRequest**](SetAiProviderKeyRequest.md) |  |  |
+
+### Return type
+
+[**SetAiProviderKey200Response**](SetAiProviderKey200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## take_over_automation
 
 > <TakeOverAutomation200Response> take_over_automation(automation_id)
@@ -2343,6 +2553,75 @@ end
 ### Return type
 
 [**TestAutomation200Response**](TestAutomation200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_ai_provider_fallback
+
+> <UpdateAiProviderFallback200Response> update_ai_provider_fallback(update_ai_provider_fallback_request)
+
+Let members use the workspace's AI keys
+
+Turns `workspaceFallback` on or off. Workspaces only (409 elsewhere); only the workspace owner or an admin may call it.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::AutomationsApi.new
+update_ai_provider_fallback_request = Zernio::UpdateAiProviderFallbackRequest.new({workspace_fallback: false}) # UpdateAiProviderFallbackRequest | 
+
+begin
+  # Let members use the workspace's AI keys
+  result = api_instance.update_ai_provider_fallback(update_ai_provider_fallback_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->update_ai_provider_fallback: #{e}"
+end
+```
+
+#### Using the update_ai_provider_fallback_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<UpdateAiProviderFallback200Response>, Integer, Hash)> update_ai_provider_fallback_with_http_info(update_ai_provider_fallback_request)
+
+```ruby
+begin
+  # Let members use the workspace's AI keys
+  data, status_code, headers = api_instance.update_ai_provider_fallback_with_http_info(update_ai_provider_fallback_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <UpdateAiProviderFallback200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling AutomationsApi->update_ai_provider_fallback_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_ai_provider_fallback_request** | [**UpdateAiProviderFallbackRequest**](UpdateAiProviderFallbackRequest.md) |  |  |
+
+### Return type
+
+[**UpdateAiProviderFallback200Response**](UpdateAiProviderFallback200Response.md)
 
 ### Authorization
 

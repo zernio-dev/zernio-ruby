@@ -856,7 +856,7 @@ end
 
 ## set_tag_new_ads
 
-> <SetTagNewAds200Response> set_tag_new_ads(set_tag_new_ads_request)
+> <GetCommentLinkTracking200Response> set_tag_new_ads(set_tag_new_ads_request)
 
 Turn Tag new ads on or off
 
@@ -889,7 +889,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<SetTagNewAds200Response>, Integer, Hash)> set_tag_new_ads_with_http_info(set_tag_new_ads_request)
+> <Array(<GetCommentLinkTracking200Response>, Integer, Hash)> set_tag_new_ads_with_http_info(set_tag_new_ads_request)
 
 ```ruby
 begin
@@ -897,7 +897,7 @@ begin
   data, status_code, headers = api_instance.set_tag_new_ads_with_http_info(set_tag_new_ads_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <SetTagNewAds200Response>
+  p data # => <GetCommentLinkTracking200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling AdCampaignResultsApi->set_tag_new_ads_with_http_info: #{e}"
 end
@@ -911,7 +911,7 @@ end
 
 ### Return type
 
-[**SetTagNewAds200Response**](SetTagNewAds200Response.md)
+[**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md)
 
 ### Authorization
 

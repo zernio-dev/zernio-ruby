@@ -7,9 +7,11 @@ All URIs are relative to *https://zernio.com/api*
 | [**create_comment_automation**](CommentAutomationsApi.md#create_comment_automation) | **POST** /v1/comment-automations | Create comment-to-DM automation |
 | [**delete_comment_automation**](CommentAutomationsApi.md#delete_comment_automation) | **DELETE** /v1/comment-automations/{automationId} | Delete automation |
 | [**get_comment_automation**](CommentAutomationsApi.md#get_comment_automation) | **GET** /v1/comment-automations/{automationId} | Get automation details |
+| [**get_comment_link_tracking**](CommentAutomationsApi.md#get_comment_link_tracking) | **GET** /v1/user/comment-link-tracking | Get comment-to-DM link tracking |
 | [**list_comment_automation_logs**](CommentAutomationsApi.md#list_comment_automation_logs) | **GET** /v1/comment-automations/{automationId}/logs | List automation logs |
 | [**list_comment_automations**](CommentAutomationsApi.md#list_comment_automations) | **GET** /v1/comment-automations | List comment-to-DM automations |
 | [**update_comment_automation**](CommentAutomationsApi.md#update_comment_automation) | **PATCH** /v1/comment-automations/{automationId} | Update automation settings |
+| [**update_comment_link_tracking**](CommentAutomationsApi.md#update_comment_link_tracking) | **PATCH** /v1/user/comment-link-tracking | Turn comment-to-DM link tracking on or off |
 
 
 ## create_comment_automation
@@ -208,6 +210,72 @@ end
 ### Return type
 
 [**GetCommentAutomation200Response**](GetCommentAutomation200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_comment_link_tracking
+
+> <GetCommentLinkTracking200Response> get_comment_link_tracking
+
+Get comment-to-DM link tracking
+
+Whether link buttons in comment automation DMs are sent through a tracked redirect so their clicks are counted. On unless turned off. In a workspace the setting is the workspace's.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::CommentAutomationsApi.new
+
+begin
+  # Get comment-to-DM link tracking
+  result = api_instance.get_comment_link_tracking
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling CommentAutomationsApi->get_comment_link_tracking: #{e}"
+end
+```
+
+#### Using the get_comment_link_tracking_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetCommentLinkTracking200Response>, Integer, Hash)> get_comment_link_tracking_with_http_info
+
+```ruby
+begin
+  # Get comment-to-DM link tracking
+  data, status_code, headers = api_instance.get_comment_link_tracking_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetCommentLinkTracking200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling CommentAutomationsApi->get_comment_link_tracking_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md)
 
 ### Authorization
 
@@ -429,6 +497,75 @@ end
 ### Return type
 
 [**UpdateCommentAutomation200Response**](UpdateCommentAutomation200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## update_comment_link_tracking
+
+> <GetCommentLinkTracking200Response> update_comment_link_tracking(get_comment_link_tracking200_response)
+
+Turn comment-to-DM link tracking on or off
+
+When off, link buttons in comment automation DMs are sent exactly as written and clicks are not counted. In a workspace this changes the workspace's setting, which only its owner or an admin may do.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::CommentAutomationsApi.new
+get_comment_link_tracking200_response = Zernio::GetCommentLinkTracking200Response.new({enabled: false}) # GetCommentLinkTracking200Response | 
+
+begin
+  # Turn comment-to-DM link tracking on or off
+  result = api_instance.update_comment_link_tracking(get_comment_link_tracking200_response)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling CommentAutomationsApi->update_comment_link_tracking: #{e}"
+end
+```
+
+#### Using the update_comment_link_tracking_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetCommentLinkTracking200Response>, Integer, Hash)> update_comment_link_tracking_with_http_info(get_comment_link_tracking200_response)
+
+```ruby
+begin
+  # Turn comment-to-DM link tracking on or off
+  data, status_code, headers = api_instance.update_comment_link_tracking_with_http_info(get_comment_link_tracking200_response)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetCommentLinkTracking200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling CommentAutomationsApi->update_comment_link_tracking_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **get_comment_link_tracking200_response** | [**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md) |  |  |
+
+### Return type
+
+[**GetCommentLinkTracking200Response**](GetCommentLinkTracking200Response.md)
 
 ### Authorization
 

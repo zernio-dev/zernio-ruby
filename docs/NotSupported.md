@@ -1,18 +1,18 @@
-# Zernio::SetTagNewAds200Response
+# Zernio::NotSupported
 
 ## Properties
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **enabled** | **Boolean** |  |  |
+| **supported** | **Boolean** | Always &#x60;false&#x60;. |  |
 
 ## Example
 
 ```ruby
 require 'zernio-sdk'
 
-instance = Zernio::SetTagNewAds200Response.new(
-  enabled: null
+instance = Zernio::NotSupported.new(
+  supported: null
 )
 ```
 

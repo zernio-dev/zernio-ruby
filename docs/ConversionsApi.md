@@ -7,6 +7,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**add_ad_conversion_associations**](ConversionsApi.md#add_ad_conversion_associations) | **POST** /v1/ads/conversions/destinations/{destinationId}/associations | Associate campaigns |
 | [**add_conversion_associations**](ConversionsApi.md#add_conversion_associations) | **POST** /v1/accounts/{accountId}/conversion-destinations/{destinationId}/associations | Associate campaigns |
 | [**adjust_conversions**](ConversionsApi.md#adjust_conversions) | **POST** /v1/ads/conversions/adjustments | Adjust uploaded conversions |
+| [**check_tracking_site_hostname**](ConversionsApi.md#check_tracking_site_hostname) | **POST** /v1/tracking-sites/{siteId}/hostname-check | Check a tracking site&#39;s custom subdomain now |
 | [**check_tracking_site_proxy**](ConversionsApi.md#check_tracking_site_proxy) | **POST** /v1/tracking-sites/{siteId}/proxy-check | Check a tracking site&#39;s own-domain path |
 | [**check_tracking_site_tag**](ConversionsApi.md#check_tracking_site_tag) | **POST** /v1/tracking-sites/{siteId}/tag-check | Check the tag on a tracking site&#39;s homepage |
 | [**create_ad_conversion_destination**](ConversionsApi.md#create_ad_conversion_destination) | **POST** /v1/ads/conversions/destinations | Create a conversion destination |
@@ -36,6 +37,9 @@ All URIs are relative to *https://zernio.com/api*
 | [**get_ltv_cohorts**](ConversionsApi.md#get_ltv_cohorts) | **GET** /v1/events/ltv | Get buyer cohorts by first purchase month and first channel |
 | [**get_survey_answers**](ConversionsApi.md#get_survey_answers) | **GET** /v1/events/survey | Get post-purchase survey answers |
 | [**get_tracking_site**](ConversionsApi.md#get_tracking_site) | **GET** /v1/tracking-sites/{siteId} | Get a tracking site |
+| [**get_tracking_site_dns_setup**](ConversionsApi.md#get_tracking_site_dns_setup) | **GET** /v1/tracking-sites/{siteId}/dns-setup | Get a one-click DNS setup link for a tracking site |
+| [**install_tracking_site_with_tag_manager**](ConversionsApi.md#install_tracking_site_with_tag_manager) | **POST** /v1/tracking-sites/{siteId}/tag-manager | Install a tracking site&#39;s tag through Google Tag Manager |
+| [**link_tracking_site_ad_account**](ConversionsApi.md#link_tracking_site_ad_account) | **POST** /v1/tracking-sites/ad-accounts/link | Send a profile&#39;s conversions to an ad account |
 | [**list_ad_conversion_associations**](ConversionsApi.md#list_ad_conversion_associations) | **GET** /v1/ads/conversions/destinations/{destinationId}/associations | List associated campaigns |
 | [**list_ad_conversion_destinations**](ConversionsApi.md#list_ad_conversion_destinations) | **GET** /v1/ads/conversions/destinations | List conversion destinations |
 | [**list_ad_conversion_goals**](ConversionsApi.md#list_ad_conversion_goals) | **GET** /v1/ads/conversions/goals | List account conversion goals |
@@ -48,15 +52,22 @@ All URIs are relative to *https://zernio.com/api*
 | [**list_event_names**](ConversionsApi.md#list_event_names) | **GET** /v1/events/names | List stored event names |
 | [**list_events**](ConversionsApi.md#list_events) | **GET** /v1/events | List stored events |
 | [**list_forwarding_rules**](ConversionsApi.md#list_forwarding_rules) | **GET** /v1/events/forwarding-rules | List forwarding rules |
+| [**list_tag_manager_containers**](ConversionsApi.md#list_tag_manager_containers) | **GET** /v1/tracking-sites/tag-manager-containers | List Google Tag Manager containers |
+| [**list_tracking_site_ad_accounts**](ConversionsApi.md#list_tracking_site_ad_accounts) | **GET** /v1/tracking-sites/ad-accounts | List a profile&#39;s ad accounts that can receive conversions |
+| [**list_tracking_site_ad_clicks**](ConversionsApi.md#list_tracking_site_ad_clicks) | **GET** /v1/tracking-sites/{siteId}/ad-clicks | List a tracking site&#39;s ad clicks by platform |
+| [**list_tracking_site_recent_hits**](ConversionsApi.md#list_tracking_site_recent_hits) | **GET** /v1/tracking-sites/{siteId}/recent-hits | List a tracking site&#39;s latest hits |
+| [**list_tracking_site_seen_events**](ConversionsApi.md#list_tracking_site_seen_events) | **GET** /v1/tracking-sites/{siteId}/seen-events | List unmapped events seen on a tracking site |
 | [**list_tracking_sites**](ConversionsApi.md#list_tracking_sites) | **GET** /v1/tracking-sites | List tracking sites |
 | [**remove_ad_conversion_associations**](ConversionsApi.md#remove_ad_conversion_associations) | **DELETE** /v1/ads/conversions/destinations/{destinationId}/associations | Remove associated campaigns |
 | [**remove_conversion_associations**](ConversionsApi.md#remove_conversion_associations) | **DELETE** /v1/accounts/{accountId}/conversion-destinations/{destinationId}/associations | Remove associated campaigns |
 | [**remove_custom_conversion_goal**](ConversionsApi.md#remove_custom_conversion_goal) | **DELETE** /v1/ads/conversions/custom-goals/{goalId} | Remove a custom conversion goal |
 | [**restate_event**](ConversionsApi.md#restate_event) | **PATCH** /v1/events/{eventId} | Change a stored event&#39;s value |
 | [**retract_event**](ConversionsApi.md#retract_event) | **DELETE** /v1/events/{eventId} | Retract a stored event |
+| [**retry_tracking_site_install**](ConversionsApi.md#retry_tracking_site_install) | **POST** /v1/tracking-sites/{siteId}/retry-install | Retry a tracking site&#39;s tag install |
 | [**rotate_tracking_site_key**](ConversionsApi.md#rotate_tracking_site_key) | **POST** /v1/tracking-sites/{siteId}/rotate-key | Rotate a tracking site&#39;s key |
 | [**send_conversions**](ConversionsApi.md#send_conversions) | **POST** /v1/ads/conversions | Send conversion events to one destination (legacy) |
 | [**send_events**](ConversionsApi.md#send_events) | **POST** /v1/events | Send events to every destination |
+| [**send_tracking_site_install_email**](ConversionsApi.md#send_tracking_site_install_email) | **POST** /v1/tracking-sites/{siteId}/install-email | Email a tracking site&#39;s install line |
 | [**test_custom_endpoint**](ConversionsApi.md#test_custom_endpoint) | **POST** /v1/accounts/{accountId}/custom-endpoint/test | Send a test event to a custom endpoint |
 | [**update_ad_conversion_destination**](ConversionsApi.md#update_ad_conversion_destination) | **PATCH** /v1/ads/conversions/destinations/{destinationId} | Update a conversion destination |
 | [**update_ad_conversion_goals**](ConversionsApi.md#update_ad_conversion_goals) | **PATCH** /v1/ads/conversions/goals | Update account conversion goals |
@@ -277,6 +288,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## check_tracking_site_hostname
+
+> <CreateTrackingSite201Response> check_tracking_site_hostname(site_id)
+
+Check a tracking site's custom subdomain now
+
+Runs the hourly check of the site's `customHostname` at once, so a DNS record just added shows without the wait. When the hostname is pending and its record is now in place, it becomes `active`. Otherwise the site is returned as it is.
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+
+begin
+  # Check a tracking site's custom subdomain now
+  result = api_instance.check_tracking_site_hostname(site_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->check_tracking_site_hostname: #{e}"
+end
+```
+
+#### Using the check_tracking_site_hostname_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateTrackingSite201Response>, Integer, Hash)> check_tracking_site_hostname_with_http_info(site_id)
+
+```ruby
+begin
+  # Check a tracking site's custom subdomain now
+  data, status_code, headers = api_instance.check_tracking_site_hostname_with_http_info(site_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateTrackingSite201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->check_tracking_site_hostname_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+
+### Return type
+
+[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -2368,6 +2448,215 @@ end
 - **Accept**: application/json
 
 
+## get_tracking_site_dns_setup
+
+> <GetTrackingSiteDnsSetup200Response> get_tracking_site_dns_setup(site_id)
+
+Get a one-click DNS setup link for a tracking site
+
+Where the site's owner approves the `customHostname` DNS record at their DNS provider in one click (Domain Connect), instead of adding it by hand.  `supported` is false when the site has no `customHostname`, the hostname is already `active`, or the DNS provider does not offer Domain Connect for Zernio's record. Then add the record shown on the site by hand. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+
+begin
+  # Get a one-click DNS setup link for a tracking site
+  result = api_instance.get_tracking_site_dns_setup(site_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->get_tracking_site_dns_setup: #{e}"
+end
+```
+
+#### Using the get_tracking_site_dns_setup_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetTrackingSiteDnsSetup200Response>, Integer, Hash)> get_tracking_site_dns_setup_with_http_info(site_id)
+
+```ruby
+begin
+  # Get a one-click DNS setup link for a tracking site
+  data, status_code, headers = api_instance.get_tracking_site_dns_setup_with_http_info(site_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetTrackingSiteDnsSetup200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->get_tracking_site_dns_setup_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+
+### Return type
+
+[**GetTrackingSiteDnsSetup200Response**](GetTrackingSiteDnsSetup200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## install_tracking_site_with_tag_manager
+
+> <CreateTrackingSite201Response> install_tracking_site_with_tag_manager(site_id, install_tracking_site_with_tag_manager_request)
+
+Install a tracking site's tag through Google Tag Manager
+
+Moves a site whose line is pasted by hand onto a Google Tag Manager container, which then publishes the site's tag. The site keeps its `siteKey`, its forwarding rules and its settings.  `storeAccountId` is a Google Tag Manager connection on the site's profile. List the containers it can edit with `GET /v1/tracking-sites/tag-manager-containers`. The install runs in the background: read the site's `checks` for its result, and call `POST /v1/tracking-sites/{siteId}/retry-install` if it failed. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+install_tracking_site_with_tag_manager_request = Zernio::InstallTrackingSiteWithTagManagerRequest.new({store_account_id: 'store_account_id_example', tag_manager_container: 'tag_manager_container_example'}) # InstallTrackingSiteWithTagManagerRequest | 
+
+begin
+  # Install a tracking site's tag through Google Tag Manager
+  result = api_instance.install_tracking_site_with_tag_manager(site_id, install_tracking_site_with_tag_manager_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->install_tracking_site_with_tag_manager: #{e}"
+end
+```
+
+#### Using the install_tracking_site_with_tag_manager_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateTrackingSite201Response>, Integer, Hash)> install_tracking_site_with_tag_manager_with_http_info(site_id, install_tracking_site_with_tag_manager_request)
+
+```ruby
+begin
+  # Install a tracking site's tag through Google Tag Manager
+  data, status_code, headers = api_instance.install_tracking_site_with_tag_manager_with_http_info(site_id, install_tracking_site_with_tag_manager_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateTrackingSite201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->install_tracking_site_with_tag_manager_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+| **install_tracking_site_with_tag_manager_request** | [**InstallTrackingSiteWithTagManagerRequest**](InstallTrackingSiteWithTagManagerRequest.md) |  |  |
+
+### Return type
+
+[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## link_tracking_site_ad_account
+
+> <LinkTrackingSiteAdAccount201Response> link_tracking_site_ad_account(link_tracking_site_ad_account_request)
+
+Send a profile's conversions to an ad account
+
+Creates a forwarding rule that sends the profile's conversions to one ad account: to `destinationId` when given, else its purchase destination, else a purchase destination Zernio creates for it (always created with `newDestination: true`).  Linking a destination already linked returns its rule with its filters set to the ones given. With `replaceRuleId` the new rule is written before that one is removed, so an account moving to another destination never stops receiving.  A new Meta rule that forwards the website also forwards its `PageView`s unless `webEventNames` says otherwise. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+link_tracking_site_ad_account_request = Zernio::LinkTrackingSiteAdAccountRequest.new({profile_id: 'profile_id_example', account_id: 'account_id_example', ad_account_id: 'ad_account_id_example'}) # LinkTrackingSiteAdAccountRequest | 
+
+begin
+  # Send a profile's conversions to an ad account
+  result = api_instance.link_tracking_site_ad_account(link_tracking_site_ad_account_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->link_tracking_site_ad_account: #{e}"
+end
+```
+
+#### Using the link_tracking_site_ad_account_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LinkTrackingSiteAdAccount201Response>, Integer, Hash)> link_tracking_site_ad_account_with_http_info(link_tracking_site_ad_account_request)
+
+```ruby
+begin
+  # Send a profile's conversions to an ad account
+  data, status_code, headers = api_instance.link_tracking_site_ad_account_with_http_info(link_tracking_site_ad_account_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LinkTrackingSiteAdAccount201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->link_tracking_site_ad_account_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **link_tracking_site_ad_account_request** | [**LinkTrackingSiteAdAccountRequest**](LinkTrackingSiteAdAccountRequest.md) |  |  |
+
+### Return type
+
+[**LinkTrackingSiteAdAccount201Response**](LinkTrackingSiteAdAccount201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## list_ad_conversion_associations
 
 > <ListAdConversionAssociations200Response> list_ad_conversion_associations(account_id, destination_id, ad_account_id)
@@ -3254,6 +3543,353 @@ end
 - **Accept**: application/json
 
 
+## list_tag_manager_containers
+
+> <ListTagManagerContainers200Response> list_tag_manager_containers(profile_id, account_id)
+
+List Google Tag Manager containers
+
+The web containers a Google Tag Manager connection on the profile can edit, to choose where a site's tag goes (`tagManagerContainer` on `POST /v1/tracking-sites` or `POST /v1/tracking-sites/{siteId}/tag-manager`).
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+profile_id = 'profile_id_example' # String | 
+account_id = 'account_id_example' # String | A Google Tag Manager account connected to the profile.
+
+begin
+  # List Google Tag Manager containers
+  result = api_instance.list_tag_manager_containers(profile_id, account_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tag_manager_containers: #{e}"
+end
+```
+
+#### Using the list_tag_manager_containers_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListTagManagerContainers200Response>, Integer, Hash)> list_tag_manager_containers_with_http_info(profile_id, account_id)
+
+```ruby
+begin
+  # List Google Tag Manager containers
+  data, status_code, headers = api_instance.list_tag_manager_containers_with_http_info(profile_id, account_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListTagManagerContainers200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tag_manager_containers_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **profile_id** | **String** |  |  |
+| **account_id** | **String** | A Google Tag Manager account connected to the profile. |  |
+
+### Return type
+
+[**ListTagManagerContainers200Response**](ListTagManagerContainers200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_tracking_site_ad_accounts
+
+> <ListTrackingSiteAdAccounts200Response> list_tracking_site_ad_accounts(profile_id)
+
+List a profile's ad accounts that can receive conversions
+
+Every ad account on the profile's connected ad platforms that can receive conversions, with the destinations (pixels, conversion actions, event sets) it can send to and the forwarding rules that already link it.  Link one with `POST /v1/tracking-sites/ad-accounts/link`. An account whose destinations could not be read carries `error`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+profile_id = 'profile_id_example' # String | 
+
+begin
+  # List a profile's ad accounts that can receive conversions
+  result = api_instance.list_tracking_site_ad_accounts(profile_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_ad_accounts: #{e}"
+end
+```
+
+#### Using the list_tracking_site_ad_accounts_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListTrackingSiteAdAccounts200Response>, Integer, Hash)> list_tracking_site_ad_accounts_with_http_info(profile_id)
+
+```ruby
+begin
+  # List a profile's ad accounts that can receive conversions
+  data, status_code, headers = api_instance.list_tracking_site_ad_accounts_with_http_info(profile_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListTrackingSiteAdAccounts200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_ad_accounts_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **profile_id** | **String** |  |  |
+
+### Return type
+
+[**ListTrackingSiteAdAccounts200Response**](ListTrackingSiteAdAccounts200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_tracking_site_ad_clicks
+
+> <ListTrackingSiteAdClicks200Response> list_tracking_site_ad_clicks(site_id)
+
+List a tracking site's ad clicks by platform
+
+Landings on the site from ad clicks in the last 7 days, by the platform the click id names (an ad platform such as `google` or `meta`, or an affiliate network such as `impact`), most first.  A landing whose URL carries click ids of two platforms counts for both. The call scans the week's page views: read it when you show a site, not in a poll. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+
+begin
+  # List a tracking site's ad clicks by platform
+  result = api_instance.list_tracking_site_ad_clicks(site_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_ad_clicks: #{e}"
+end
+```
+
+#### Using the list_tracking_site_ad_clicks_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListTrackingSiteAdClicks200Response>, Integer, Hash)> list_tracking_site_ad_clicks_with_http_info(site_id)
+
+```ruby
+begin
+  # List a tracking site's ad clicks by platform
+  data, status_code, headers = api_instance.list_tracking_site_ad_clicks_with_http_info(site_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListTrackingSiteAdClicks200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_ad_clicks_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+
+### Return type
+
+[**ListTrackingSiteAdClicks200Response**](ListTrackingSiteAdClicks200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_tracking_site_recent_hits
+
+> <ListTrackingSiteRecentHits200Response> list_tracking_site_recent_hits(site_id)
+
+List a tracking site's latest hits
+
+The latest 50 hits the site sent in the last 30 minutes, newest first: a live view to confirm the tag works and which events and pixels fire.  It never returns the visitor, the URL's query, the IP address or the user agent. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+
+begin
+  # List a tracking site's latest hits
+  result = api_instance.list_tracking_site_recent_hits(site_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_recent_hits: #{e}"
+end
+```
+
+#### Using the list_tracking_site_recent_hits_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListTrackingSiteRecentHits200Response>, Integer, Hash)> list_tracking_site_recent_hits_with_http_info(site_id)
+
+```ruby
+begin
+  # List a tracking site's latest hits
+  data, status_code, headers = api_instance.list_tracking_site_recent_hits_with_http_info(site_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListTrackingSiteRecentHits200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_recent_hits_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+
+### Return type
+
+[**ListTrackingSiteRecentHits200Response**](ListTrackingSiteRecentHits200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## list_tracking_site_seen_events
+
+> <ListTrackingSiteSeenEvents200Response> list_tracking_site_seen_events(site_id)
+
+List unmapped events seen on a tracking site
+
+Event names the site sent in the last 7 days that are not mapped to a conversion, such as dataLayer events a Tag Manager setup pushes: up to 100, most hits first, bots left out. Names already in the site's `customEvents` are left out.  Add one to `customEvents` with `PATCH /v1/tracking-sites/{siteId}` to record it, and with `conversion: true` to forward it. Only hits after that change count. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+
+begin
+  # List unmapped events seen on a tracking site
+  result = api_instance.list_tracking_site_seen_events(site_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_seen_events: #{e}"
+end
+```
+
+#### Using the list_tracking_site_seen_events_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ListTrackingSiteSeenEvents200Response>, Integer, Hash)> list_tracking_site_seen_events_with_http_info(site_id)
+
+```ruby
+begin
+  # List unmapped events seen on a tracking site
+  data, status_code, headers = api_instance.list_tracking_site_seen_events_with_http_info(site_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ListTrackingSiteSeenEvents200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->list_tracking_site_seen_events_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+
+### Return type
+
+[**ListTrackingSiteSeenEvents200Response**](ListTrackingSiteSeenEvents200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## list_tracking_sites
 
 > <ListTrackingSites200Response> list_tracking_sites(opts)
@@ -3700,6 +4336,75 @@ end
 - **Accept**: application/json
 
 
+## retry_tracking_site_install
+
+> <CreateTrackingSite201Response> retry_tracking_site_install(site_id)
+
+Retry a tracking site's tag install
+
+Runs again the install of a store's or a Google Tag Manager container's tag when it failed, or when it has been pending for over 10 minutes without a result. A site whose install is fine or still running is returned as it is, so a repeated call is safe.  Sites whose line is pasted by hand have no install to retry (409). 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+
+begin
+  # Retry a tracking site's tag install
+  result = api_instance.retry_tracking_site_install(site_id)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->retry_tracking_site_install: #{e}"
+end
+```
+
+#### Using the retry_tracking_site_install_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateTrackingSite201Response>, Integer, Hash)> retry_tracking_site_install_with_http_info(site_id)
+
+```ruby
+begin
+  # Retry a tracking site's tag install
+  data, status_code, headers = api_instance.retry_tracking_site_install_with_http_info(site_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateTrackingSite201Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->retry_tracking_site_install_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+
+### Return type
+
+[**CreateTrackingSite201Response**](CreateTrackingSite201Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## rotate_tracking_site_key
 
 > <CreateTrackingSite201Response> rotate_tracking_site_key(site_id, idempotency_key)
@@ -3902,6 +4607,77 @@ end
 ### Return type
 
 [**SendEvents200Response**](SendEvents200Response.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## send_tracking_site_install_email
+
+> <SendTrackingSiteInstallEmail200Response> send_tracking_site_install_email(site_id, send_tracking_site_install_email_request)
+
+Email a tracking site's install line
+
+Emails the site's snippet, the domain it goes on and a link to the install guide to whoever edits the website, such as a developer or agency.  At most 5 emails per site per hour and 20 per team per day. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::ConversionsApi.new
+site_id = 'site_id_example' # String | 
+send_tracking_site_install_email_request = Zernio::SendTrackingSiteInstallEmailRequest.new({to: 'to_example'}) # SendTrackingSiteInstallEmailRequest | 
+
+begin
+  # Email a tracking site's install line
+  result = api_instance.send_tracking_site_install_email(site_id, send_tracking_site_install_email_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->send_tracking_site_install_email: #{e}"
+end
+```
+
+#### Using the send_tracking_site_install_email_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SendTrackingSiteInstallEmail200Response>, Integer, Hash)> send_tracking_site_install_email_with_http_info(site_id, send_tracking_site_install_email_request)
+
+```ruby
+begin
+  # Email a tracking site's install line
+  data, status_code, headers = api_instance.send_tracking_site_install_email_with_http_info(site_id, send_tracking_site_install_email_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SendTrackingSiteInstallEmail200Response>
+rescue Zernio::ApiError => e
+  puts "Error when calling ConversionsApi->send_tracking_site_install_email_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **site_id** | **String** |  |  |
+| **send_tracking_site_install_email_request** | [**SendTrackingSiteInstallEmailRequest**](SendTrackingSiteInstallEmailRequest.md) |  |  |
+
+### Return type
+
+[**SendTrackingSiteInstallEmail200Response**](SendTrackingSiteInstallEmail200Response.md)
 
 ### Authorization
 
