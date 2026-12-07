@@ -1872,6 +1872,30 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/extension-assets",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/extension-assets",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/extension-assets",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/extension-assets/{assetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-accounts/{adAccountId}/ads/validations",
     "idempotencyRequired": false,
