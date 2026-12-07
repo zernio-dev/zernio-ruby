@@ -28,3 +28,9 @@ jobs:
 
       - name: Run tests
         run: bundle exec rake spec
+
+      - name: Run v2 tests
+        run: bundle exec rspec spec/v2 --format documentation
+
+      - name: Check gem builds
+        run: gem build zernio-sdk.gemspec

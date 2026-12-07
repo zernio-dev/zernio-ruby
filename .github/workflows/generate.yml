@@ -71,7 +71,8 @@ jobs:
           rm -rf lib/zernio-sdk lib/zernio-sdk.rb zernio-sdk.gemspec
           rm -rf lib/late-sdk lib/late-sdk.rb late-sdk.gemspec late.gemspec
           rm -rf lib/late lib/late.rb
-          rm -rf docs spec
+          rm -rf docs
+          if [ -d spec ]; then find spec -mindepth 1 -maxdepth 1 ! -name v2 -exec rm -rf {} +; fi
 
       - name: Generate SDK
         run: |
@@ -92,6 +93,12 @@ jobs:
             echo '' >> lib/zernio-sdk.rb
             echo '# Late alias for backwards compatibility with the pre-rebrand gem' >> lib/zernio-sdk.rb
             echo 'Late = Zernio unless defined?(Late)' >> lib/zernio-sdk.rb
+          fi
+
+      - name: Load ZernioV2 from zernio-sdk.rb
+        run: |
+          if ! grep -q "^require 'zernio/v2'" lib/zernio-sdk.rb; then
+            printf "\nrequire 'zernio/v2'\n" >> lib/zernio-sdk.rb
           fi
 
       - name: Create late-sdk.rb legacy entry point
@@ -121,9 +128,38 @@ jobs:
 
           The legacy \`late-sdk\` gem is still published for backwards compatibility and exposes the same API (\`Late = Zernio\`).''')
           content = re.sub(r'## Installation.*?(?=\n## )', install_section + '\n\n', content, flags=re.DOTALL)
+          with open('scripts/readme-v2.md', 'r') as f:
+              v2_section = f.read()
+          marker = '## Documentation for API Endpoints'
+          if v2_section not in content:
+              content = content.replace(marker, v2_section + marker, 1)
           with open('README.md', 'w') as f:
               f.write(content)
           "
+
+      - name: Fetch v2 SDK spec
+        id: v2spec
+        env:
+          V2_SPEC_URL: ${{ github.event.client_payload.sdkV2Url || 'https://zernio.com/openapi-v2.sdk.json' }}
+        run: |
+          if curl -fsS --retry 5 --retry-delay 2 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/openapi-v2.sdk.json" "$V2_SPEC_URL" \
+            && jq -e '.openapi and .paths' "$RUNNER_TEMP/openapi-v2.sdk.json" > /dev/null; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Could not fetch the v2 SDK spec from $V2_SPEC_URL; keeping the committed ZernioV2 client."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download openapi-generator 7.23.0 for v2
+        if: steps.v2spec.outputs.available == 'true'
+        run: |
+          curl -fsSL --retry 6 --retry-delay 10 --retry-all-errors --retry-max-time 600 --max-time 180 \
+            -o "$RUNNER_TEMP/openapi-generator-cli-7.23.0.jar" \
+            "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.23.0/openapi-generator-cli-7.23.0.jar"
+
+      - name: Generate SDK v2
+        if: steps.v2spec.outputs.available == 'true'
+        run: scripts/generate-v2.sh "$RUNNER_TEMP/openapi-v2.sdk.json" "$RUNNER_TEMP/openapi-generator-cli-7.23.0.jar"
 
       - name: Install dependencies
         run: bundle install
@@ -138,18 +174,7 @@ jobs:
           gem build zernio-sdk.gemspec
           rm -f zernio-sdk-*.gem
 
-      - name: Check for changes
-        id: changes
-        run: |
-          git add -A
-          if git diff --staged --quiet; then
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-          else
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-          fi
-
       - name: Get next version
-        if: steps.changes.outputs.has_changes == 'true'
         id: version
         run: |
           # Base = max(highest tag, highest published gem). git describe alone
@@ -162,13 +187,31 @@ jobs:
           LATE_PUBLISHED=$(curl -sf --retry 3 https://rubygems.org/api/v1/gems/late-sdk.json | jq -r '.version' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' || echo "0.0.0")
           BASE=$(printf '%s\n' "${TAG_VERSION:-0.0.0}" "$ZERNIO_PUBLISHED" "$LATE_PUBLISHED" | sort -V | tail -1)
           GEM_VERSION=$(echo "$BASE" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          FLOOR=$(tr -d '[:space:]' < .github/release-version-floor 2>/dev/null || true)
+          FLOOR_PENDING=false
+          if echo "$FLOOR" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' && [ "$FLOOR" != "$BASE" ] \
+            && [ "$(printf '%s\n' "$BASE" "$FLOOR" | sort -V | tail -1)" = "$FLOOR" ]; then
+            GEM_VERSION="$FLOOR"
+            FLOOR_PENDING=true
+          fi
+          echo "floor_pending=$FLOOR_PENDING" >> $GITHUB_OUTPUT
           echo "new_version=v$GEM_VERSION" >> $GITHUB_OUTPUT
           echo "gem_version=$GEM_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Check for changes
+        id: changes
+        run: |
+          git add -A
+          if git diff --staged --quiet && [ "${{ steps.version.outputs.floor_pending }}" != "true" ]; then
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
 
       - name: Update gem version
         if: steps.changes.outputs.has_changes == 'true'
         run: |
-          sed -i "s/VERSION = '.*'/VERSION = '${{ steps.version.outputs.gem_version }}'/" lib/zernio-sdk/version.rb
+          sed -i "s/VERSION = '.*'/VERSION = '${{ steps.version.outputs.gem_version }}'/" lib/zernio-sdk/version.rb lib/zernio_v2/version.rb
 
       - name: Commit and push
         if: steps.changes.outputs.has_changes == 'true'

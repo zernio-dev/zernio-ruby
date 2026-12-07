@@ -4694,3 +4694,5 @@ end
 
 # Late alias for backwards compatibility with the pre-rebrand gem
 Late = Zernio unless defined?(Late)
+
+require 'zernio/v2'
