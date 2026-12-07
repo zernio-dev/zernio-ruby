@@ -5910,6 +5910,12 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/tracking/agentic-orders",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/tracking/forwarding-rules",
     "idempotencyRequired": false,
