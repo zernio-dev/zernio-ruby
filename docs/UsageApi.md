@@ -5,11 +5,13 @@ All URIs are relative to *https://zernio.com/api*
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
 | [**get_billing**](UsageApi.md#get_billing) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status) |
+| [**get_billing_details**](UsageApi.md#get_billing_details) | **GET** /v1/billing/details | Get billing details |
 | [**get_calls_usage**](UsageApi.md#get_calls_usage) | **GET** /v1/usage/calls | Calling usage and cost |
 | [**get_sms_usage**](UsageApi.md#get_sms_usage) | **GET** /v1/usage/sms | SMS usage (volumes) |
 | [**get_usage**](UsageApi.md#get_usage) | **GET** /v1/usage | Usage snapshot (default) or billed-spend metering (with params) |
 | [**get_usage_stats**](UsageApi.md#get_usage_stats) | **GET** /v1/usage-stats | Get plan and usage snapshot (plan, limits, payment status) |
 | [**get_x_api_pricing**](UsageApi.md#get_x_api_pricing) | **GET** /v1/billing/x-pricing | Get X API pricing table |
+| [**update_billing_details**](UsageApi.md#update_billing_details) | **PATCH** /v1/billing/details | Update billing details |
 
 
 ## get_billing
@@ -67,6 +69,72 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**BillingSnapshot**](BillingSnapshot.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_billing_details
+
+> <BillingDetails> get_billing_details
+
+Get billing details
+
+The name, address and tax ids your invoices are issued to: the billing owner's details, as Billing > Billing details shows them. Top-ups over EUR 400 need a name and street address here (`billing_address_required` on `POST /v1/balance/top-ups`).  - 400: billing has no customer yet (add a payment method first). - 403: a profile-scoped key or a connect token, or a role in the workspace that cannot see its billing. - 409 `plan_managed_manually`: the plan is managed by the Zernio team; contact support.  Needs a full-access key or a signed-in session. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::UsageApi.new
+
+begin
+  # Get billing details
+  result = api_instance.get_billing_details
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_billing_details: #{e}"
+end
+```
+
+#### Using the get_billing_details_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<BillingDetails>, Integer, Hash)> get_billing_details_with_http_info
+
+```ruby
+begin
+  # Get billing details
+  data, status_code, headers = api_instance.get_billing_details_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <BillingDetails>
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->get_billing_details_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**BillingDetails**](BillingDetails.md)
 
 ### Authorization
 
@@ -467,5 +535,74 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## update_billing_details
+
+> <BillingDetails> update_billing_details(update_billing_details_request)
+
+Update billing details
+
+Sets the name, address and tax id your invoices are issued to. Omitted fields keep their value; send at least one. Answers the details as saved.  An address is checked with Stripe Tax when it is saved, so one that gives no tax location is refused here instead of on a later invoice.  An address with only `country` (and `postal_code`) clears the street fields. A valid address also lifts a suspension that was only for an invalid billing address.  `taxId` replaces the tax id on file (one at a time); `null` removes it. An EU VAT number is then checked with VIES by Stripe (`verification` on `GET /v1/billing/details`); one VIES confirms makes top-ups reverse charged.  - 400 `invalid_billing_address`: the address gives no tax location. Check the postal code, state and country. Nothing was changed. - 400 `invalid_tax_id`: the tax id is not valid for its type. The address and name, when sent, are already saved. - 400: an empty body, a field out of range or an unsupported `taxId.type`; or billing has no customer yet. - 403: a profile-scoped key, a connect token, or a role that cannot manage the workspace's billing. - 409 `plan_managed_manually`: the plan is managed by the Zernio team; contact support.  Needs an owner, admin or billing admin, signed in or through a full-access key they created. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::UsageApi.new
+update_billing_details_request = Zernio::UpdateBillingDetailsRequest.new # UpdateBillingDetailsRequest | 
+
+begin
+  # Update billing details
+  result = api_instance.update_billing_details(update_billing_details_request)
+  p result
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->update_billing_details: #{e}"
+end
+```
+
+#### Using the update_billing_details_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<BillingDetails>, Integer, Hash)> update_billing_details_with_http_info(update_billing_details_request)
+
+```ruby
+begin
+  # Update billing details
+  data, status_code, headers = api_instance.update_billing_details_with_http_info(update_billing_details_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <BillingDetails>
+rescue Zernio::ApiError => e
+  puts "Error when calling UsageApi->update_billing_details_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **update_billing_details_request** | [**UpdateBillingDetailsRequest**](UpdateBillingDetailsRequest.md) |  |  |
+
+### Return type
+
+[**BillingDetails**](BillingDetails.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
