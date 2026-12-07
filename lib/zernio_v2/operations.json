@@ -1752,6 +1752,12 @@
     "cursor": null
   },
   {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/monthly-cap",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ad-accounts/{adAccountId}/high-demand-periods",
     "idempotencyRequired": false,
@@ -5127,6 +5133,12 @@
     "method": "POST",
     "path": "/balance/top-ups",
     "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/balance/hosted-top-ups",
+    "idempotencyRequired": false,
     "cursor": null
   },
   {
