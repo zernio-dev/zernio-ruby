@@ -1,7 +1,7 @@
 module ZernioV2
   module Pagination
     def self.items(&fetch_page)
-      Enumerator.new do |yielder|
+      ::Enumerator.new do |yielder|
         cursor = nil
         loop do
           page = fetch_page.call(cursor)

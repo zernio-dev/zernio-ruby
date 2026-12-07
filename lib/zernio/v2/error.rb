@@ -1,5 +1,5 @@
 module ZernioV2
-  class ZernioV2Error < StandardError
+  class ZernioV2Error < ::StandardError
     attr_reader :status, :code, :type, :param, :issues, :accepted, :details, :request_id, :doc_url, :response_body
 
     def initialize(fields)
@@ -31,9 +31,9 @@ module ZernioV2
 
     def self.from_response(status:, headers:, body:)
       parsed = parse_json(body)
-      raw_error = parsed['error'] if parsed.is_a?(Hash)
+      raw_error = parsed['error'] if parsed.is_a?(::Hash)
       request_id = header_value(headers, 'x-request-id')
-      return unrecognised_response(status: status, raw_error: raw_error, request_id: request_id, body: body) unless raw_error.is_a?(Hash) && raw_error['code'].is_a?(String)
+      return unrecognised_response(status: status, raw_error: raw_error, request_id: request_id, body: body) unless raw_error.is_a?(::Hash) && raw_error['code'].is_a?(::String)
 
       new(
         status: status,
@@ -56,7 +56,7 @@ module ZernioV2
         status: status,
         code: "http_#{status}",
         type: 'api_error',
-        message: raw_error.is_a?(String) ? raw_error : "HTTP #{status}",
+        message: raw_error.is_a?(::String) ? raw_error : "HTTP #{status}",
         retryable: false,
         request_id: request_id,
         response_body: body
@@ -75,10 +75,10 @@ module ZernioV2
     end
 
     def self.parse_json(body)
-      return body if body.is_a?(Hash)
+      return body if body.is_a?(::Hash)
 
-      JSON.parse(body.to_s)
-    rescue JSON::ParserError
+      ::JSON.parse(body.to_s)
+    rescue ::JSON::ParserError
       nil
     end
 

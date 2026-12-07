@@ -16,7 +16,7 @@ module ZernioV2
       return headers unless operation&.idempotency_required
       return headers if headers.keys.any? { |key| key.to_s.casecmp?(IDEMPOTENCY_HEADER) }
 
-      headers.merge(IDEMPOTENCY_HEADER => SecureRandom.uuid)
+      headers.merge(IDEMPOTENCY_HEADER => ::SecureRandom.uuid)
     end
 
     def replay_safe?(http_method:, operation:)

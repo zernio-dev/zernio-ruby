@@ -40,7 +40,7 @@ module ZernioV2
     private
 
     def configuration_for(api_key:, base_url:, timeout:)
-      uri = URI(base_url)
+      uri = ::URI.parse(base_url)
       Configuration.new.tap do |config|
         config.scheme = uri.scheme
         config.host = uri.port == uri.default_port ? uri.host : "#{uri.host}:#{uri.port}"
