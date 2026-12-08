@@ -5515,6 +5515,12 @@
   },
   {
     "method": "GET",
+    "path": "/webhook-deliveries",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/webhooks/{webhookId}/deliveries",
     "idempotencyRequired": false,
     "cursor": "query"
