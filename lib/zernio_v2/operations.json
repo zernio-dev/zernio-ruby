@@ -2371,6 +2371,18 @@
   },
   {
     "method": "GET",
+    "path": "/ad-sets/{adSetId}/audiences",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-sets/{adSetId}/audiences",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ads/{adId}",
     "idempotencyRequired": false,
     "cursor": null
