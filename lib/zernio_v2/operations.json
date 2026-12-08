@@ -5533,6 +5533,24 @@
   },
   {
     "method": "GET",
+    "path": "/metrics/webhook-deliveries/per-webhook",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/webhook-deliveries/timeseries",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/webhook-deliveries/breakdown",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/logs",
     "idempotencyRequired": false,
     "cursor": "query"
