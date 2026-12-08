@@ -72,7 +72,7 @@ jobs:
           rm -rf lib/late-sdk lib/late-sdk.rb late-sdk.gemspec late.gemspec
           rm -rf lib/late lib/late.rb
           rm -rf docs
-          if [ -d spec ]; then find spec -mindepth 1 -maxdepth 1 ! -name v2 -exec rm -rf {} +; fi
+          if [ -d spec ]; then find spec -mindepth 1 -maxdepth 1 ! -name v2 ! -name sdk -exec rm -rf {} +; fi
 
       - name: Generate SDK
         run: |
@@ -99,6 +99,12 @@ jobs:
         run: |
           if ! grep -q "^require 'zernio/v2'" lib/zernio-sdk.rb; then
             printf "\nrequire 'zernio/v2'\n" >> lib/zernio-sdk.rb
+          fi
+
+      - name: Load the zernio-ruby User-Agent from zernio-sdk.rb
+        run: |
+          if ! grep -q "^require 'zernio/user_agent'" lib/zernio-sdk.rb; then
+            printf "\nrequire 'zernio/user_agent'\n" >> lib/zernio-sdk.rb
           fi
 
       - name: Create late-sdk.rb legacy entry point

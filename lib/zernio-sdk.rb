@@ -4713,3 +4713,5 @@ end
 Late = Zernio unless defined?(Late)
 
 require 'zernio/v2'
+
+require 'zernio/user_agent'
