@@ -3927,6 +3927,8 @@ docs/UpdateAdAccount200ResponseUrlTracking.md
 docs/UpdateAdAccountManagerLinkRequest.md
 docs/UpdateAdAccountRequest.md
 docs/UpdateAdAudienceRequest.md
+docs/UpdateAdAudienceRequestCombinedListRulesInner.md
+docs/UpdateAdAudienceRequestUrlContains.md
 docs/UpdateAdCampaign200Response.md
 docs/UpdateAdCampaignRequest.md
 docs/UpdateAdCampaignRequestBudget.md
@@ -8617,6 +8619,8 @@ lib/zernio-sdk/models/update_ad_account200_response_url_tracking.rb
 lib/zernio-sdk/models/update_ad_account_manager_link_request.rb
 lib/zernio-sdk/models/update_ad_account_request.rb
 lib/zernio-sdk/models/update_ad_audience_request.rb
+lib/zernio-sdk/models/update_ad_audience_request_combined_list_rules_inner.rb
+lib/zernio-sdk/models/update_ad_audience_request_url_contains.rb
 lib/zernio-sdk/models/update_ad_campaign200_response.rb
 lib/zernio-sdk/models/update_ad_campaign_request.rb
 lib/zernio-sdk/models/update_ad_campaign_request_budget.rb
@@ -13285,7 +13289,9 @@ spec/models/update_ad_account200_response_spec.rb
 spec/models/update_ad_account200_response_url_tracking_spec.rb
 spec/models/update_ad_account_manager_link_request_spec.rb
 spec/models/update_ad_account_request_spec.rb
+spec/models/update_ad_audience_request_combined_list_rules_inner_spec.rb
 spec/models/update_ad_audience_request_spec.rb
+spec/models/update_ad_audience_request_url_contains_spec.rb
 spec/models/update_ad_campaign200_response_spec.rb
 spec/models/update_ad_campaign_request_budget_spec.rb
 spec/models/update_ad_campaign_request_platform_specific_data_spec.rb
