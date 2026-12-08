@@ -2335,6 +2335,18 @@
   },
   {
     "method": "GET",
+    "path": "/campaigns/{campaignId}/targeting",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/targeting",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-sets/{adSetId}",
     "idempotencyRequired": false,
     "cursor": null
