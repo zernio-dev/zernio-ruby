@@ -5545,6 +5545,12 @@
   },
   {
     "method": "GET",
+    "path": "/metrics/logs/timeseries",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/auth/verify",
     "idempotencyRequired": false,
     "cursor": null
