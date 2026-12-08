@@ -541,6 +541,18 @@
   },
   {
     "method": "POST",
+    "path": "/accounts/park",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/unpark",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/accounts/{accountId}/profile-moves",
     "idempotencyRequired": true,
     "cursor": null
