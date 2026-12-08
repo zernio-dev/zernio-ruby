@@ -5502,6 +5502,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/webhooks/{webhookId}/credentials",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/webhooks/{webhookId}/tests",
     "idempotencyRequired": false,
