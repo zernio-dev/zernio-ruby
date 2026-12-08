@@ -9,7 +9,6 @@
 | **score** | **Float** | Conversion tracking score, 0-100. Higher means a more complete setup: server paths, consent handling, firing tags and matching. |  |
 | **grade** | **String** | Letter grade for the score. |  |
 | **score_range** | [**ConversionAuditReportScoreRange**](ConversionAuditReportScoreRange.md) |  | [optional] |
-| **estimated_signal_loss_pct** | **Float** | Deprecated: shown on no report, kept so existing integrations keep working. The per-network shares averaged over the networks that fire, 0-100, from fixed per-network constants with no cited source, the same for every site. Use &#x60;networks[].setup&#x60; instead. |  |
 | **grade_reason** | **String** | One plain line naming what cost the grade points (networks with no verified server path, consent, tags not firing, matching). Absent when the score lost no points. | [optional] |
 | **platforms** | [**Array&lt;ConversionAuditReportPlatformsInner&gt;**](ConversionAuditReportPlatformsInner.md) | One finding per ad platform the scan looked for. |  |
 | **browser_only** | **Boolean** | True when every active platform is tracked browser-only. |  |
@@ -42,7 +41,6 @@ instance = Zernio::ConversionAuditReport.new(
   score: null,
   grade: null,
   score_range: null,
-  estimated_signal_loss_pct: null,
   grade_reason: null,
   platforms: null,
   browser_only: null,
