@@ -4573,6 +4573,7 @@ docs/WebhookPayloadSequenceEnrollment.md
 docs/WebhookPayloadSupportRun.md
 docs/WebhookPayloadTest.md
 docs/WebhookPayloadTrackingSite.md
+docs/WebhookPayloadTrackingSiteStatusChanged.md
 docs/WebhookPayloadWhatsAppAccountAlertReceived.md
 docs/WebhookPayloadWhatsAppAccountAlertReceivedAlert.md
 docs/WebhookPayloadWhatsAppAccountNameStatusUpdated.md
@@ -9263,6 +9264,7 @@ lib/zernio-sdk/models/webhook_payload_sequence_enrollment.rb
 lib/zernio-sdk/models/webhook_payload_support_run.rb
 lib/zernio-sdk/models/webhook_payload_test.rb
 lib/zernio-sdk/models/webhook_payload_tracking_site.rb
+lib/zernio-sdk/models/webhook_payload_tracking_site_status_changed.rb
 lib/zernio-sdk/models/webhook_payload_whats_app_account_alert_received.rb
 lib/zernio-sdk/models/webhook_payload_whats_app_account_alert_received_alert.rb
 lib/zernio-sdk/models/webhook_payload_whats_app_account_name_status_updated.rb
@@ -13937,6 +13939,7 @@ spec/models/webhook_payload_sequence_enrollment_spec.rb
 spec/models/webhook_payload_support_run_spec.rb
 spec/models/webhook_payload_test_spec.rb
 spec/models/webhook_payload_tracking_site_spec.rb
+spec/models/webhook_payload_tracking_site_status_changed_spec.rb
 spec/models/webhook_payload_whats_app_account_alert_received_alert_spec.rb
 spec/models/webhook_payload_whats_app_account_alert_received_spec.rb
 spec/models/webhook_payload_whats_app_account_name_status_updated_name_spec.rb

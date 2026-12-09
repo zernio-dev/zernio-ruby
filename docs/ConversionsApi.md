@@ -3912,6 +3912,7 @@ end
 api_instance = Zernio::ConversionsApi.new
 opts = {
   profile_id: 'profile_id_example', # String | 
+  tracking_status: 'tag_not_installed', # String | Only the sites with this `trackingStatus`, for example `no_ad_account_linked` or `choose_ad_account` to find the sites that need action. A site Zernio has not evaluated yet matches none but `tag_not_installed`.
   limit: 56, # Integer | 
   cursor: 'cursor_example' # String | `pagination.nextCursor` from the previous page.
 }
@@ -3948,6 +3949,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **profile_id** | **String** |  | [optional] |
+| **tracking_status** | **String** | Only the sites with this &#x60;trackingStatus&#x60;, for example &#x60;no_ad_account_linked&#x60; or &#x60;choose_ad_account&#x60; to find the sites that need action. A site Zernio has not evaluated yet matches none but &#x60;tag_not_installed&#x60;. | [optional] |
 | **limit** | **Integer** |  | [optional][default to 50] |
 | **cursor** | **String** | &#x60;pagination.nextCursor&#x60; from the previous page. | [optional] |
 

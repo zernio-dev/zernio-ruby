@@ -161,6 +161,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**on_support_run_completed**](WebhookEventsApi.md#on_support_run_completed) | **POST** /support.run.completed | Support Assistant finished event |
 | [**on_support_run_failed**](WebhookEventsApi.md#on_support_run_failed) | **POST** /support.run.failed | Support Assistant failed event |
 | [**on_tracking_site_ready**](WebhookEventsApi.md#on_tracking_site_ready) | **POST** /tracking_site.ready | Tracking site ready event |
+| [**on_tracking_site_status_changed**](WebhookEventsApi.md#on_tracking_site_status_changed) | **POST** /tracking_site.status_changed | Tracking site status changed event |
 | [**on_verification_approved**](WebhookEventsApi.md#on_verification_approved) | **POST** /verification.approved | Verification approved event |
 | [**on_verification_failed**](WebhookEventsApi.md#on_verification_failed) | **POST** /verification.failed | Verification failed event |
 | [**on_webhook_test**](WebhookEventsApi.md#on_webhook_test) | **POST** /webhook.test | Webhook test event |
@@ -10846,6 +10847,74 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **webhook_payload_tracking_site** | [**WebhookPayloadTrackingSite**](WebhookPayloadTrackingSite.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_tracking_site_status_changed
+
+> on_tracking_site_status_changed(webhook_payload_tracking_site_status_changed)
+
+Tracking site status changed event
+
+A tracked website's `trackingStatus` changed. `trackingSite` carries the new one, `previousTrackingStatus` the one before.  ### When it fires  Zernio evaluates a site's status:  - when its tag is seen or checked, - when a forwarding rule of its profile is created or deleted (an ad account linked or unlinked), - when an ad account is connected or picked on its profile, - and every hour, for every site.  Only a change fires. A site evaluated for the first time (a new site, or one created before the status existed) fires nothing: read `trackingStatus` from the site itself.  `trackingSite` is the site as `GET /v1/tracking-sites/{siteId}` returns it, without `proxy.secret`.  ### Deduplication  Each change is delivered once, by the evaluation that stored it. Deduplicate on the event `id`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_tracking_site_status_changed =  # WebhookPayloadTrackingSiteStatusChanged | 
+
+begin
+  # Tracking site status changed event
+  api_instance.on_tracking_site_status_changed(webhook_payload_tracking_site_status_changed)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_tracking_site_status_changed: #{e}"
+end
+```
+
+#### Using the on_tracking_site_status_changed_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_tracking_site_status_changed_with_http_info(webhook_payload_tracking_site_status_changed)
+
+```ruby
+begin
+  # Tracking site status changed event
+  data, status_code, headers = api_instance.on_tracking_site_status_changed_with_http_info(webhook_payload_tracking_site_status_changed)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_tracking_site_status_changed_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_tracking_site_status_changed** | [**WebhookPayloadTrackingSiteStatusChanged**](WebhookPayloadTrackingSiteStatusChanged.md) |  |  |
 
 ### Return type
 
