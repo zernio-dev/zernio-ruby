@@ -2497,6 +2497,72 @@
   },
   {
     "method": "GET",
+    "path": "/campaigns/{campaignId}/ad-schedule",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/ad-schedule",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/campaigns/{campaignId}/bidding",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/campaigns/{campaignId}/negative-keyword-lists",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/negative-keyword-lists",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/campaigns/{campaignId}/conversion-goals",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/conversion-goals",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/campaigns/{campaignId}/assets",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/campaigns/{campaignId}/assets",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/assets",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/campaigns/{campaignId}/assets",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/campaigns/{campaignId}/negative-keywords",
     "idempotencyRequired": false,
     "cursor": "query"
