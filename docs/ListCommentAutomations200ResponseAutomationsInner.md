@@ -10,6 +10,7 @@
 | **trigger** | **String** |  | [optional] |
 | **account_id** | **String** |  | [optional] |
 | **platform_post_id** | **String** |  | [optional] |
+| **target_type** | **String** | ad: platformPostId is the Meta ad id the automation answers every post of. | [optional] |
 | **post_title** | **String** |  | [optional] |
 | **post_id** | **String** |  | [optional] |
 | **keywords** | **Array&lt;String&gt;** |  | [optional] |
@@ -51,6 +52,7 @@ instance = Zernio::ListCommentAutomations200ResponseAutomationsInner.new(
   trigger: null,
   account_id: null,
   platform_post_id: null,
+  target_type: null,
   post_title: null,
   post_id: null,
   keywords: null,

@@ -10,7 +10,8 @@
 | **match_mode** | **String** | How a keyword is compared with the comment. &#39;contains&#39; (default) matches anywhere, even inside another word (keyword &#39;app&#39; fires on &#39;happy&#39;). &#39;word&#39; matches the keyword only as a standalone word. &#39;exact&#39; requires the whole comment to be exactly the keyword. | [optional] |
 | **exclude_keywords** | **Array&lt;String&gt;** | Comments containing one of these never trigger the automation, even when a trigger keyword also matches. Compared using the same matchMode. | [optional] |
 | **typo_tolerance** | **Boolean** | Only with matchMode&#x3D;word: also fire on close misspellings of a keyword (one edit for 4-7 character keywords, two from 8 up). Keywords shorter than 4 characters are never fuzzy-matched. | [optional] |
-| **platform_post_id** | **String** | Re-binds the automation to another post: the platform media/post ID (or story media id when trigger&#x3D;story_reply). 409 when another active automation already owns the new post.  postId, platformPostId and postTitle move as a unit:  - Sending any of them replaces all three; an omitted one is cleared. - All three null (or empty): account-wide (any post / any story). - All three omitted: keeps the current binding. | [optional] |
+| **platform_post_id** | **String** | Re-binds the automation to another post: the platform media/post ID (or story media id when trigger&#x3D;story_reply, or the Meta ad id when targetType is ad). 409 when another active automation already owns the new post.  With targetType ad, pass the ad id itself: a post id that several ads share binds just one of them.  postId, platformPostId, targetType and postTitle move as a unit:  - Sending any of them replaces all four; an omitted one is cleared. - All four null (or empty): account-wide (any post / any story). - All four omitted: keeps the current binding. | [optional] |
+| **target_type** | **String** | ad: platformPostId is a Meta ad id (platformAdId from GET /v1/ads), and a comment on any post of that ad fires the automation (placement and dynamic creative variants, its story and Instagram media).  Moves as a unit with platformPostId: a binding sent without it binds a post, except when platformPostId is the ad id the automation already holds. | [optional] |
 | **post_id** | **String** | Zernio post ID (24 hexadecimal characters); platform IDs return 400. Use it INSTEAD of platformPostId to bind to a not-yet-published Zernio post: the automation stays pending and arms itself when that post publishes. Moves as a unit with platformPostId and postTitle (see platformPostId). | [optional] |
 | **post_title** | **String** | Post content snippet for display. Moves as a unit with platformPostId and postId (see platformPostId). | [optional] |
 | **dm_message** | **String** |  | [optional] |
@@ -47,6 +48,7 @@ instance = Zernio::UpdateCommentAutomationRequest.new(
   exclude_keywords: null,
   typo_tolerance: null,
   platform_post_id: null,
+  target_type: null,
   post_id: null,
   post_title: null,
   dm_message: null,

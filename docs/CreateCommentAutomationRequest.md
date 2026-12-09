@@ -7,7 +7,8 @@
 | **profile_id** | **String** |  |  |
 | **account_id** | **String** | Instagram, Facebook, TikTok, Threads, LinkedIn or YouTube account ID. On the last four the automation only posts the public reply. X accounts are refused (400, code platform_not_supported) while X comment polling is off. |  |
 | **trigger** | **String** | What fires the automation:  - &#39;comment&#39;: keyword comment on a post. - &#39;live_comment&#39;: keyword comment on an Instagram live broadcast. - &#39;story_reply&#39;: keyword reply to an Instagram story. platformPostId is the story media id (omit for any story). - &#39;story_mention&#39;: a story mentioning the Instagram account.  Every trigger but &#39;comment&#39; is Instagram only; reply-only platforms accept &#39;comment&#39; only. | [optional][default to &#39;comment&#39;] |
-| **platform_post_id** | **String** | Platform media/post ID (or story media id when trigger&#x3D;story_reply). Omit for an account-wide (any-post / any-story) automation. | [optional] |
+| **platform_post_id** | **String** | Platform media/post ID (or story media id when trigger&#x3D;story_reply, or the Meta ad id when targetType is ad: pass the ad id itself, since a post id that several ads share binds just one of them). Omit for an account-wide (any-post / any-story) automation. | [optional] |
+| **target_type** | **String** | ad: platformPostId is a Meta ad id (platformAdId from GET /v1/ads) of the profile&#39;s ad accounts, running on this account.  A comment on any post of that ad fires the automation: its placement and dynamic creative variants, its story and its Instagram media. Comment trigger on Instagram and Facebook only. postTitle defaults to the ad&#39;s name. | [optional][default to &#39;post&#39;] |
 | **post_id** | **String** | Zernio post ID (24 hexadecimal characters); platform IDs return 400. Optional and never required.  Use it INSTEAD of platformPostId to bind a per-post automation to a not-yet-published Zernio post: the automation stays pending and arms itself when that post publishes. For a post already live on the platform, pass platformPostId alone and omit this. | [optional] |
 | **post_title** | **String** | Post content snippet for display | [optional] |
 | **name** | **String** | Automation label |  |
@@ -46,6 +47,7 @@ instance = Zernio::CreateCommentAutomationRequest.new(
   account_id: null,
   trigger: null,
   platform_post_id: null,
+  target_type: null,
   post_id: null,
   post_title: null,
   name: null,
