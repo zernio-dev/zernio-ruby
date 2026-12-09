@@ -3205,6 +3205,12 @@
   },
   {
     "method": "GET",
+    "path": "/blogs/{blogId}/drafts",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/blogs/{blogId}/articles/{articleId}",
     "idempotencyRequired": false,
     "cursor": null
