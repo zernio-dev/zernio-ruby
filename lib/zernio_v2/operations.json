@@ -1063,6 +1063,36 @@
   },
   {
     "method": "GET",
+    "path": "/accounts/{accountId}/page-images",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/page-images",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/collaboration-invites",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/collaboration-invites/{mediaId}/responses",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/location-searches",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/accounts/{accountId}/business-partners",
     "idempotencyRequired": false,
     "cursor": null
