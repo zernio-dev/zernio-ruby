@@ -1686,13 +1686,37 @@
     "cursor": null
   },
   {
+    "method": "DELETE",
+    "path": "/catalogs/{catalogId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/catalogs/{catalogId}/products",
     "idempotencyRequired": false,
     "cursor": "query"
   },
   {
+    "method": "POST",
+    "path": "/catalogs/{catalogId}/products",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
+    "path": "/catalogs/{catalogId}/products/{productId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/catalogs/{catalogId}/products/{productId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
     "path": "/catalogs/{catalogId}/products/{productId}",
     "idempotencyRequired": false,
     "cursor": null
@@ -1710,8 +1734,44 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/catalogs/{catalogId}/feeds",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/catalogs/{catalogId}/batches/{handle}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/catalogs/{catalogId}/product-operations",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/catalogs/{catalogId}/feeds/{feedId}/uploads",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/catalogs/{catalogId}/feeds/{feedId}/uploads",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/catalogs/{catalogId}/product-sets/{productSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/catalogs/{catalogId}/product-sets/{productSetId}",
     "idempotencyRequired": false,
     "cursor": null
   },
