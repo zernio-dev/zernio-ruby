@@ -3467,6 +3467,7 @@ docs/ReviewPhoneNumberKycPacket200ResponseAdvisoriesInner.md
 docs/ReviewPhoneNumberKycPacketRequest.md
 docs/ReviewPostRequest.md
 docs/ReviewWebhookReview.md
+docs/ReviewWebhookReviewPhotosInner.md
 docs/ReviewWebhookReviewRepliesInner.md
 docs/ReviewWebhookReviewReply.md
 docs/ReviewWebhookReviewReviewer.md
@@ -8170,6 +8171,7 @@ lib/zernio-sdk/models/review_phone_number_kyc_packet200_response_advisories_inne
 lib/zernio-sdk/models/review_phone_number_kyc_packet_request.rb
 lib/zernio-sdk/models/review_post_request.rb
 lib/zernio-sdk/models/review_webhook_review.rb
+lib/zernio-sdk/models/review_webhook_review_photos_inner.rb
 lib/zernio-sdk/models/review_webhook_review_replies_inner.rb
 lib/zernio-sdk/models/review_webhook_review_reply.rb
 lib/zernio-sdk/models/review_webhook_review_reviewer.rb
@@ -12842,6 +12844,7 @@ spec/models/review_phone_number_kyc_packet200_response_advisories_inner_spec.rb
 spec/models/review_phone_number_kyc_packet200_response_spec.rb
 spec/models/review_phone_number_kyc_packet_request_spec.rb
 spec/models/review_post_request_spec.rb
+spec/models/review_webhook_review_photos_inner_spec.rb
 spec/models/review_webhook_review_replies_inner_spec.rb
 spec/models/review_webhook_review_reply_spec.rb
 spec/models/review_webhook_review_reviewer_spec.rb
