@@ -1968,6 +1968,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/search-terms",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "PATCH",
     "path": "/keywords/{keywordId}",
     "idempotencyRequired": false,
@@ -2067,6 +2073,12 @@
     "method": "DELETE",
     "path": "/ad-accounts/{adAccountId}/negative-keyword-lists/{listId}",
     "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/negative-keyword-lists/{listId}/keywords",
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
@@ -2481,6 +2493,18 @@
     "method": "PATCH",
     "path": "/campaigns/{campaignId}/targeting",
     "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/campaigns/{campaignId}/negative-keywords",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/negative-keywords",
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
