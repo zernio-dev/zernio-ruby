@@ -5658,6 +5658,18 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/billing/invoices",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/billing/invoices/{invoiceId}/receipt",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/feedback",
     "idempotencyRequired": false,
