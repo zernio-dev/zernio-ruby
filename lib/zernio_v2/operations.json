@@ -1849,6 +1849,66 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/presets",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/recommendations",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/recommendations/applications",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/recommendations/dismissals",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/bid-strategies",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/bid-strategies",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/bid-strategies/{strategyId}",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/shared-budgets",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/shared-budgets",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/conversion-actions",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}",
     "idempotencyRequired": false,
     "cursor": null
@@ -2290,6 +2350,12 @@
     "path": "/ad-accounts/{adAccountId}/saved-audiences",
     "idempotencyRequired": false,
     "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/saved-audiences/{savedAudienceId}",
+    "idempotencyRequired": false,
+    "cursor": null
   },
   {
     "method": "GET",
