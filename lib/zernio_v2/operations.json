@@ -5598,6 +5598,18 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/team/invitations/{invitationId}/resend",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/team/audit-log",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "GET",
     "path": "/api-keys",
     "idempotencyRequired": false,
