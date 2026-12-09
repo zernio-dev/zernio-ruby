@@ -2208,6 +2208,24 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/accounts/{accountId}/ad-account-hierarchy",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/billing",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/billing-setups",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-accounts/{adAccountId}/ads/validations",
     "idempotencyRequired": false,
