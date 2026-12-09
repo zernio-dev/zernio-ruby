@@ -2376,6 +2376,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/ad-sets/{adSetId}/targeting",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-sets/{adSetId}/validations",
     "idempotencyRequired": false,
