@@ -6241,6 +6241,42 @@
   },
   {
     "method": "GET",
+    "path": "/billing/credits",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/billing/email",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/billing/email",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/billing/usage-switch/preview",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/billing/usage-switch",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/billing/reactivation",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/billing/x-pricing",
     "idempotencyRequired": false,
     "cursor": null
