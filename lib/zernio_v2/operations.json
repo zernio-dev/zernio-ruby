@@ -4046,7 +4046,7 @@
   {
     "method": "POST",
     "path": "/mentions/syncs",
-    "idempotencyRequired": false,
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
@@ -5858,7 +5858,7 @@
   {
     "method": "POST",
     "path": "/post-jobs/validations",
-    "idempotencyRequired": false,
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
