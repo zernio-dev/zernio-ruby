@@ -3846,6 +3846,7 @@ docs/TrackingLinkStatsDestinationsInner.md
 docs/TrackingLinkStatsRevenueInner.md
 docs/TrackingLinksApi.md
 docs/TrackingSite.md
+docs/TrackingSiteAdAccountsInner.md
 docs/TrackingSiteChecksInner.md
 docs/TrackingSiteConsentMode.md
 docs/TrackingSiteCustomEventsInner.md
@@ -8544,6 +8545,7 @@ lib/zernio-sdk/models/tracking_link_stats.rb
 lib/zernio-sdk/models/tracking_link_stats_destinations_inner.rb
 lib/zernio-sdk/models/tracking_link_stats_revenue_inner.rb
 lib/zernio-sdk/models/tracking_site.rb
+lib/zernio-sdk/models/tracking_site_ad_accounts_inner.rb
 lib/zernio-sdk/models/tracking_site_checks_inner.rb
 lib/zernio-sdk/models/tracking_site_consent_mode.rb
 lib/zernio-sdk/models/tracking_site_custom_events_inner.rb
@@ -13217,6 +13219,7 @@ spec/models/tracking_link_spec.rb
 spec/models/tracking_link_stats_destinations_inner_spec.rb
 spec/models/tracking_link_stats_revenue_inner_spec.rb
 spec/models/tracking_link_stats_spec.rb
+spec/models/tracking_site_ad_accounts_inner_spec.rb
 spec/models/tracking_site_checks_inner_spec.rb
 spec/models/tracking_site_consent_mode_spec.rb
 spec/models/tracking_site_custom_events_inner_spec.rb

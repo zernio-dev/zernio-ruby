@@ -5,6 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **to** | **String** | The address to send the install line to. |  |
+| **platform** | **String** | The site builder, so the email adds its install steps. | [optional] |
 
 ## Example
 
@@ -12,7 +13,8 @@
 require 'zernio-sdk'
 
 instance = Zernio::SendTrackingSiteInstallEmailRequest.new(
-  to: null
+  to: null,
+  platform: null
 )
 ```
 
