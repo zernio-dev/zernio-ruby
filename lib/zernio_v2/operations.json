@@ -2514,6 +2514,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/metrics/ad-accounts/conversion-goals",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "POST",
     "path": "/metrics/platform-queries/meta-ads",
     "idempotencyRequired": false,
