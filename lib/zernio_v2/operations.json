@@ -685,6 +685,12 @@
   },
   {
     "method": "GET",
+    "path": "/accounts/{accountId}/daily-post-usage",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/accounts/{accountId}/profile-lookups",
     "idempotencyRequired": false,
     "cursor": null
@@ -6596,6 +6602,18 @@
   {
     "method": "DELETE",
     "path": "/profiles/{profileId}",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/profiles/{profileId}/workspace-move-options",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/profiles/{profileId}/workspace-moves",
     "idempotencyRequired": true,
     "cursor": null
   },
