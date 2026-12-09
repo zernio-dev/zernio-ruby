@@ -1807,6 +1807,12 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/activity",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/value-rule-sets",
     "idempotencyRequired": false,
     "cursor": "query"
