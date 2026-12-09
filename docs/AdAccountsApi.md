@@ -1893,8 +1893,8 @@ api_instance = Zernio::AdAccountsApi.new
 ad_id = 'ad_id_example' # String | Internal Zernio ad ID or indexed platform ad ID.
 comment_id = 'comment_id_example' # String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
 opts = {
-  since: Date.parse('2013-10-20'), # Date | Start date of the comment lookup window. Defaults to 30 days before until.
-  _until: Date.parse('2013-10-20') # Date | End date of the comment lookup window. Defaults to today in UTC.
+  since: 'since_example', # String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+  _until: '_until_example' # String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
 }
 
 begin
@@ -1930,8 +1930,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. |  |
 | **comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. |  |
-| **since** | **Date** | Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **_until** | **Date** | End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String** | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **_until** | **String** | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -2801,8 +2801,8 @@ ad_id = 'ad_id_example' # String | Internal Zernio ad ID or indexed platform ad/
 opts = {
   placement: 'facebook', # String | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement.
   limit: 56, # Integer | 
-  since: Date.parse('2013-10-20'), # Date | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days.
-  _until: Date.parse('2013-10-20'), # Date | TikTok-only end date. Defaults to today in UTC.
+  since: 'since_example', # String | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it.
+  _until: '_until_example', # String | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it.
   cursor: 'cursor_example' # String | Pagination cursor from a previous response.
 }
 
@@ -2840,8 +2840,8 @@ end
 | **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad/post ID. |  |
 | **placement** | **String** | Which side of the ad to return comments for. Omit to default to the Instagram side when present, else Facebook. Returns ad_not_commentable if the ad has no such placement. | [optional] |
 | **limit** | **Integer** |  | [optional][default to 25] |
-| **since** | **Date** | TikTok-only start date. Defaults to 30 days before until. Maximum window is 30 days. | [optional] |
-| **_until** | **Date** | TikTok-only end date. Defaults to today in UTC. | [optional] |
+| **since** | **String** | TikTok-only start date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. Maximum window is 30 days. Other ads ignore it. | [optional] |
+| **_until** | **String** | TikTok-only end date, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. Other ads ignore it. | [optional] |
 | **cursor** | **String** | Pagination cursor from a previous response. | [optional] |
 
 ### Return type
@@ -3750,8 +3750,8 @@ ad_id = 'ad_id_example' # String | Internal Zernio ad ID or indexed platform ad 
 comment_id = 'comment_id_example' # String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
 hide_ad_comment_request = Zernio::HideAdCommentRequest.new({hidden: false}) # HideAdCommentRequest | 
 opts = {
-  since: Date.parse('2013-10-20'), # Date | Start date of the comment lookup window. Defaults to 30 days before until.
-  _until: Date.parse('2013-10-20') # Date | End date of the comment lookup window. Defaults to today in UTC.
+  since: 'since_example', # String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+  _until: '_until_example' # String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
 }
 
 begin
@@ -3788,8 +3788,8 @@ end
 | **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. |  |
 | **comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. |  |
 | **hide_ad_comment_request** | [**HideAdCommentRequest**](HideAdCommentRequest.md) |  |  |
-| **since** | **Date** | Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **_until** | **Date** | End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String** | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **_until** | **String** | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
@@ -6584,8 +6584,8 @@ ad_id = 'ad_id_example' # String | Internal Zernio ad ID or indexed platform ad 
 comment_id = 'comment_id_example' # String | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use.
 reply_to_ad_comment_request = Zernio::ReplyToAdCommentRequest.new({text: 'text_example'}) # ReplyToAdCommentRequest | 
 opts = {
-  since: Date.parse('2013-10-20'), # Date | Start date of the comment lookup window. Defaults to 30 days before until.
-  _until: Date.parse('2013-10-20') # Date | End date of the comment lookup window. Defaults to today in UTC.
+  since: 'since_example', # String | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until.
+  _until: '_until_example' # String | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC.
 }
 
 begin
@@ -6622,8 +6622,8 @@ end
 | **ad_id** | **String** | Internal Zernio ad ID or indexed platform ad ID. |  |
 | **comment_id** | **String** | TikTok comment ID from the ad comment listing. A Meta comment ID (post_comment) answers 501 with the inbox comment endpoints to use. |  |
 | **reply_to_ad_comment_request** | [**ReplyToAdCommentRequest**](ReplyToAdCommentRequest.md) |  |  |
-| **since** | **Date** | Start date of the comment lookup window. Defaults to 30 days before until. | [optional] |
-| **_until** | **Date** | End date of the comment lookup window. Defaults to today in UTC. | [optional] |
+| **since** | **String** | Start date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to 30 days before until. | [optional] |
+| **_until** | **String** | End date of the comment lookup window, as YYYY-MM-DD or an ISO 8601 date-time with Z or an offset (its UTC date is used). Defaults to today in UTC. | [optional] |
 
 ### Return type
 
