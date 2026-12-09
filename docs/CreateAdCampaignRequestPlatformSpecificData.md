@@ -15,7 +15,8 @@ Zernio::CreateAdCampaignRequestPlatformSpecificData.openapi_one_of
 # =>
 # [
 #   :'AmazonAdsCampaignPlatformData',
-#   :'AppLovinAdsPlatformData'
+#   :'AppLovinAdsPlatformData',
+#   :'AppleAdsCampaignPlatformData'
 # ]
 ```
 
@@ -45,5 +46,6 @@ Zernio::CreateAdCampaignRequestPlatformSpecificData.build(data_that_doesnt_match
 
 - `AmazonAdsCampaignPlatformData`
 - `AppLovinAdsPlatformData`
+- `AppleAdsCampaignPlatformData`
 - `nil` (if no type matches)
 

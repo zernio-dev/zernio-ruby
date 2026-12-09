@@ -16,6 +16,7 @@ Zernio::CreateStandaloneAdRequestPlatformSpecificData.openapi_one_of
 # [
 #   :'AmazonAdsPlatformData',
 #   :'AppLovinAdsPlatformData',
+#   :'AppleAdsPlatformData',
 #   :'LinkedInAdsPlatformData',
 #   :'MetaAdsPlatformData',
 #   :'TikTokAdsPlatformData'
@@ -48,6 +49,7 @@ Zernio::CreateStandaloneAdRequestPlatformSpecificData.build(data_that_doesnt_mat
 
 - `AmazonAdsPlatformData`
 - `AppLovinAdsPlatformData`
+- `AppleAdsPlatformData`
 - `LinkedInAdsPlatformData`
 - `MetaAdsPlatformData`
 - `TikTokAdsPlatformData`
