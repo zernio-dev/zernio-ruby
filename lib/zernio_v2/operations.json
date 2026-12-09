@@ -3030,6 +3030,18 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/metrics/platform-queries/campaign-manager-360/campaigns",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/platform-queries/campaign-manager-360/ads",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "POST",
     "path": "/metrics/jobs",
     "idempotencyRequired": true,
@@ -6174,6 +6186,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/team/invitations",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "POST",
     "path": "/team/invitations",
     "idempotencyRequired": true,
@@ -6190,6 +6208,30 @@
     "path": "/team/audit-log",
     "idempotencyRequired": false,
     "cursor": "query"
+  },
+  {
+    "method": "DELETE",
+    "path": "/team/invitations/{invitationId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/team/join-requests",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/team/join-requests/{requestId}/approve",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/team/join-requests/{requestId}/decline",
+    "idempotencyRequired": true,
+    "cursor": null
   },
   {
     "method": "GET",
