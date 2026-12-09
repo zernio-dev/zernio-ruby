@@ -1476,6 +1476,12 @@
     "cursor": "query"
   },
   {
+    "method": "POST",
+    "path": "/ad-accounts",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ad-accounts/{adAccountId}/ads",
     "idempotencyRequired": false,
@@ -1842,10 +1848,22 @@
     "cursor": null
   },
   {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-accounts/{adAccountId}/finance-refreshes",
     "idempotencyRequired": false,
     "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/tiktok-identities",
+    "idempotencyRequired": false,
+    "cursor": "query"
   },
   {
     "method": "GET",
@@ -2052,6 +2070,12 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/ad-accounts/validations",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/accounts/{accountId}/businesses",
     "idempotencyRequired": false,
@@ -2122,6 +2146,24 @@
     "path": "/leads",
     "idempotencyRequired": false,
     "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/leads",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/leads/{leadId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/leads/{leadId}",
+    "idempotencyRequired": false,
+    "cursor": null
   },
   {
     "method": "GET",
