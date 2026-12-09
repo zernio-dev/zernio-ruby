@@ -6289,6 +6289,30 @@
   },
   {
     "method": "GET",
+    "path": "/billing/payment-methods",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/billing/payment-methods/{paymentMethodId}",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/billing/payment-methods/{paymentMethodId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/billing/card-verifications",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/billing/credits",
     "idempotencyRequired": false,
     "cursor": null
