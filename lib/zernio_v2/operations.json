@@ -1807,6 +1807,18 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/live-campaigns",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/live-ad-sets",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/activity",
     "idempotencyRequired": false,
     "cursor": "query"
