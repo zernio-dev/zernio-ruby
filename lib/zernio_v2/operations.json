@@ -1657,6 +1657,24 @@
   },
   {
     "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/bid-pricing-estimates",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/supply-forecasts",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/ios-fourteen-campaign-limits",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/ad-accounts/{adAccountId}/previews",
     "idempotencyRequired": false,
     "cursor": null
@@ -2989,6 +3007,18 @@
   },
   {
     "method": "GET",
+    "path": "/metrics/share-card",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/share-card/image",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/automations/templates",
     "idempotencyRequired": false,
     "cursor": "query"
@@ -3298,6 +3328,18 @@
     "path": "/blogs/{blogId}/drafts",
     "idempotencyRequired": false,
     "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/blogs/{blogId}/articles/unschedule",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/blog-articles",
+    "idempotencyRequired": true,
+    "cursor": null
   },
   {
     "method": "GET",
@@ -3626,6 +3668,12 @@
   {
     "method": "PATCH",
     "path": "/channels/whatsapp/{accountId}/business-profile",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/channels/whatsapp/{accountId}/pricing-analytics",
     "idempotencyRequired": false,
     "cursor": null
   },

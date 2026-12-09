@@ -2736,7 +2736,7 @@ end
 
 List conversion destinations
 
-Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned `id` as a destination with `POST /v1/events/forwarding-rules` (or pass it in `destinations` on `POST /v1/events`).  For Google and LinkedIn, each destination's `type` reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, `type` is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the `adAccountId` that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the `adAccountId` field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics). 
+Lists where an ad account can receive conversion events (pixels, conversion actions or rules), so you know where to send them.  Returns the list of pixels (Meta), conversion actions (Google), conversion rules (LinkedIn), pixels (OpenAI Ads, Reddit) or ad accounts (Pinterest) accessible to the connected ads account. Save the returned `id` as a destination with `POST /v1/events/forwarding-rules` (or pass it in `destinations` on `POST /v1/events`).  For Google and LinkedIn, each destination's `type` reflects the conversion type (PURCHASE, LEAD, SIGN_UP, etc.), and the event type is locked to the destination. For Meta, OpenAI Ads and Reddit, `type` is absent: pixels accept any event name per request.  For Reddit, the pixels of every ad account the connection reaches (only the scoped ones when the connection has an ad-account scope), each with the `adAccountId` that owns it. Reddit pixels are created in Reddit Ads Manager, not through Zernio.  For LinkedIn, destinations are returned across every sponsored ad account the connected token can access; the `adAccountId` field on each destination identifies the parent ad account and is required for subsequent CRUD calls (update, delete, associations, metrics).  For Campaign Manager 360, the Floodlight activities of every advertiser the connected profile reaches, each listed once with one advertiser of its Floodlight configuration as `adAccountId`. Each advertiser's `floodlightConfigurationId`, also for an advertiser with no activities Zernio can read, is in `GET /v2/tracking/destinations` with the connection as `accountId`. 
 
 ### Examples
 
@@ -3097,7 +3097,7 @@ end
 
 ## list_conversion_destinations
 
-> <ListAdConversionDestinations200Response> list_conversion_destinations(account_id)
+> <ListConversionDestinations200Response> list_conversion_destinations(account_id)
 
 List conversion destinations
 
@@ -3130,7 +3130,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ListAdConversionDestinations200Response>, Integer, Hash)> list_conversion_destinations_with_http_info(account_id)
+> <Array(<ListConversionDestinations200Response>, Integer, Hash)> list_conversion_destinations_with_http_info(account_id)
 
 ```ruby
 begin
@@ -3138,7 +3138,7 @@ begin
   data, status_code, headers = api_instance.list_conversion_destinations_with_http_info(account_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <ListAdConversionDestinations200Response>
+  p data # => <ListConversionDestinations200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling ConversionsApi->list_conversion_destinations_with_http_info: #{e}"
 end
@@ -3152,7 +3152,7 @@ end
 
 ### Return type
 
-[**ListAdConversionDestinations200Response**](ListAdConversionDestinations200Response.md)
+[**ListConversionDestinations200Response**](ListConversionDestinations200Response.md)
 
 ### Authorization
 

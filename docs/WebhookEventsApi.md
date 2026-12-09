@@ -39,6 +39,8 @@ All URIs are relative to *https://zernio.com/api*
 | [**on_balance_low**](WebhookEventsApi.md#on_balance_low) | **POST** /balance.low | Balance low event |
 | [**on_billing_publishing_blocked**](WebhookEventsApi.md#on_billing_publishing_blocked) | **POST** /billing.publishing_blocked | Publishing paused for a failed payment |
 | [**on_billing_publishing_unblocked**](WebhookEventsApi.md#on_billing_publishing_unblocked) | **POST** /billing.publishing_unblocked | Publishing resumed after payment |
+| [**on_blog_article_failed**](WebhookEventsApi.md#on_blog_article_failed) | **POST** /blog.article.failed | Blog article failed event |
+| [**on_blog_article_published**](WebhookEventsApi.md#on_blog_article_published) | **POST** /blog.article.published | Blog article published event |
 | [**on_branded_calling_identity_action_required**](WebhookEventsApi.md#on_branded_calling_identity_action_required) | **POST** /branded_calling.identity.action_required | Caller identity action required event |
 | [**on_branded_calling_identity_status_updated**](WebhookEventsApi.md#on_branded_calling_identity_status_updated) | **POST** /branded_calling.identity.status_updated | Caller identity status updated event |
 | [**on_branded_calling_number_status_updated**](WebhookEventsApi.md#on_branded_calling_number_status_updated) | **POST** /branded_calling.number.status_updated | Branded number status updated event |
@@ -2551,6 +2553,142 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **webhook_payload_billing_publishing_unblocked** | [**WebhookPayloadBillingPublishingUnblocked**](WebhookPayloadBillingPublishingUnblocked.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_blog_article_failed
+
+> on_blog_article_failed(webhook_payload_blog_article_failed)
+
+Blog article failed event
+
+A blog article scheduled through the API did not go live. `failure.reason` says why: still not published an hour after its publish time (`not_published`), gone from the platform (`not_found`), the platform answering errors for that hour (`platform_error`), or the account disconnected (`account_unavailable`).  ### When it fires  `not_found` fires as soon as Zernio finds the article missing; the other reasons an hour after the publish time, the margin a WordPress site needs when its WP-Cron runs only on visits. Fires once per publish time: if the platform publishes the article later, no `blog.article.published` follows.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_blog_article_failed =  # WebhookPayloadBlogArticleFailed | 
+
+begin
+  # Blog article failed event
+  api_instance.on_blog_article_failed(webhook_payload_blog_article_failed)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_blog_article_failed: #{e}"
+end
+```
+
+#### Using the on_blog_article_failed_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_blog_article_failed_with_http_info(webhook_payload_blog_article_failed)
+
+```ruby
+begin
+  # Blog article failed event
+  data, status_code, headers = api_instance.on_blog_article_failed_with_http_info(webhook_payload_blog_article_failed)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_blog_article_failed_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_blog_article_failed** | [**WebhookPayloadBlogArticleFailed**](WebhookPayloadBlogArticleFailed.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_blog_article_published
+
+> on_blog_article_published(webhook_payload_blog_article_published)
+
+Blog article published event
+
+A blog article scheduled through the API (a future `publishDate`, or Shopify's future `publishedAt`) went live on the platform. `article.url` is its live address.  ### When it fires  From its publish time, Zernio reads the article on the platform every few minutes until it is live, then fires this event once.  - Only articles written through Zernio are followed. - An article published at once (`isPublished: true`, or a past `publishDate`) fires nothing: the create or update answer already confirms it. - An article rescheduled on the platform is followed to its new time; one taken back to draft fires nothing.  ### Deduplication  Delivered once per article and publish time. Deduplicate on the event `id`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_blog_article_published =  # WebhookPayloadBlogArticlePublished | 
+
+begin
+  # Blog article published event
+  api_instance.on_blog_article_published(webhook_payload_blog_article_published)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_blog_article_published: #{e}"
+end
+```
+
+#### Using the on_blog_article_published_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_blog_article_published_with_http_info(webhook_payload_blog_article_published)
+
+```ruby
+begin
+  # Blog article published event
+  data, status_code, headers = api_instance.on_blog_article_published_with_http_info(webhook_payload_blog_article_published)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_blog_article_published_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_blog_article_published** | [**WebhookPayloadBlogArticlePublished**](WebhookPayloadBlogArticlePublished.md) |  |  |
 
 ### Return type
 
