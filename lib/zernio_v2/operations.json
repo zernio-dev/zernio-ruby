@@ -5988,6 +5988,12 @@
     "cursor": null
   },
   {
+    "method": "PATCH",
+    "path": "/team/members/{userId}/role",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/team/invitations",
     "idempotencyRequired": true,
