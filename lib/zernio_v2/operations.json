@@ -5628,6 +5628,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/api-keys/{keyId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "DELETE",
     "path": "/api-keys/{keyId}",
     "idempotencyRequired": false,

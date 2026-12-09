@@ -2444,7 +2444,6 @@ docs/InitiateWhatsAppCallRequest.md
 docs/InlineObject.md
 docs/InlineObject1.md
 docs/InlineObject10.md
-docs/InlineObject10Details.md
 docs/InlineObject2.md
 docs/InlineObject3.md
 docs/InlineObject3Data.md
@@ -2453,6 +2452,7 @@ docs/InlineObject5.md
 docs/InlineObject6.md
 docs/InlineObject7.md
 docs/InlineObject8.md
+docs/InlineObject8Details.md
 docs/InlineObject9.md
 docs/InlineObject9Details.md
 docs/InlineObjectOneOf.md
@@ -7168,7 +7168,6 @@ lib/zernio-sdk/models/initiate_whats_app_call_request.rb
 lib/zernio-sdk/models/inline_object.rb
 lib/zernio-sdk/models/inline_object1.rb
 lib/zernio-sdk/models/inline_object10.rb
-lib/zernio-sdk/models/inline_object10_details.rb
 lib/zernio-sdk/models/inline_object2.rb
 lib/zernio-sdk/models/inline_object3.rb
 lib/zernio-sdk/models/inline_object3_data.rb
@@ -7177,6 +7176,7 @@ lib/zernio-sdk/models/inline_object5.rb
 lib/zernio-sdk/models/inline_object6.rb
 lib/zernio-sdk/models/inline_object7.rb
 lib/zernio-sdk/models/inline_object8.rb
+lib/zernio-sdk/models/inline_object8_details.rb
 lib/zernio-sdk/models/inline_object9.rb
 lib/zernio-sdk/models/inline_object9_details.rb
 lib/zernio-sdk/models/inline_object_one_of.rb
@@ -11838,7 +11838,6 @@ spec/models/initiate_telegram_connect200_response_spec.rb
 spec/models/initiate_telegram_connect_request_spec.rb
 spec/models/initiate_whats_app_call200_response_spec.rb
 spec/models/initiate_whats_app_call_request_spec.rb
-spec/models/inline_object10_details_spec.rb
 spec/models/inline_object10_spec.rb
 spec/models/inline_object1_spec.rb
 spec/models/inline_object2_spec.rb
@@ -11848,6 +11847,7 @@ spec/models/inline_object4_spec.rb
 spec/models/inline_object5_spec.rb
 spec/models/inline_object6_spec.rb
 spec/models/inline_object7_spec.rb
+spec/models/inline_object8_details_spec.rb
 spec/models/inline_object8_spec.rb
 spec/models/inline_object9_details_spec.rb
 spec/models/inline_object9_spec.rb
