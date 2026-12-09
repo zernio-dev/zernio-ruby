@@ -1986,6 +1986,18 @@
     "cursor": "query"
   },
   {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/local-services-leads",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/local-services-leads/{leadId}/conversations",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "PATCH",
     "path": "/keywords/{keywordId}",
     "idempotencyRequired": false,
