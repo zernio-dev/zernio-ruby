@@ -6786,6 +6786,30 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/metrics/events/conversion-paths",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/events/survey-answers",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/events/ltv-cohorts",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/events/names",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/tracking/audits",
     "idempotencyRequired": true,
