@@ -1939,6 +1939,18 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/health",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/health-checks",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/tiktok-identities",
     "idempotencyRequired": false,
     "cursor": "query"
