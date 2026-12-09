@@ -28,7 +28,7 @@
 | **assets** | [**AdFieldsCreativeAssets**](AdFieldsCreativeAssets.md) |  | [optional] |
 | **video_id** | **String** | Meta video ID for VIDEO-type ads (TikTok: the ad library &#x60;video_id&#x60;). Null for non-video ads. Callers that need an embeddable MP4 can call GET /{videoId}?fields&#x3D;source with the page access token. | [optional] |
 | **video_url** | **String** | Public Facebook watch URL for VIDEO-type ads (https://www.facebook.com/watch/?v&#x3D;{videoId}). Null for non-video ads. | [optional] |
-| **creative_id** | **String** | Meta ad creative id backing this ad, refreshed from Meta on every sync. Reusable via existingCreativeId on POST /v1/ads/create, and readable raw through GET /v1/ads/creatives/{creativeId}. Ads synced from Meta also carry it as the legacy &#x60;id&#x60; key. | [optional] |
+| **creative_id** | **String** | Meta ad creative id backing this ad. Set on create (POST /v1/ads/create and POST /v1/ads/boost) and refreshed from Meta on every sync.  Reusable via existingCreativeId on POST /v1/ads/create, and readable raw through GET /v1/ads/creatives/{creativeId}. Ads synced from Meta also carry it as the legacy &#x60;id&#x60; key. | [optional] |
 | **creative_features** | **Hash&lt;String, String&gt;** | Meta only. The creativeFeatures map sent at creation (degrees_of_freedom_spec.creative_features_spec). Absent on ads synced from Meta. | [optional] |
 | **catalog** | [**AdFieldsCreativeCatalog**](AdFieldsCreativeCatalog.md) |  | [optional] |
 | **object_type** | **String** | Meta creative object_type (e.g. SHARE, VIDEO, PRIVACY_CHECK_FAIL, POST_DELETED). Use this to render state-aware previews: when Meta moderation strips image/video fields, only thumbnailUrl at 64x64 is available. | [optional] |
