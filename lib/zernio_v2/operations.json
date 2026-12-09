@@ -1836,15 +1836,93 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/page",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ads/managed-accounts/{managedAdAccountId}/merchant-center",
     "idempotencyRequired": false,
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/merchant-center",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ad-accounts/{adAccountId}/app-authorizations/{appId}",
     "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-reviews/{adId}/rechecks",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-reviews/{adId}/disputes",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/page/checks",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/page/portfolios",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/merchant-center/checks",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/conversion-links",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/pause",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/resume",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/spend-stops",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/keep",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/close",
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
@@ -2882,6 +2960,18 @@
   {
     "method": "POST",
     "path": "/metrics/platform-queries/google-search-console/url-inspections",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/platform-queries/campaign-manager-360/standard-report",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/platform-queries/campaign-manager-360/floodlight-report",
     "idempotencyRequired": false,
     "cursor": null
   },

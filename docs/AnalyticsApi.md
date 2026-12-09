@@ -657,7 +657,7 @@ api_instance = Zernio::AnalyticsApi.new
 account_id = 'account_id_example' # String | Zernio account ID of the Campaign Manager 360 connection.
 floodlight_configuration_id = 'floodlight_configuration_id_example' # String | Floodlight configuration ID: the part before the colon of a destination `id` from GET /v1/ads/conversions/destinations.
 opts = {
-  from_date: Date.parse('2013-10-20'), # Date | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+  from_date: Date.parse('2013-10-20'), # Date | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
   to_date: Date.parse('2013-10-20') # Date | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
 }
 
@@ -694,7 +694,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **account_id** | **String** | Zernio account ID of the Campaign Manager 360 connection. |  |
 | **floodlight_configuration_id** | **String** | Floodlight configuration ID: the part before the colon of a destination &#x60;id&#x60; from GET /v1/ads/conversions/destinations. |  |
-| **from_date** | **Date** | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **from_date** | **Date** | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **to_date** | **Date** | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
@@ -734,7 +734,7 @@ api_instance = Zernio::AnalyticsApi.new
 account_id = 'account_id_example' # String | Zernio account ID of the Campaign Manager 360 connection.
 advertiser_id = 'advertiser_id_example' # String | CM360 advertiser ID, as listed in `adAccountId` by GET /v1/ads/conversions/destinations.
 opts = {
-  from_date: Date.parse('2013-10-20'), # Date | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate.
+  from_date: Date.parse('2013-10-20'), # Date | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate.
   to_date: Date.parse('2013-10-20') # Date | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate.
 }
 
@@ -771,7 +771,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **account_id** | **String** | Zernio account ID of the Campaign Manager 360 connection. |  |
 | **advertiser_id** | **String** | CM360 advertiser ID, as listed in &#x60;adAccountId&#x60; by GET /v1/ads/conversions/destinations. |  |
-| **from_date** | **Date** | First day, inclusive (YYYY-MM-DD). Defaults to 28 days before toDate. | [optional] |
+| **from_date** | **Date** | First day, inclusive (YYYY-MM-DD). Defaults to 27 days before toDate. | [optional] |
 | **to_date** | **Date** | Last day, inclusive (YYYY-MM-DD). Defaults to yesterday, Pacific time. At most 366 days after fromDate. | [optional] |
 
 ### Return type
