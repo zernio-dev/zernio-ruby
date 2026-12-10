@@ -9,7 +9,7 @@
 | **media_items** | [**Array&lt;MediaItem&gt;**](MediaItem.md) |  | [optional] |
 | **platforms** | [**Array&lt;UpdatePostRequestPlatformsInner&gt;**](UpdatePostRequestPlatformsInner.md) | Target platforms and accounts for this post. Each item must include platform and accountId. | [optional] |
 | **scheduled_for** | **Time** |  | [optional] |
-| **publish_now** | **Boolean** |  | [optional][default to false] |
+| **publish_now** | **Boolean** | Publishes the post now. Without &#x60;platforms&#x60;, the post&#39;s platforms are kept as they are: when every platform left to publish has failed, this returns 409 &#x60;invalid_resource_state&#x60; and changes nothing. Republish failed platforms with &#x60;POST /v1/posts/{postId}/retry&#x60;. | [optional][default to false] |
 | **is_draft** | **Boolean** | When omitted, the post keeps its current draft status. Send &#x60;false&#x60; to promote a draft to scheduled (combined with &#x60;scheduledFor&#x60;, &#x60;publishNow&#x60;, or a queue). | [optional] |
 | **requires_approval** | **Boolean** | Send true on a draft to submit it for approval: it becomes pending_approval and publishes only after POST /v1/posts/{postId}/review approves it, and fires the post.pending_approval webhook. Cannot be combined with isDraft, publishNow, queuedFromProfile or queueId. Returns 409 when the post is not a draft. | [optional] |
 | **timezone** | **String** |  | [optional] |
