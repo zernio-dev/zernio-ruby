@@ -1758,6 +1758,66 @@
     "cursor": "query"
   },
   {
+    "method": "POST",
+    "path": "/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/instagram-posts/{mediaId}/boost-access",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/instagram-posts/{mediaId}/boost-access/{brandUsername}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/approved-creators",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/approved-creators/{username}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/approved-creators/{username}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/partnership-permissions",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/partnership-permissions",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ad-accounts/{adAccountId}/instagram-identities",
     "idempotencyRequired": false,
