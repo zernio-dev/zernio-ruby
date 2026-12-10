@@ -3577,6 +3577,18 @@
   },
   {
     "method": "GET",
+    "path": "/blogs/{blogId}/deliveries",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/blogs/{blogId}/test",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/operations",
     "idempotencyRequired": false,
     "cursor": null
