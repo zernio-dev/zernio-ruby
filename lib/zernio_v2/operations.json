@@ -661,6 +661,36 @@
   },
   {
     "method": "GET",
+    "path": "/accounts/{accountId}/audience-syncs",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/audience-syncs",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/audience-syncs/{syncId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/audience-syncs/{syncId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/contact-tags",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/accounts/{accountId}/messaging-profile",
     "idempotencyRequired": false,
     "cursor": null
