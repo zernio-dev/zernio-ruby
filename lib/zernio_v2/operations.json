@@ -1734,6 +1734,12 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/accounts/{accountId}/catalogs",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/catalogs/{catalogId}",
     "idempotencyRequired": false,
