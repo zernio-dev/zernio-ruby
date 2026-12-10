@@ -3163,6 +3163,30 @@
   },
   {
     "method": "GET",
+    "path": "/metrics/post-windows",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/metrics/post-windows",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/post-windows/{windowId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/metrics/post-windows/{windowId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/metrics/share-card",
     "idempotencyRequired": false,
     "cursor": null
