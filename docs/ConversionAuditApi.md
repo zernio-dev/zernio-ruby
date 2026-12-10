@@ -14,11 +14,11 @@ All URIs are relative to *https://zernio.com/api*
 
 ## audit_conversion_tracking
 
-> <ConversionAuditAnswer> audit_conversion_tracking(url)
+> <ConversionAuditAnswer> audit_conversion_tracking(url, opts)
 
 Audit a site's ad conversion tracking
 
-Scan any public URL for ad-platform conversion tracking, score its conversion tracking setup, and get a fix prompt to hand to a coding agent.  The API key is optional. Without one, a caller's IP address gets 20 scans a minute. The Zernio MCP server always needs a key, because its sign-in covers the whole connection.  The scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel and checks for visible server-side (Conversions API) tracking.  It names the networks that depend on the browser alone, where ad blockers and browser privacy limits can stop conversions. It estimates no share of lost conversions.  Visitors who decline consent are never treated as a gap.  The scan reads the page only and changes nothing on the site. Like the free page, it publishes the result as the host's public report.  Reading the result:  - `report.visibility: \"limited\"` means some pixels load through a tag manager or a store platform, so only part of the setup is visible from outside. It does not mean the tracking failed or is missing. - `status: \"warn\"` (browser-only) is the gap: the platform is tracked in the browser but not server-side. - `status: \"good\"` (server-side) means conversions reach the platform server-side, which recovers most of that signal. - `networks` and `topFixes` are the per-network setup and ordered fixes exactly as the public report page computes them; read them instead of deriving your own from `report`.  - `fixPrompt` is the same fix prompt the Conversion Tracking Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them. - To fix the gap with Zernio, follow https://docs.zernio.com/products/server-side-tracking/fix-with-agent: a tracking site, its tag, a forwarding rule per network to the pixel the page runs, then a rescan. A network turns `good` once the site's events reached that pixel in the last 7 days. - `publicReport` links the host's public page on is-bleeding.com. A homepage scan that could read the site's pixels becomes that page's snapshot, the same as a scan on is-bleeding.com. Any other scan links the stored snapshot, taken at `scannedAt`, or returns null when the host has none.  Without a key, each IP address also shares one hourly ceiling with every other keyless caller. With a key, a user gets 60 scans a minute. 
+Scan any public URL for ad-platform conversion tracking, score its conversion tracking setup, and get a fix prompt to hand to a coding agent.  The API key is optional. Without one, a caller's IP address gets 20 scans a minute. The Zernio MCP server always needs a key, because its sign-in covers the whole connection.  The scan fetches the page (SSRF-guarded) and its Google Tag Manager containers, and can render it in a headless browser. It finds every ad platform's browser pixel and checks for visible server-side (Conversions API) tracking.  It names the networks that depend on the browser alone, where ad blockers and browser privacy limits can stop conversions. It estimates no share of lost conversions.  Visitors who decline consent are never treated as a gap.  The scan reads the page only and changes nothing on the site.  A scan with an API key is private by default: nothing is stored and no public page is made for the host. Send `public=true` to publish it as the host's public report. A scan without a key publishes, unless it sends `public=false`.  Reading the result:  - `report.visibility: \"limited\"` means some pixels load through a tag manager or a store platform, so only part of the setup is visible from outside. It does not mean the tracking failed or is missing. - `status: \"warn\"` (browser-only) is the gap: the platform is tracked in the browser but not server-side. - `status: \"good\"` (server-side) means conversions reach the platform server-side, which recovers most of that signal. - `networks` and `topFixes` are the per-network setup and ordered fixes exactly as the public report page computes them; read them instead of deriving your own from `report`.  - `fixPrompt` is the same fix prompt the Conversion Tracking Report page shows: this scan's findings, then the steps to send conversions server-side with `POST /v1/events` and to verify them. - To fix the gap with Zernio, follow https://docs.zernio.com/products/server-side-tracking/fix-with-agent: a tracking site, its tag, a forwarding rule per network to the pixel the page runs, then a rescan. A network turns `good` once the site's events reached that pixel in the last 7 days. - `publicReport` links the host's public page on is-bleeding.com, and is null for a private scan. - A published homepage scan that could read the site's pixels becomes that page's snapshot, the same as a scan on is-bleeding.com. Any other published scan links the stored snapshot, taken at `scannedAt`, or returns null when the host has none.  Without a key, each IP address also shares one hourly ceiling with every other keyless caller. With a key, a user gets 60 scans a minute. 
 
 ### Examples
 
@@ -33,10 +33,13 @@ end
 
 api_instance = Zernio::ConversionAuditApi.new
 url = 'example.com' # String | The website address to audit. A bare domain is accepted and normalized to https.
+opts = {
+  public: true # Boolean | `true` publishes the scan as the host's public report on is-bleeding.com. Defaults to `false` with an API key (the scan is private: nothing stored, no public page) and to `true` without one.
+}
 
 begin
   # Audit a site's ad conversion tracking
-  result = api_instance.audit_conversion_tracking(url)
+  result = api_instance.audit_conversion_tracking(url, opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling ConversionAuditApi->audit_conversion_tracking: #{e}"
@@ -47,12 +50,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ConversionAuditAnswer>, Integer, Hash)> audit_conversion_tracking_with_http_info(url)
+> <Array(<ConversionAuditAnswer>, Integer, Hash)> audit_conversion_tracking_with_http_info(url, opts)
 
 ```ruby
 begin
   # Audit a site's ad conversion tracking
-  data, status_code, headers = api_instance.audit_conversion_tracking_with_http_info(url)
+  data, status_code, headers = api_instance.audit_conversion_tracking_with_http_info(url, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ConversionAuditAnswer>
@@ -66,6 +69,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **url** | **String** | The website address to audit. A bare domain is accepted and normalized to https. |  |
+| **public** | **Boolean** | &#x60;true&#x60; publishes the scan as the host&#39;s public report on is-bleeding.com. Defaults to &#x60;false&#x60; with an API key (the scan is private: nothing stored, no public page) and to &#x60;true&#x60; without one. | [optional] |
 
 ### Return type
 
