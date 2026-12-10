@@ -235,6 +235,12 @@
   },
   {
     "method": "GET",
+    "path": "/email/tracking/{trackingId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/address-book/people",
     "idempotencyRequired": false,
     "cursor": null
