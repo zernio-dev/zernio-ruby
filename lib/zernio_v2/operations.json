@@ -6048,6 +6048,18 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/payouts/payees",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/payouts/payees/{payeeId}/onboarding-links",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/balance/hosted-top-ups",
     "idempotencyRequired": false,
@@ -6472,6 +6484,30 @@
     "path": "/billing/invoices",
     "idempotencyRequired": false,
     "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/billing/payment-method-setup-links",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/billing/payment-method-setup-links/{sessionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/billing/details",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/billing/details",
+    "idempotencyRequired": true,
+    "cursor": null
   },
   {
     "method": "GET",
