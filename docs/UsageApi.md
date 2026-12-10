@@ -4,7 +4,7 @@ All URIs are relative to *https://zernio.com/api*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
-| [**get_ads_addon_access**](UsageApi.md#get_ads_addon_access) | **GET** /v1/user/ads-access | Check Ads add-on access |
+| [**get_ads_addon_access**](UsageApi.md#get_ads_addon_access) | **GET** /v1/user/ads-access | Check ads access |
 | [**get_analytics_addon_access**](UsageApi.md#get_analytics_addon_access) | **GET** /v1/user/analytics-access | Check Analytics add-on access |
 | [**get_billing**](UsageApi.md#get_billing) | **GET** /v1/billing | Account billing snapshot (plan, cycle, balance, caps, status) |
 | [**get_billing_details**](UsageApi.md#get_billing_details) | **GET** /v1/billing/details | Get billing details |
@@ -22,9 +22,9 @@ All URIs are relative to *https://zernio.com/api*
 
 > <GetAdsAddonAccess200Response> get_ads_addon_access
 
-Check Ads add-on access
+Check ads access
 
-Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and what the ads add-on would cost on their plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`). 
+Whether the caller can use the Ads endpoints (boosts, campaigns and ad accounts), and, on a legacy plan without ads, what ads would cost on that plan.  A teammate inherits access from the team or workspace that pays (`inheritedFromRootUser`). 
 
 ### Examples
 
@@ -40,7 +40,7 @@ end
 api_instance = Zernio::UsageApi.new
 
 begin
-  # Check Ads add-on access
+  # Check ads access
   result = api_instance.get_ads_addon_access
   p result
 rescue Zernio::ApiError => e
@@ -56,7 +56,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Check Ads add-on access
+  # Check ads access
   data, status_code, headers = api_instance.get_ads_addon_access_with_http_info
   p status_code # => 2xx
   p headers # => { ... }
