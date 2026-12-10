@@ -5832,6 +5832,12 @@
     "cursor": "query"
   },
   {
+    "method": "GET",
+    "path": "/creator-campaigns/{campaignId}/samples/{sampleId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/creator-campaigns/{campaignId}/samples/{sampleId}/approve",
     "idempotencyRequired": false,
