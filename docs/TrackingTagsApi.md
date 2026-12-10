@@ -634,7 +634,7 @@ account_id = 'account_id_example' # String |
 tag_id = 'tag_id_example' # String | Tag id (`TrackingTag.id`).
 opts = {
   ad_account_id: 'ad_account_id_example', # String | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere.
-  aggregation: 'event', # String | Meta only (400 on other platforms): aggregation dimension. Defaults to `event`.
+  aggregation: 'event', # String | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses `event`.
   start_time: 56, # Integer | Unix seconds lower bound.
   end_time: 56 # Integer | Unix seconds upper bound.
 }
@@ -673,7 +673,7 @@ end
 | **account_id** | **String** |  |  |
 | **tag_id** | **String** | Tag id (&#x60;TrackingTag.id&#x60;). |  |
 | **ad_account_id** | **String** | Scopes the lookup on platforms whose tag ids live inside an ad account. Ignored elsewhere. | [optional] |
-| **aggregation** | **String** | Meta only (400 on other platforms): aggregation dimension. Defaults to &#x60;event&#x60;. | [optional][default to &#39;event&#39;] |
+| **aggregation** | **String** | Meta only: aggregation dimension. Omit it for every other platform (sending it there is a 400). When omitted on Meta, the server uses &#x60;event&#x60;. | [optional] |
 | **start_time** | **Integer** | Unix seconds lower bound. | [optional] |
 | **end_time** | **Integer** | Unix seconds upper bound. | [optional] |
 
