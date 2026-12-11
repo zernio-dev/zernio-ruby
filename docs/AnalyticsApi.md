@@ -1979,7 +1979,7 @@ account_id = 'account_id_example' # String | The ID of the LinkedIn personal acc
 opts = {
   aggregation: 'TOTAL', # String | TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY.
   from_date: Date.parse('2024-01-01'), # Date | Start date (YYYY-MM-DD). If omitted, returns lifetime analytics.
-  to_date: Date.parse('2024-01-31'), # Date | End date (YYYY-MM-DD, exclusive). Defaults to today if omitted.
+  to_date: Date.parse('2024-01-31'), # Date | End date (YYYY-MM-DD, inclusive). Defaults to today if omitted.
   start_date: Date.parse('2013-10-20'), # Date | Alias of fromDate, kept for existing callers
   end_date: Date.parse('2013-10-20'), # Date | Alias of toDate, kept for existing callers
   metrics: 'IMPRESSION,REACTION,COMMENT,POST_SAVE,POST_SEND' # String | Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all.
@@ -2019,7 +2019,7 @@ end
 | **account_id** | **String** | The ID of the LinkedIn personal account |  |
 | **aggregation** | **String** | TOTAL (default, lifetime totals) or DAILY (time series). MEMBERS_REACHED not available with DAILY. | [optional][default to &#39;TOTAL&#39;] |
 | **from_date** | **Date** | Start date (YYYY-MM-DD). If omitted, returns lifetime analytics. | [optional] |
-| **to_date** | **Date** | End date (YYYY-MM-DD, exclusive). Defaults to today if omitted. | [optional] |
+| **to_date** | **Date** | End date (YYYY-MM-DD, inclusive). Defaults to today if omitted. | [optional] |
 | **start_date** | **Date** | Alias of fromDate, kept for existing callers | [optional] |
 | **end_date** | **Date** | Alias of toDate, kept for existing callers | [optional] |
 | **metrics** | **String** | Comma-separated metrics: IMPRESSION, MEMBERS_REACHED, REACTION, COMMENT, RESHARE, POST_SAVE, POST_SEND. Omit for all. | [optional] |
