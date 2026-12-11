@@ -6709,6 +6709,12 @@
   },
   {
     "method": "POST",
+    "path": "/posts/{postId}/hide",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/posts/{postId}/edits",
     "idempotencyRequired": true,
     "cursor": null
