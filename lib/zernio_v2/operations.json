@@ -6475,6 +6475,12 @@
   },
   {
     "method": "GET",
+    "path": "/usage/spend",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/billing",
     "idempotencyRequired": false,
     "cursor": null
