@@ -3319,6 +3319,42 @@
   },
   {
     "method": "GET",
+    "path": "/automations/settings",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/automations/settings",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/automations/ai-providers",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/automations/ai-providers",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/automations/ai-providers/{provider}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/automations/ai-providers/{provider}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/automations/catalog",
     "idempotencyRequired": false,
     "cursor": null
@@ -6493,12 +6529,24 @@
   },
   {
     "method": "GET",
+    "path": "/billing/add-ons",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/usage/spend",
     "idempotencyRequired": false,
     "cursor": null
   },
   {
     "method": "GET",
+    "path": "/billing",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
     "path": "/billing",
     "idempotencyRequired": false,
     "cursor": null
