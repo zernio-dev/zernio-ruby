@@ -6366,6 +6366,18 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/log-exports",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/log-exports/{jobId}/link",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/auth/verify",
     "idempotencyRequired": false,
