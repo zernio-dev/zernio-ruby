@@ -5718,6 +5718,12 @@
     "cursor": "query"
   },
   {
+    "method": "POST",
+    "path": "/conversations/purge",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/conversations/{conversationId}",
     "idempotencyRequired": false,
@@ -6735,6 +6741,18 @@
     "method": "DELETE",
     "path": "/workspaces/{workspaceId}",
     "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/inbox-sync",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/inbox-sync",
+    "idempotencyRequired": false,
     "cursor": null
   },
   {

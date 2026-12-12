@@ -7,6 +7,8 @@
 | **enabled** | **Boolean** |  | [optional] |
 | **phone_number** | **String** |  | [optional] |
 | **pstn_forward_to** | **String** |  | [optional] |
+| **sip_auth_username** | **String** | SIP digest auth username for a sip: forward destination, or null if not set. | [optional] |
+| **sip_auth_password_configured** | **Boolean** | True when a SIP digest password is stored. The password itself is never returned. | [optional] |
 | **ring_in_browser** | **Boolean** |  | [optional] |
 | **recording_enabled** | **Boolean** |  | [optional] |
 | **transcription_enabled** | **Boolean** |  | [optional] |
@@ -31,6 +33,8 @@ instance = Zernio::EnableVoiceOnNumber200Response.new(
   enabled: null,
   phone_number: null,
   pstn_forward_to: null,
+  sip_auth_username: null,
+  sip_auth_password_configured: null,
   ring_in_browser: null,
   recording_enabled: null,
   transcription_enabled: null,
