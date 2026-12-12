@@ -13,7 +13,18 @@ RSpec.describe 'ZernioV2 list deserialization' do
         profilePicture: 'https://example.com/acme.png',
         profileUrl: 'https://facebook.com/acme',
         status: 'connected',
+        parkedAt: nil,
         platformStatus: 'active',
+        parentAccountId: nil,
+        isActive: true,
+        needsReconnection: false,
+        tokenExpiresAt: nil,
+        isEnabled: true,
+        managedByZernio: false,
+        requestedScopeAreas: nil,
+        oauthAppId: nil,
+        rateLimitedUntil: nil,
+        messagingRestriction: nil,
         createdAt: '2026-03-30T11:45:08.781Z',
         updatedAt: '2026-04-10T09:55:19.170Z'
       }
