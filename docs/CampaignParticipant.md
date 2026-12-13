@@ -8,6 +8,7 @@
 | **campaign_id** | **String** |  |  |
 | **creator** | [**CampaignParticipantCreator**](CampaignParticipantCreator.md) |  |  |
 | **status** | **String** |  |  |
+| **paid_outside** | **Boolean** | True when the brand pays this creator directly outside Zernio on a treasury campaign. |  |
 | **joined_at** | **Time** |  |  |
 | **accounts** | [**Array&lt;CampaignParticipantAccountsInner&gt;**](CampaignParticipantAccountsInner.md) | Social accounts the creator connected, verified once Zernio confirmed the creator owns them. |  |
 | **balances** | [**CampaignParticipantBalances**](CampaignParticipantBalances.md) |  |  |
@@ -25,6 +26,7 @@ instance = Zernio::CampaignParticipant.new(
   campaign_id: null,
   creator: null,
   status: null,
+  paid_outside: null,
   joined_at: null,
   accounts: null,
   balances: null,
