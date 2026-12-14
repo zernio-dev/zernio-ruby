@@ -6840,6 +6840,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/posts/{postId}/poll",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/posts/{postId}/reviews",
     "idempotencyRequired": false,

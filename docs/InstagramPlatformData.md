@@ -22,6 +22,8 @@
 | **branded_content_sponsors** | **Array&lt;String&gt;** | Up to 2 brands to tag as sponsors, each an Instagram username (leading @ optional) or a numeric Instagram user ID. Sponsors must be professional (Business or Creator) accounts.  - Usernames are resolved at publish time via the Business Discovery API on the publishing account. A sponsor that cannot be resolved (private, personal, or nonexistent account) fails the post with a user error naming it. - A brand that has pre-approved the creator shows as \&quot;Paid partnership with @brand\&quot; immediately; otherwise the plain label shows and the brand receives an approval request.  Sets isPaidPartnership. Same login and content-type rules as isPaidPartnership.  | [optional] |
 | **comments_enabled** | **Boolean** | When false, comments are turned off on the post right after it is published (Meta&#39;s comment_enabled on the media object).  - Applies to feed posts, Reels and carousels; ignored for Stories, which have no comments. - Works with both Instagram connection methods. - Best-effort: if the toggle fails after a successful publish, the post still succeeds and stays live with comments on.  | [optional][default to true] |
 | **location_id** | **String** | Tags the post with a location: the ID of a Facebook Page that has location data (digits only), sent to Instagram as location_id.  - Applies to feed posts, Reels, and the carousel as a whole. - Stories and individual carousel slides are unsupported (a Story with locationId is rejected with a 400). - A Page without location data, or that does not exist, fails the post with a user error at publish time.  | [optional] |
+| **poll** | [**InstagramPlatformDataPoll**](InstagramPlatformDataPoll.md) |  | [optional] |
+| **poll_not_attached** | **Boolean** | Output only. Set to true by Zernio when Instagram published the post without the poll it was sent. | [optional][readonly] |
 
 ## Example
 
@@ -46,7 +48,9 @@ instance = Zernio::InstagramPlatformData.new(
   is_paid_partnership: true,
   branded_content_sponsors: [nike, 17841400000000000],
   comments_enabled: false,
-  location_id: 105890561436614
+  location_id: 105890561436614,
+  poll: null,
+  poll_not_attached: null
 )
 ```
 
