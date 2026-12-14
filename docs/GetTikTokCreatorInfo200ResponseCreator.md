@@ -7,7 +7,7 @@
 | **nickname** | **String** | Creator display name | [optional] |
 | **avatar_url** | **String** | Creator avatar URL | [optional] |
 | **is_verified** | **Boolean** | Whether the creator is verified | [optional] |
-| **can_post_more** | **Boolean** | Whether the creator can publish more posts right now | [optional] |
+| **can_post_more** | **Boolean** | False while a recorded restriction blocks publishing now: the last 3 publishes failed with the same account-level error (such as a ban) and the latest was under 24 hours ago. When TikTok itself says the creator cannot post more, the request fails with rate_limited instead. | [optional] |
 
 ## Example
 

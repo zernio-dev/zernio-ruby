@@ -753,7 +753,7 @@
     "method": "GET",
     "path": "/accounts/{accountId}/profile-lookups",
     "idempotencyRequired": false,
-    "cursor": null
+    "cursor": "query"
   },
   {
     "method": "GET",
