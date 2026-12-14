@@ -2810,7 +2810,7 @@
   {
     "method": "POST",
     "path": "/ads/changes/confirmations",
-    "idempotencyRequired": false,
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
