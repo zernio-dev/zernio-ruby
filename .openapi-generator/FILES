@@ -72,6 +72,8 @@ docs/AdInsightsApi.md
 docs/AdIssues.md
 docs/AdIssuesIssuesInfoInner.md
 docs/AdKeyword.md
+docs/AdKeywordListItem.md
+docs/AdKeywordListItemAllOfMetrics.md
 docs/AdKeywordMetrics.md
 docs/AdKeywordQuality.md
 docs/AdLead.md
@@ -4848,6 +4850,8 @@ lib/zernio-sdk/models/ad_funnel_counts.rb
 lib/zernio-sdk/models/ad_issues.rb
 lib/zernio-sdk/models/ad_issues_issues_info_inner.rb
 lib/zernio-sdk/models/ad_keyword.rb
+lib/zernio-sdk/models/ad_keyword_list_item.rb
+lib/zernio-sdk/models/ad_keyword_list_item_all_of_metrics.rb
 lib/zernio-sdk/models/ad_keyword_metrics.rb
 lib/zernio-sdk/models/ad_keyword_quality.rb
 lib/zernio-sdk/models/ad_lead.rb
@@ -9532,6 +9536,8 @@ spec/models/ad_fields_tracking_spec.rb
 spec/models/ad_funnel_counts_spec.rb
 spec/models/ad_issues_issues_info_inner_spec.rb
 spec/models/ad_issues_spec.rb
+spec/models/ad_keyword_list_item_all_of_metrics_spec.rb
+spec/models/ad_keyword_list_item_spec.rb
 spec/models/ad_keyword_metrics_spec.rb
 spec/models/ad_keyword_quality_spec.rb
 spec/models/ad_keyword_spec.rb

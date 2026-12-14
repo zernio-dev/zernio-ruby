@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **keywords** | [**Array&lt;AdKeyword&gt;**](AdKeyword.md) |  | [optional] |
+| **keywords** | [**Array&lt;AdKeywordListItem&gt;**](AdKeywordListItem.md) |  | [optional] |
 | **pagination** | [**Pagination**](Pagination.md) |  | [optional] |
 
 ## Example
