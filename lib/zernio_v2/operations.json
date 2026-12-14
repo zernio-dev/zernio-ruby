@@ -1782,6 +1782,12 @@
     "cursor": "query"
   },
   {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/partnership-ads/content",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code",
     "idempotencyRequired": true,
