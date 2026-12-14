@@ -3156,6 +3156,12 @@
     "cursor": "body"
   },
   {
+    "method": "POST",
+    "path": "/metrics/platform-queries/google-search-console",
+    "idempotencyRequired": false,
+    "cursor": "body"
+  },
+  {
     "method": "GET",
     "path": "/metrics/platform-queries/google-analytics/metadata",
     "idempotencyRequired": false,
