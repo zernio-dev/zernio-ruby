@@ -6768,12 +6768,6 @@
     "cursor": null
   },
   {
-    "method": "POST",
-    "path": "/workspaces/{workspaceId}/api-keys",
-    "idempotencyRequired": false,
-    "cursor": null
-  },
-  {
     "method": "GET",
     "path": "/posts",
     "idempotencyRequired": false,
