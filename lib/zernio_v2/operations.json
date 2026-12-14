@@ -3048,6 +3048,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/ad-sets/{adSetId}/ad-results",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-sets/{adSetId}/validations",
     "idempotencyRequired": false,
