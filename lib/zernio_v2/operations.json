@@ -2538,6 +2538,18 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/accounts/{accountId}/meta-campaigns/{campaignId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/meta-ad-sets/{adSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/ad-accounts/validations",
     "idempotencyRequired": false,
@@ -4232,6 +4244,12 @@
   {
     "method": "GET",
     "path": "/phone-numbers/search",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/phone-numbers/masked-search",
     "idempotencyRequired": false,
     "cursor": null
   },
