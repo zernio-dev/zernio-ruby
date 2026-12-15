@@ -1590,6 +1590,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/ad-sets",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "POST",
     "path": "/campaign-results",
     "idempotencyRequired": true,
