@@ -426,6 +426,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/connections/{connectionId}/options",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "POST",
     "path": "/connections/{connectionId}/complete",
     "idempotencyRequired": false,
