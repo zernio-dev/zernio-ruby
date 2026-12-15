@@ -255,7 +255,7 @@ api_instance = Zernio::WhatsAppFlowsApi.new
 flow_id = 'flow_id_example' # String | Flow ID
 account_id = 'account_id_example' # String | WhatsApp account ID
 opts = {
-  fields: 'fields_example' # String | Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri)
+  fields: 'fields_example' # String | Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400.
 }
 
 begin
@@ -291,7 +291,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **flow_id** | **String** | Flow ID |  |
 | **account_id** | **String** | WhatsApp account ID |  |
-| **fields** | **String** | Comma-separated fields to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri) | [optional] |
+| **fields** | **String** | Comma-separated fields of the flow to return (default: id,name,status,categories,validation_errors,json_version,preview,data_api_version,endpoint_uri). Subfields can be one level deep, such as preview{preview_url}; deeper nesting answers 400. | [optional] |
 
 ### Return type
 
