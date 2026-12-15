@@ -5521,6 +5521,12 @@
   },
   {
     "method": "GET",
+    "path": "/contacts/opt-outs/export",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/contacts/{contactId}",
     "idempotencyRequired": false,
     "cursor": null
@@ -6465,6 +6471,12 @@
     "method": "POST",
     "path": "/log-exports",
     "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/logs/export",
+    "idempotencyRequired": false,
     "cursor": null
   },
   {
