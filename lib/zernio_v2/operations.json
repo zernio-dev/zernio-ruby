@@ -4902,6 +4902,12 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/mentions/replies",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/reviews",
     "idempotencyRequired": false,
