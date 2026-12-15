@@ -6253,6 +6253,12 @@
   },
   {
     "method": "GET",
+    "path": "/balance/top-ups/{topupId}/receipt/pdf",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/balance/auto-recharge",
     "idempotencyRequired": false,
     "cursor": null
