@@ -2863,6 +2863,12 @@
   },
   {
     "method": "GET",
+    "path": "/campaigns/{campaignId}/live-status",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/campaigns/{campaignId}/targeting",
     "idempotencyRequired": false,
     "cursor": null
@@ -3038,6 +3044,12 @@
   {
     "method": "DELETE",
     "path": "/ad-sets/{adSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-sets/{adSetId}/live-status",
     "idempotencyRequired": false,
     "cursor": null
   },
