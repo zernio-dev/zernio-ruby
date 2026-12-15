@@ -2509,6 +2509,18 @@
   },
   {
     "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/creative-tests",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/creative-tests/{testId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/ad-accounts/{adAccountId}/boosts",
     "idempotencyRequired": true,
     "cursor": null
