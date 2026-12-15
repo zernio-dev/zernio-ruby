@@ -9,6 +9,8 @@
 | **search_match** | **Boolean** | Lets Apple match the ad group to searches from the app&#39;s metadata. Off when omitted. | [optional] |
 | **devices** | **Array&lt;String&gt;** | The devices the ad group shows on. | [optional] |
 | **customer_type** | **String** | Who the new ad group reaches: &#x60;all&#x60; (the default), &#x60;new&#x60; (people who never downloaded the campaign&#39;s app) or &#x60;returning&#x60; (people who already did). | [optional] |
+| **french_business** | **Boolean** | The new campaign&#39;s Sapin Law answer: &#x60;true&#x60; when the advertiser is a French business, &#x60;false&#x60; when not, unanswered when omitted. Apple may limit or pause delivery in France while it is unanswered, and takes it only at creation (change it later in Apple Ads). | [optional] |
+| **invoice_detail** | [**AppleAdsInvoiceDetail**](AppleAdsInvoiceDetail.md) |  | [optional] |
 
 ## Example
 
@@ -20,7 +22,9 @@ instance = Zernio::AppleAdsPlatformData.new(
   default_bid: 1.5,
   search_match: null,
   devices: null,
-  customer_type: null
+  customer_type: null,
+  french_business: null,
+  invoice_detail: null
 )
 ```
 

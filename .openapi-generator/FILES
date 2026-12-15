@@ -303,6 +303,7 @@ docs/AppLovinAdsPlatformDataTracking.md
 docs/AppealSmsRegistration200Response.md
 docs/AppealSmsRegistrationRequest.md
 docs/AppleAdsCampaignPlatformData.md
+docs/AppleAdsInvoiceDetail.md
 docs/AppleAdsPlatformData.md
 docs/ApplyGoogleRecommendations200Response.md
 docs/ApplyGoogleRecommendationsRequest.md
@@ -5077,6 +5078,7 @@ lib/zernio-sdk/models/app_lovin_ads_platform_data_tracking.rb
 lib/zernio-sdk/models/appeal_sms_registration200_response.rb
 lib/zernio-sdk/models/appeal_sms_registration_request.rb
 lib/zernio-sdk/models/apple_ads_campaign_platform_data.rb
+lib/zernio-sdk/models/apple_ads_invoice_detail.rb
 lib/zernio-sdk/models/apple_ads_platform_data.rb
 lib/zernio-sdk/models/apply_google_recommendations200_response.rb
 lib/zernio-sdk/models/apply_google_recommendations_request.rb
@@ -9765,6 +9767,7 @@ spec/models/app_lovin_ads_platform_data_tracking_spec.rb
 spec/models/appeal_sms_registration200_response_spec.rb
 spec/models/appeal_sms_registration_request_spec.rb
 spec/models/apple_ads_campaign_platform_data_spec.rb
+spec/models/apple_ads_invoice_detail_spec.rb
 spec/models/apple_ads_platform_data_spec.rb
 spec/models/apply_google_recommendations200_response_spec.rb
 spec/models/apply_google_recommendations_request_recommendations_inner_spec.rb
