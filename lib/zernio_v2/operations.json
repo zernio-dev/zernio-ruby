@@ -6547,6 +6547,18 @@
   },
   {
     "method": "GET",
+    "path": "/content-retention",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/content-retention",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/api-keys",
     "idempotencyRequired": false,
     "cursor": "query"
