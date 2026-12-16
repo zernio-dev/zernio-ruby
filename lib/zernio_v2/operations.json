@@ -2323,6 +2323,24 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/apple-impression-share",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/apple-search-term-popularity",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/apple-low-volume-search-terms",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/local-services-leads",
     "idempotencyRequired": false,
     "cursor": "query"
