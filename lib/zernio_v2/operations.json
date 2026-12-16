@@ -6241,7 +6241,13 @@
   },
   {
     "method": "GET",
-    "path": "/metrics/creator-campaigns",
+    "path": "/creator-campaigns/{campaignId}/submission-ads",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/creator-campaigns/{campaignId}/ad-launches",
     "idempotencyRequired": false,
     "cursor": "query"
   },
@@ -6250,6 +6256,12 @@
     "path": "/creator-campaigns/{campaignId}/ad-launches",
     "idempotencyRequired": true,
     "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/metrics/creator-campaigns",
+    "idempotencyRequired": false,
+    "cursor": "query"
   },
   {
     "method": "GET",
