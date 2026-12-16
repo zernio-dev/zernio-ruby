@@ -1824,6 +1824,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/accounts/{accountId}/partnership-content",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/accounts/{accountId}/instagram-posts/{mediaId}/partnership-ad-code",
     "idempotencyRequired": true,
@@ -1947,6 +1953,12 @@
     "method": "GET",
     "path": "/catalogs/{catalogId}/product-sets",
     "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/catalogs/{catalogId}/product-sets",
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
@@ -2190,7 +2202,25 @@
     "cursor": "query"
   },
   {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/value-rule-sets",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
     "path": "/ad-accounts/{adAccountId}/value-rule-sets/{valueRuleSetId}",
     "idempotencyRequired": false,
     "cursor": null
