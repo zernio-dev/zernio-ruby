@@ -1783,6 +1783,30 @@
   },
   {
     "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/rf-predictions",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/rf-predictions/{predictionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/rf-predictions/{predictionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/rf-predictions/{predictionId}/reservations",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/ad-accounts/{adAccountId}/previews",
     "idempotencyRequired": false,
     "cursor": null
