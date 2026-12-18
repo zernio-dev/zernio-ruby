@@ -79,7 +79,9 @@ All URIs are relative to *https://zernio.com/api*
 | [**on_campaign_submission_received**](WebhookEventsApi.md#on_campaign_submission_received) | **POST** /campaign_submission.received | Campaign submission received event |
 | [**on_campaign_submission_rejected**](WebhookEventsApi.md#on_campaign_submission_rejected) | **POST** /campaign_submission.rejected | Campaign submission rejected event |
 | [**on_campaign_updated**](WebhookEventsApi.md#on_campaign_updated) | **POST** /campaign.updated | Campaign updated event |
+| [**on_comment_deleted**](WebhookEventsApi.md#on_comment_deleted) | **POST** /comment.deleted | Comment deleted event |
 | [**on_comment_received**](WebhookEventsApi.md#on_comment_received) | **POST** /comment.received | Comment received event |
+| [**on_comment_updated**](WebhookEventsApi.md#on_comment_updated) | **POST** /comment.updated | Comment updated event |
 | [**on_commerce_order_created**](WebhookEventsApi.md#on_commerce_order_created) | **POST** /commerce.order.created | Commerce order created event |
 | [**on_commerce_order_refunded**](WebhookEventsApi.md#on_commerce_order_refunded) | **POST** /commerce.order.refunded | Commerce order refunded event |
 | [**on_commerce_order_updated**](WebhookEventsApi.md#on_commerce_order_updated) | **POST** /commerce.order.updated | Commerce order updated event |
@@ -5289,6 +5291,74 @@ nil (empty response body)
 - **Accept**: Not defined
 
 
+## on_comment_deleted
+
+> on_comment_deleted(webhook_payload_comment_deleted)
+
+Comment deleted event
+
+A comment on a tracked post was deleted on the platform.  ### Platform notes  Delivered for Facebook and TikTok. `comment` identifies the comment and its post; it carries no text or author. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_comment_deleted =  # WebhookPayloadCommentDeleted | 
+
+begin
+  # Comment deleted event
+  api_instance.on_comment_deleted(webhook_payload_comment_deleted)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_comment_deleted: #{e}"
+end
+```
+
+#### Using the on_comment_deleted_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_comment_deleted_with_http_info(webhook_payload_comment_deleted)
+
+```ruby
+begin
+  # Comment deleted event
+  data, status_code, headers = api_instance.on_comment_deleted_with_http_info(webhook_payload_comment_deleted)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_comment_deleted_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_comment_deleted** | [**WebhookPayloadCommentDeleted**](WebhookPayloadCommentDeleted.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
 ## on_comment_received
 
 > on_comment_received(webhook_payload_comment)
@@ -5342,6 +5412,74 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **webhook_payload_comment** | [**WebhookPayloadComment**](WebhookPayloadComment.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_comment_updated
+
+> on_comment_updated(webhook_payload_comment_updated)
+
+Comment updated event
+
+A comment on a tracked post was edited, hidden or unhidden.  ### Platform notes  Delivered for Facebook (edits, hides and unhides) and TikTok (hides and unhides only: TikTok comments cannot be edited). Instagram, YouTube, Threads and LinkedIn send no such signal.  ### Payload notes  `comment` has the shape of a `comment.received` comment, as the comment is after the change, plus `change` (`edited`, `hidden` or `unhidden`) and `isHidden`. After an edit `comment.text` is the new text. A hide or unhide event can arrive without text or author.  Comment automations never run on this event. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_comment_updated =  # WebhookPayloadCommentUpdated | 
+
+begin
+  # Comment updated event
+  api_instance.on_comment_updated(webhook_payload_comment_updated)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_comment_updated: #{e}"
+end
+```
+
+#### Using the on_comment_updated_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_comment_updated_with_http_info(webhook_payload_comment_updated)
+
+```ruby
+begin
+  # Comment updated event
+  data, status_code, headers = api_instance.on_comment_updated_with_http_info(webhook_payload_comment_updated)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_comment_updated_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_comment_updated** | [**WebhookPayloadCommentUpdated**](WebhookPayloadCommentUpdated.md) |  |  |
 
 ### Return type
 
