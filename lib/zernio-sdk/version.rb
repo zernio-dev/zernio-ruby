@@ -11,5 +11,5 @@ Generator version: 7.19.0
 =end
 
 module Zernio
-  VERSION = '0.1.453'
+  VERSION = '0.1.454'
 end
