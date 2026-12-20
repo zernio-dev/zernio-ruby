@@ -22,7 +22,7 @@ jq '
       if (.value | type) == "object"
          and .value.type == "string"
          and (.value.enum | type) == "array"
-         and any(.value.enum[]; (type == "string") and (test("[^\\u0000-\\u007f]") or (test("[A-Za-z]") | not)))
+         and any(.value.enum[]; (type == "string") and (test("[^ -~]") or (test("[A-Za-z]") | not)))
       then
         .value |= del(.enum)
       else
