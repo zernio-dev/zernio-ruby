@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **email** | **String** |  | [optional] |
+| **name** | **String** |  | [optional] |
 
 ## Example
 
@@ -14,7 +15,8 @@ require 'zernio-sdk'
 
 instance = Zernio::ApiKeyCreatedBy.new(
   id: null,
-  email: null
+  email: null,
+  name: null
 )
 ```
 

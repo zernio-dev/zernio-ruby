@@ -81,11 +81,11 @@ end
 
 ## delete_api_key
 
-> <DeleteAccountGroup200Response> delete_api_key(key_id)
+> <DeleteApiKey200Response> delete_api_key(key_id, opts)
 
 Delete key
 
-Permanently revokes and deletes an API key. The team owner can revoke any team member's key; a non-owner member can only revoke their own.
+Permanently deletes an API key (active or already revoked). Deleting an active key revokes it immediately before removing it. Pass `revokeOnly=true` to revoke an active key while keeping its revocation record.  The team owner can delete any team member's key; a non-owner member can only delete their own. Keys outside the caller's team return 404. 
 
 ### Examples
 
@@ -100,10 +100,13 @@ end
 
 api_instance = Zernio::APIKeysApi.new
 key_id = 'key_id_example' # String | 
+opts = {
+  revoke_only: true # Boolean | When true, revokes an active key and keeps its revocation record instead of deleting the key permanently.
+}
 
 begin
   # Delete key
-  result = api_instance.delete_api_key(key_id)
+  result = api_instance.delete_api_key(key_id, opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling APIKeysApi->delete_api_key: #{e}"
@@ -114,15 +117,15 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<DeleteAccountGroup200Response>, Integer, Hash)> delete_api_key_with_http_info(key_id)
+> <Array(<DeleteApiKey200Response>, Integer, Hash)> delete_api_key_with_http_info(key_id, opts)
 
 ```ruby
 begin
   # Delete key
-  data, status_code, headers = api_instance.delete_api_key_with_http_info(key_id)
+  data, status_code, headers = api_instance.delete_api_key_with_http_info(key_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <DeleteAccountGroup200Response>
+  p data # => <DeleteApiKey200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling APIKeysApi->delete_api_key_with_http_info: #{e}"
 end
@@ -133,10 +136,11 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **key_id** | **String** |  |  |
+| **revoke_only** | **Boolean** | When true, revokes an active key and keeps its revocation record instead of deleting the key permanently. | [optional][default to false] |
 
 ### Return type
 
-[**DeleteAccountGroup200Response**](DeleteAccountGroup200Response.md)
+[**DeleteApiKey200Response**](DeleteApiKey200Response.md)
 
 ### Authorization
 
@@ -150,11 +154,11 @@ end
 
 ## list_api_keys
 
-> <ListApiKeys200Response> list_api_keys
+> <ListApiKeys200Response> list_api_keys(opts)
 
 List keys
 
-Returns API keys with a preview only, not the full key value. For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field.
+Returns API keys with a preview only, not the full key value. By default revoked keys are omitted; pass `includeRevoked=true`, `status=revoked`, or `status=all` to include them.  For a regular team member this is their own keys; for the team owner this is every team member's keys, each carrying a `createdBy` field. 
 
 ### Examples
 
@@ -168,10 +172,14 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::APIKeysApi.new
+opts = {
+  status: 'active', # String | Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked.
+  include_revoked: true # Boolean | When true, includes revoked keys alongside active keys. Ignored when status is set.
+}
 
 begin
   # List keys
-  result = api_instance.list_api_keys
+  result = api_instance.list_api_keys(opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling APIKeysApi->list_api_keys: #{e}"
@@ -182,12 +190,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ListApiKeys200Response>, Integer, Hash)> list_api_keys_with_http_info
+> <Array(<ListApiKeys200Response>, Integer, Hash)> list_api_keys_with_http_info(opts)
 
 ```ruby
 begin
   # List keys
-  data, status_code, headers = api_instance.list_api_keys_with_http_info
+  data, status_code, headers = api_instance.list_api_keys_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ListApiKeys200Response>
@@ -198,7 +206,10 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **status** | **String** | Filter keys by status. When omitted, returns all non-revoked keys unless includeRevoked is true. Takes precedence over includeRevoked. | [optional] |
+| **include_revoked** | **Boolean** | When true, includes revoked keys alongside active keys. Ignored when status is set. | [optional][default to false] |
 
 ### Return type
 

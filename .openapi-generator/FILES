@@ -295,6 +295,7 @@ docs/ApiKeyCreatedBy.md
 docs/ApiKeyProfileIdsInner.md
 docs/ApiKeyRateLimitError.md
 docs/ApiKeyRateLimitErrorDetails.md
+docs/ApiKeyRevokedBy.md
 docs/AppLovinAdsPlatformData.md
 docs/AppLovinAdsPlatformDataAssetsInner.md
 docs/AppLovinAdsPlatformDataAssetsInnerOneOf.md
@@ -1425,6 +1426,7 @@ docs/DeleteAdNegativeKeywordList200Response.md
 docs/DeleteAdSet200Response.md
 docs/DeleteAdVideo200Response.md
 docs/DeleteAiProviderKey200Response.md
+docs/DeleteApiKey200Response.md
 docs/DeleteAutomationTemplate200Response.md
 docs/DeleteBrandedCallingEnterprise200Response.md
 docs/DeleteCommerceCatalogSync200Response.md
@@ -5075,6 +5077,7 @@ lib/zernio-sdk/models/api_key_created_by.rb
 lib/zernio-sdk/models/api_key_profile_ids_inner.rb
 lib/zernio-sdk/models/api_key_rate_limit_error.rb
 lib/zernio-sdk/models/api_key_rate_limit_error_details.rb
+lib/zernio-sdk/models/api_key_revoked_by.rb
 lib/zernio-sdk/models/app_lovin_ads_platform_data.rb
 lib/zernio-sdk/models/app_lovin_ads_platform_data_assets_inner.rb
 lib/zernio-sdk/models/app_lovin_ads_platform_data_assets_inner_one_of.rb
@@ -6184,6 +6187,7 @@ lib/zernio-sdk/models/delete_ad_negative_keyword_list200_response.rb
 lib/zernio-sdk/models/delete_ad_set200_response.rb
 lib/zernio-sdk/models/delete_ad_video200_response.rb
 lib/zernio-sdk/models/delete_ai_provider_key200_response.rb
+lib/zernio-sdk/models/delete_api_key200_response.rb
 lib/zernio-sdk/models/delete_automation_template200_response.rb
 lib/zernio-sdk/models/delete_branded_calling_enterprise200_response.rb
 lib/zernio-sdk/models/delete_commerce_catalog_sync200_response.rb
@@ -9768,6 +9772,7 @@ spec/models/api_key_created_by_spec.rb
 spec/models/api_key_profile_ids_inner_spec.rb
 spec/models/api_key_rate_limit_error_details_spec.rb
 spec/models/api_key_rate_limit_error_spec.rb
+spec/models/api_key_revoked_by_spec.rb
 spec/models/api_key_spec.rb
 spec/models/app_lovin_ads_platform_data_assets_inner_one_of_spec.rb
 spec/models/app_lovin_ads_platform_data_assets_inner_spec.rb
@@ -10878,6 +10883,7 @@ spec/models/delete_ad_negative_keyword_list200_response_spec.rb
 spec/models/delete_ad_set200_response_spec.rb
 spec/models/delete_ad_video200_response_spec.rb
 spec/models/delete_ai_provider_key200_response_spec.rb
+spec/models/delete_api_key200_response_spec.rb
 spec/models/delete_automation_template200_response_spec.rb
 spec/models/delete_branded_calling_enterprise200_response_spec.rb
 spec/models/delete_commerce_catalog_sync200_response_spec.rb
