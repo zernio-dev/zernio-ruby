@@ -2964,6 +2964,24 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/ads/changes/{changeId}/request-approval",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/changes/{changeId}/approve",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/changes/{changeId}/reject",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/campaigns/{campaignId}",
     "idempotencyRequired": false,
@@ -6956,6 +6974,18 @@
   {
     "method": "PATCH",
     "path": "/workspaces/{workspaceId}/inbox-sync",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/ad-change-approval",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/ad-change-approval",
     "idempotencyRequired": false,
     "cursor": null
   },
