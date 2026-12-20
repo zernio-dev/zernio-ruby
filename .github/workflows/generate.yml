@@ -27,7 +27,9 @@ jobs:
           # Explicit ref: for repository_dispatch, the default github.sha is
           # resolved at dispatch time, so a run queued behind another run
           # checks out a tip that misses the earlier push and then conflicts.
-          ref: main
+          # For workflow_dispatch on a non-main branch, check out that branch
+          # so PR branches can dry-run regeneration without mutating main.
+          ref: ${{ github.event_name == 'repository_dispatch' && 'main' || github.ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
@@ -209,12 +211,12 @@ jobs:
           fi
 
       - name: Update gem version
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.changes.outputs.has_changes == 'true' && (github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/main')
         run: |
           sed -i "s/VERSION = '.*'/VERSION = '${{ steps.version.outputs.gem_version }}'/" lib/zernio-sdk/version.rb lib/zernio_v2/version.rb
 
       - name: Commit and push
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.changes.outputs.has_changes == 'true' && (github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/main')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -235,20 +237,20 @@ jobs:
           done
 
       - name: Setup RubyGems credentials
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.changes.outputs.has_changes == 'true' && (github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/main')
         run: |
           mkdir -p ~/.gem
           echo -e "---\n:rubygems_api_key: ${{ secrets.RUBYGEMS_API_KEY }}" > ~/.gem/credentials
           chmod 0600 ~/.gem/credentials
 
       - name: Build and publish zernio-sdk (primary)
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.changes.outputs.has_changes == 'true' && (github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/main')
         run: |
           gem build zernio-sdk.gemspec
           gem push zernio-sdk-${{ steps.version.outputs.gem_version }}.gem
 
       - name: Build and publish late-sdk (legacy alias)
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.changes.outputs.has_changes == 'true' && (github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/main')
         run: |
           # Copy the gemspec with s.name swapped to "late-sdk" so the legacy gem
           # keeps being published at the same version.
@@ -259,7 +261,7 @@ jobs:
           rm -f late-sdk.gemspec
 
       - name: Create GitHub Release
-        if: steps.changes.outputs.has_changes == 'true'
+        if: steps.changes.outputs.has_changes == 'true' && (github.event_name == 'repository_dispatch' || github.ref == 'refs/heads/main')
         uses: softprops/action-gh-release@v1
         with:
           tag_name: ${{ steps.version.outputs.new_version }}

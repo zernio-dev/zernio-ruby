@@ -11,8 +11,31 @@ trap 'rm -rf "$out"' EXIT
 
 digit_property_name_mappings="$(jq -r '[.. | objects | .properties? | objects | keys[] | select(test("^[0-9]"))] | unique | map("\(.)=value_\(.)") | join(",")' "$spec")"
 
-java ${JAVA_OPTS:-} -jar "$jar" generate \
-  -i "$spec" \
+# OpenAPI Generator's Ruby codegen turns standalone string enums whose values
+# contain non-ASCII characters or lack ASCII letters (e.g. localized
+# GoogleStructuredSnippetHeader values) into invalid Ruby constant names
+# (` = "???".freeze`, `27 = ...`). Strip `.enum` from those component schemas
+# so they generate as plain String and preserve UTF-8 values verbatim.
+jq '
+  if (.components.schemas | type) == "object" then
+    .components.schemas |= with_entries(
+      if (.value | type) == "object"
+         and .value.type == "string"
+         and (.value.enum | type) == "array"
+         and any(.value.enum[]; (type == "string") and (test("[^\\u0000-\\u007f]") or (test("[A-Za-z]") | not)))
+      then
+        .value |= del(.enum)
+      else
+        .
+      end
+    )
+  else
+    .
+  end
+' "$spec" > "$out/spec.json"
+
+java -Dfile.encoding=UTF-8 ${JAVA_OPTS:-} -jar "$jar" generate \
+  -i "$out/spec.json" \
   -g ruby \
   -o "$out" \
   --skip-validate-spec \
