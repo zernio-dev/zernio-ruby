@@ -20,7 +20,7 @@
 | **brand_name** | **String** | The brand or trading name the ads and the website show, when it differs from the legal name. | [optional] |
 | **applying_for** | **String** | &#x60;own&#x60; for your own business, &#x60;client&#x60; when you apply for a client&#39;s business (an agency or freelancer). | [optional] |
 | **client_note** | **String** | Required with &#x60;applyingFor: client&#x60;: how you work with that client, in a sentence. | [optional] |
-| **accept_fee** | **Boolean** | Must be true: accepts the Zernio fee on media spend. |  |
+| **accept_fee** | **Boolean** | Must be true to confirm that ad spend is charged to your balance at the amount the ad platforms bill. |  |
 | **switch_billing** | **Boolean** | True to switch a per-seat workspace to usage-based billing in the same request. | [optional] |
 
 ## Example
