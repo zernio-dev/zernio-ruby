@@ -2934,6 +2934,12 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/ads/changes/discards",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ads/changes/{changeId}",
     "idempotencyRequired": false,
@@ -2978,6 +2984,12 @@
   {
     "method": "POST",
     "path": "/ads/changes/{changeId}/reject",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/changes/{changeId}/resolution",
     "idempotencyRequired": false,
     "cursor": null
   },
