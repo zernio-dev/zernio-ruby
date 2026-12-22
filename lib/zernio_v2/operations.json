@@ -6126,6 +6126,12 @@
     "cursor": null
   },
   {
+    "method": "PATCH",
+    "path": "/creator-campaigns/{campaignId}/participants/{participantId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/creator-campaigns/{campaignId}/participants/{participantId}/approve",
     "idempotencyRequired": false,
