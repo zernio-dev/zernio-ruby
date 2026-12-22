@@ -10,6 +10,7 @@
 | **search_match** | **Boolean** | Lets Apple match the ad group to searches from the app&#39;s metadata. Off when omitted. | [optional] |
 | **devices** | **Array&lt;String&gt;** | The devices the ad group shows on. | [optional] |
 | **customer_type** | **String** | Who the new ad group reaches: &#x60;all&#x60; (the default), &#x60;new&#x60; (people who never downloaded the campaign&#39;s app) or &#x60;returning&#x60; (people who already did). | [optional] |
+| **product_page_id** | **String** | A custom product page of the campaign&#39;s app, by its App Store Connect id: the ad opens it instead of the default App Store page. The page must be visible. Refused in a new campaign with &#x60;targetCostPerInstall&#x60;. Required with &#x60;adSetId&#x60;, which adds this ad to an existing ad group. | [optional] |
 | **french_business** | **Boolean** | The new campaign&#39;s Sapin Law answer: &#x60;true&#x60; when the advertiser is a French business, &#x60;false&#x60; when not, unanswered when omitted. Apple may limit or pause delivery in France while it is unanswered, and takes it only at creation (change it later in Apple Ads). | [optional] |
 | **invoice_detail** | [**AppleAdsInvoiceDetail**](AppleAdsInvoiceDetail.md) |  | [optional] |
 
@@ -25,6 +26,7 @@ instance = Zernio::AppleAdsPlatformData.new(
   search_match: null,
   devices: null,
   customer_type: null,
+  product_page_id: 133fc807-d4d5-4c77-92ae-1d6ffdf0c7dc,
   french_business: null,
   invoice_detail: null
 )
