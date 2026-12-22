@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **first_name** | **String** |  |  |
 | **last_name** | **String** |  | [optional] |
-| **photo_url** | **String** | Square image | [optional] |
+| **photo_url** | **String** | Square image. The filename in the URL can have at most 64 characters. | [optional] |
 
 ## Example
 
