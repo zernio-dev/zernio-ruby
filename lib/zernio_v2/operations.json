@@ -7194,6 +7194,24 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/profiles/{profileId}/payout-card/setup",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/profiles/{profileId}/payout-card",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/profiles/{profileId}/payout-card",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/profiles/{profileId}/workspace-move-options",
     "idempotencyRequired": false,
