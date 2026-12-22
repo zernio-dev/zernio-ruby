@@ -6474,6 +6474,18 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/creator-portal/{token}/connections/{connectionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/creator-portal/{token}/connections/{connectionId}/complete",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "DELETE",
     "path": "/creator-portal/{token}/accounts/{accountId}",
     "idempotencyRequired": false,
