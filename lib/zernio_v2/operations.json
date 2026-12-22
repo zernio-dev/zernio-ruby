@@ -2785,6 +2785,12 @@
   },
   {
     "method": "GET",
+    "path": "/metrics/ad-accounts/creative-assets",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/metrics/ad-accounts/landing-pages",
     "idempotencyRequired": false,
     "cursor": "query"
