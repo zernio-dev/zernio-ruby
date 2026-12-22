@@ -6739,6 +6739,18 @@
   },
   {
     "method": "GET",
+    "path": "/notification-settings",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/notification-settings",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/api-keys",
     "idempotencyRequired": false,
     "cursor": "query"
@@ -7010,6 +7022,18 @@
   {
     "method": "PATCH",
     "path": "/workspaces/{workspaceId}/ad-change-approval",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/workspaces/{workspaceId}/notification-settings",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/notification-settings",
     "idempotencyRequired": false,
     "cursor": null
   },
