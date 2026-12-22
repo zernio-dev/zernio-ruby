@@ -4388,6 +4388,9 @@ docs/WebhookPayloadAutomationAlert.md
 docs/WebhookPayloadAutomationAlertAlert.md
 docs/WebhookPayloadAutomationCheckCompleted.md
 docs/WebhookPayloadAutomationCheckCompletedCheck.md
+docs/WebhookPayloadBalanceAutoRechargeFailed.md
+docs/WebhookPayloadBalanceAutoRechargeFailedAutoRecharge.md
+docs/WebhookPayloadBalanceAutoRechargeFailedBalance.md
 docs/WebhookPayloadBalanceCharged.md
 docs/WebhookPayloadBalanceChargedBalance.md
 docs/WebhookPayloadBalanceChargedTopup.md
@@ -9099,6 +9102,9 @@ lib/zernio-sdk/models/webhook_payload_automation_alert.rb
 lib/zernio-sdk/models/webhook_payload_automation_alert_alert.rb
 lib/zernio-sdk/models/webhook_payload_automation_check_completed.rb
 lib/zernio-sdk/models/webhook_payload_automation_check_completed_check.rb
+lib/zernio-sdk/models/webhook_payload_balance_auto_recharge_failed.rb
+lib/zernio-sdk/models/webhook_payload_balance_auto_recharge_failed_auto_recharge.rb
+lib/zernio-sdk/models/webhook_payload_balance_auto_recharge_failed_balance.rb
 lib/zernio-sdk/models/webhook_payload_balance_charged.rb
 lib/zernio-sdk/models/webhook_payload_balance_charged_balance.rb
 lib/zernio-sdk/models/webhook_payload_balance_charged_topup.rb
@@ -13794,6 +13800,9 @@ spec/models/webhook_payload_automation_alert_alert_spec.rb
 spec/models/webhook_payload_automation_alert_spec.rb
 spec/models/webhook_payload_automation_check_completed_check_spec.rb
 spec/models/webhook_payload_automation_check_completed_spec.rb
+spec/models/webhook_payload_balance_auto_recharge_failed_auto_recharge_spec.rb
+spec/models/webhook_payload_balance_auto_recharge_failed_balance_spec.rb
+spec/models/webhook_payload_balance_auto_recharge_failed_spec.rb
 spec/models/webhook_payload_balance_charged_balance_spec.rb
 spec/models/webhook_payload_balance_charged_spec.rb
 spec/models/webhook_payload_balance_charged_topup_card_spec.rb

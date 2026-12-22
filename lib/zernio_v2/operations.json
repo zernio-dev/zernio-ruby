@@ -2131,6 +2131,12 @@
   },
   {
     "method": "POST",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/page/instagram-refreshes",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/ads/managed-accounts/{managedAdAccountId}/page/portfolios",
     "idempotencyRequired": true,
     "cursor": null

@@ -34,6 +34,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**on_automation_alert_opened**](WebhookEventsApi.md#on_automation_alert_opened) | **POST** /automation.alert.opened | Automation alert opened event |
 | [**on_automation_alert_resolved**](WebhookEventsApi.md#on_automation_alert_resolved) | **POST** /automation.alert.resolved | Automation alert resolved event |
 | [**on_automation_check_completed**](WebhookEventsApi.md#on_automation_check_completed) | **POST** /automation.check.completed | Automation check completed event |
+| [**on_balance_auto_recharge_failed**](WebhookEventsApi.md#on_balance_auto_recharge_failed) | **POST** /balance.auto_recharge.failed | Auto top-up failed event |
 | [**on_balance_charged**](WebhookEventsApi.md#on_balance_charged) | **POST** /balance.charged | Balance charged event |
 | [**on_balance_empty**](WebhookEventsApi.md#on_balance_empty) | **POST** /balance.empty | Balance empty event |
 | [**on_balance_low**](WebhookEventsApi.md#on_balance_low) | **POST** /balance.low | Balance low event |
@@ -2216,6 +2217,74 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **webhook_payload_automation_check_completed** | [**WebhookPayloadAutomationCheckCompleted**](WebhookPayloadAutomationCheckCompleted.md) |  |  |
+
+### Return type
+
+nil (empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+
+## on_balance_auto_recharge_failed
+
+> on_balance_auto_recharge_failed(webhook_payload_balance_auto_recharge_failed)
+
+Auto top-up failed event
+
+Balance billing only. An automatic top-up card charge failed.  ### When it fires  Once per failed auto top-up attempt. For soft declines (insufficient funds, velocity limits, `do_not_honor`, generic declines, transient issuer errors), Zernio retries with backoff (1 hour, 6 hours, 24 hours) and sends this event with `autoRecharge.disabled: false` and `autoRecharge.nextRetryAt` set.  When retries are exhausted, or on a hard decline, 3D Secure challenge, or missing card, it fires with `autoRecharge.disabled: true` and `autoRecharge.nextRetryAt: null`.  ### Who receives it  The billing owner's endpoints, like `balance.low`. Restricted keys need the `money` resource group.  ### How to act  Update the saved payment method or add funds at `fundingUrl` before auto top-up disables or the balance runs out. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'zernio-sdk'
+# setup authorization
+Zernio.configure do |config|
+  # Configure Bearer authorization: bearerAuth
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = Zernio::WebhookEventsApi.new
+webhook_payload_balance_auto_recharge_failed =  # WebhookPayloadBalanceAutoRechargeFailed | 
+
+begin
+  # Auto top-up failed event
+  api_instance.on_balance_auto_recharge_failed(webhook_payload_balance_auto_recharge_failed)
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_balance_auto_recharge_failed: #{e}"
+end
+```
+
+#### Using the on_balance_auto_recharge_failed_with_http_info variant
+
+This returns an Array which contains the response data (`nil` in this case), status code and headers.
+
+> <Array(nil, Integer, Hash)> on_balance_auto_recharge_failed_with_http_info(webhook_payload_balance_auto_recharge_failed)
+
+```ruby
+begin
+  # Auto top-up failed event
+  data, status_code, headers = api_instance.on_balance_auto_recharge_failed_with_http_info(webhook_payload_balance_auto_recharge_failed)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => nil
+rescue Zernio::ApiError => e
+  puts "Error when calling WebhookEventsApi->on_balance_auto_recharge_failed_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **webhook_payload_balance_auto_recharge_failed** | [**WebhookPayloadBalanceAutoRechargeFailed**](WebhookPayloadBalanceAutoRechargeFailed.md) |  |  |
 
 ### Return type
 
