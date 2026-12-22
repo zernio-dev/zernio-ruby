@@ -4476,6 +4476,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/phone-numbers/sip-trunks/{sipTrunkId}/carrier-calls",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/phone-numbers/sip-trunks/{sipTrunkId}/credentials",
     "idempotencyRequired": false,
