@@ -1164,6 +1164,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/accounts/{accountId}/collaborative-media",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
     "method": "POST",
     "path": "/accounts/{accountId}/location-searches",
     "idempotencyRequired": false,
