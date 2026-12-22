@@ -6169,6 +6169,12 @@
   },
   {
     "method": "POST",
+    "path": "/creator-campaigns/{campaignId}/participants/{participantId}/rotate-token",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/creator-campaigns/{campaignId}/participants/{participantId}/move",
     "idempotencyRequired": false,
     "cursor": null
