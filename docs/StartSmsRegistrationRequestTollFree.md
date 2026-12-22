@@ -26,6 +26,7 @@
 | **business_registration_number** | **String** |  |  |
 | **business_registration_type** | **String** | e.g. EIN (US), Companies House (UK), ABN (AU). |  |
 | **business_registration_country** | **String** | ISO 3166-1 alpha-2. |  |
+| **entity_type** | **String** | Type of organisation. The toll-free registry refuses a request without it, so leaving it out answers 400. | [optional] |
 
 ## Example
 
@@ -54,7 +55,8 @@ instance = Zernio::StartSmsRegistrationRequestTollFree.new(
   business_contact_phone: null,
   business_registration_number: null,
   business_registration_type: null,
-  business_registration_country: null
+  business_registration_country: null,
+  entity_type: null
 )
 ```
 

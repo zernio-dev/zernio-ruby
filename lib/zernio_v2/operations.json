@@ -2407,6 +2407,12 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/apple-product-pages",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/local-services-leads",
     "idempotencyRequired": false,
     "cursor": "query"
