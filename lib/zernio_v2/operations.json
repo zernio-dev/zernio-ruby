@@ -5167,6 +5167,36 @@
   },
   {
     "method": "POST",
+    "path": "/stores/{accountId}/products/search",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/stores/{accountId}/catalog/products/{productId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/stores/{accountId}/carts",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/stores/{accountId}/carts/{cartId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/stores/{accountId}/checkouts",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/stores/{accountId}/product-operations",
     "idempotencyRequired": true,
     "cursor": null
