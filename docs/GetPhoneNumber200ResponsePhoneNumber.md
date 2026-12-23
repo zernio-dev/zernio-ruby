@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **phone_number** | **String** |  | [optional] |
+| **label** | **String** | Optional label set by the user to organize numbers (up to 64 characters). Absent when unset. | [optional] |
 | **status** | **String** |  | [optional] |
 | **country** | **String** |  | [optional] |
 | **meta_preverified_id** | **String** |  | [optional] |
@@ -25,6 +26,7 @@ require 'zernio-sdk'
 instance = Zernio::GetPhoneNumber200ResponsePhoneNumber.new(
   id: null,
   phone_number: null,
+  label: null,
   status: null,
   country: null,
   meta_preverified_id: null,
