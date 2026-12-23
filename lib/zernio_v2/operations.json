@@ -2587,6 +2587,36 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/data-exclusions",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/data-exclusions",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/data-exclusions/{exclusionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/data-exclusions/{exclusionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/data-exclusions/{exclusionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/negative-keyword-lists",
     "idempotencyRequired": false,
     "cursor": "query"
