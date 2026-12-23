@@ -2557,6 +2557,36 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/seasonality-adjustments",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/seasonality-adjustments",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/seasonality-adjustments/{adjustmentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/seasonality-adjustments/{adjustmentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/seasonality-adjustments/{adjustmentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/negative-keyword-lists",
     "idempotencyRequired": false,
     "cursor": "query"
