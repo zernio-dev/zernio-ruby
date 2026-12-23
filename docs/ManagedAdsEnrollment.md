@@ -18,8 +18,8 @@
 | **contact_name** | **String** |  |  |
 | **contact_email** | **String** | Contact email for the application, defaulting to the workspace email when omitted; null when neither is available. |  |
 | **contact_email_verified** | **Boolean** |  |  |
-| **contact_email_verification_sent_at** | **String** | When the latest confirmation code was sent (ISO 8601). Null once the email is confirmed. |  |
-| **contact_email_verification_expires_at** | **String** | When the latest confirmation code expires (ISO 8601). Null once the email is confirmed. |  |
+| **contact_email_verification_sent_at** | **String** | Legacy field; always null for new enrollments (no email verification code is sent). |  |
+| **contact_email_verification_expires_at** | **String** | Legacy field; always null for new enrollments (no email verification code is sent). |  |
 | **contact_phone** | **String** |  |  |
 | **registered_address** | **String** | The registered address. Null when none was sent; the workspace&#39;s billing address stands in. |  |
 | **registration_document_uploaded** | **Boolean** | Whether the company registration document is on file. |  |
