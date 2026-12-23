@@ -8,6 +8,7 @@
 | **registered_address** | **String** |  | [optional] |
 | **registration_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded company registration document. | [optional] |
 | **representative_id_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative. | [optional] |
+| **sector_licence_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded sector licence or network certification for regulated verticals (pharma, online gambling, financial products, political ads). Await Zernio staff approval before launching ads. | [optional] |
 
 ## Example
 
@@ -18,7 +19,8 @@ instance = Zernio::UpdateManagedAdsEnrollmentRequest.new(
   enrollment_id: null,
   registered_address: null,
   registration_document_key: null,
-  representative_id_document_key: null
+  representative_id_document_key: null,
+  sector_licence_document_key: null
 )
 ```
 

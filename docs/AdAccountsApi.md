@@ -13,7 +13,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**assign_ad_account_user**](AdAccountsApi.md#assign_ad_account_user) | **POST** /v1/ads/accounts/users | Assign a user to an ad account |
 | [**assign_page_user**](AdAccountsApi.md#assign_page_user) | **POST** /v1/ads/page-users | Assign a user to a Page |
 | [**attach_ad_label**](AdAccountsApi.md#attach_ad_label) | **POST** /v1/ads/labels/{labelId}/assignments | Attach a Google Ads label |
-| [**change_managed_ads_contact_email**](AdAccountsApi.md#change_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/contact-email | Change the application&#39;s contact email |
+| [**change_managed_ads_contact_email**](AdAccountsApi.md#change_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/contact-email | Deprecated; update a pending application&#39;s contact email without sending a code |
 | [**check_managed_ad_account_page**](AdAccountsApi.md#check_managed_ad_account_page) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/page/check | Re-check the Page step now |
 | [**check_managed_merchant_center**](AdAccountsApi.md#check_managed_merchant_center) | **POST** /v1/connect/{platform}/zernio-managed/{managedAdAccountId}/merchant-center/check | Check the Merchant Center website now |
 | [**close_managed_ad_account**](AdAccountsApi.md#close_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/close | Close an ad account by Zernio |
@@ -93,7 +93,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**remove_page_user**](AdAccountsApi.md#remove_page_user) | **DELETE** /v1/ads/page-users | Remove a user from a Page |
 | [**replace_ad_negative_keyword_list_keywords**](AdAccountsApi.md#replace_ad_negative_keyword_list_keywords) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId}/keywords | Replace negative list keywords |
 | [**reply_to_ad_comment**](AdAccountsApi.md#reply_to_ad_comment) | **POST** /v1/ads/{adId}/comments/{commentId}/reply | Reply to an ad comment |
-| [**resend_managed_ads_verification**](AdAccountsApi.md#resend_managed_ads_verification) | **POST** /v1/ads/managed/enrollment/resend-verification | Resend the contact email code |
+| [**resend_managed_ads_verification**](AdAccountsApi.md#resend_managed_ads_verification) | **POST** /v1/ads/managed/enrollment/resend-verification | Deprecated no-op; email verification codes are no longer sent |
 | [**resume_managed_ad_account**](AdAccountsApi.md#resume_managed_ad_account) | **POST** /v1/ads/accounts/{accountId}/resume | Resume an ad account by Zernio |
 | [**revoke_ad_account_user_invitation**](AdAccountsApi.md#revoke_ad_account_user_invitation) | **DELETE** /v1/ads/accounts/user-invitations | Revoke a user access invitation |
 | [**set_managed_ad_account_monthly_cap**](AdAccountsApi.md#set_managed_ad_account_monthly_cap) | **PUT** /v1/ads/accounts/{accountId}/monthly-cap | Set the monthly cap of an ad account by Zernio |
@@ -110,7 +110,7 @@ All URIs are relative to *https://zernio.com/api*
 | [**update_ad_negative_keyword_list**](AdAccountsApi.md#update_ad_negative_keyword_list) | **PUT** /v1/ads/accounts/negative-keyword-lists/{listId} | Rename a negative keyword list |
 | [**update_managed_ads_enrollment**](AdAccountsApi.md#update_managed_ads_enrollment) | **PATCH** /v1/ads/managed/enrollment | Add verification details to the application |
 | [**update_value_rule_set**](AdAccountsApi.md#update_value_rule_set) | **PUT** /v1/ads/value-rule-sets/{valueRuleSetId} | Replace a value rule set |
-| [**verify_managed_ads_contact_email**](AdAccountsApi.md#verify_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/verify-email | Confirm the application&#39;s contact email |
+| [**verify_managed_ads_contact_email**](AdAccountsApi.md#verify_managed_ads_contact_email) | **POST** /v1/ads/managed/enrollment/verify-email | Deprecated no-op; email verification codes are no longer required |
 | [**withdraw_ad_account_user_invitation_approval**](AdAccountsApi.md#withdraw_ad_account_user_invitation_approval) | **DELETE** /v1/ads/accounts/user-invitations/pending-approvals | Withdraw an invitation awaiting multi-party approval |
 
 
@@ -736,11 +736,11 @@ end
 
 ## change_managed_ads_contact_email
 
-> <UpdateManagedAdsEnrollment200Response> change_managed_ads_contact_email(change_managed_ads_contact_email_request)
+> <ChangeManagedAdsContactEmail200Response> change_managed_ads_contact_email(change_managed_ads_contact_email_request)
 
-Change the application's contact email
+Deprecated; update a pending application's contact email without sending a code
 
-Changes the contact email of an application still waiting for its email to be confirmed, and sends a new code to it.  The new email must be on the website's domain, or be your own verified login (which confirms it at once). Shares the resend limit: once a minute, 5 emails per application.  ### Errors  - 400 `invalid_field_value` on `contactEmail`: not on the website's domain, or already the contact email (ask for a new code instead). - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): several businesses qualify; send `enrollmentId`. `details.enrollments` lists them. - 409 `invalid_resource_state`: the application is not waiting for its email to be confirmed. - 429 `rate_limited`: wait a minute, or the 5 emails are used up.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated. Updates the contact email on a pending application without sending any verification code or changing approval status.  ### Errors  - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): several businesses qualify; send `enrollmentId`. `details.enrollments` lists them. - 409 `invalid_resource_state`: the application is no longer pending.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Examples
 
@@ -757,7 +757,7 @@ api_instance = Zernio::AdAccountsApi.new
 change_managed_ads_contact_email_request = Zernio::ChangeManagedAdsContactEmailRequest.new({contact_email: 'contact_email_example'}) # ChangeManagedAdsContactEmailRequest | 
 
 begin
-  # Change the application's contact email
+  # Deprecated; update a pending application's contact email without sending a code
   result = api_instance.change_managed_ads_contact_email(change_managed_ads_contact_email_request)
   p result
 rescue Zernio::ApiError => e
@@ -769,15 +769,15 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> change_managed_ads_contact_email_with_http_info(change_managed_ads_contact_email_request)
+> <Array(<ChangeManagedAdsContactEmail200Response>, Integer, Hash)> change_managed_ads_contact_email_with_http_info(change_managed_ads_contact_email_request)
 
 ```ruby
 begin
-  # Change the application's contact email
+  # Deprecated; update a pending application's contact email without sending a code
   data, status_code, headers = api_instance.change_managed_ads_contact_email_with_http_info(change_managed_ads_contact_email_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateManagedAdsEnrollment200Response>
+  p data # => <ChangeManagedAdsContactEmail200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling AdAccountsApi->change_managed_ads_contact_email_with_http_info: #{e}"
 end
@@ -791,7 +791,7 @@ end
 
 ### Return type
 
-[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+[**ChangeManagedAdsContactEmail200Response**](ChangeManagedAdsContactEmail200Response.md)
 
 ### Authorization
 
@@ -1663,7 +1663,7 @@ end
 
 Apply for ad accounts by Zernio
 
-Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  Unless the contact email is your own verified login, a 6-digit code is emailed to `contactEmail` and the application waits (`status: awaiting_email_verification`) until you send it to `POST /v1/ads/managed/enrollment/verify-email`.  The contact email must be on the website's domain to approve automatically. A clean application (tax id confirmed, contact email proven, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  - A business (`entityType: business`, the default) sends its tax id (`vatId`). It can attach its registration document (`registrationDocumentKey`, uploaded with `POST /v1/ads/managed/enrollment/document`) for Google's advertiser verification. - A person (`entityType: individual`, a sole trader for example) sends their full legal name as `legalName` and may leave `vatId` out (the application then waits for review). They send no document: Google verifies the person through a link Zernio shares later (`googleVerifications`).  ### Errors  - 400 `missing_required_field` on `vatId`: a business sends its VAT ID or EIN. - 400 `missing_required_field` on `clientNote`: `applyingFor: client` needs a sentence on how you work with that client. - 400 `invalid_field_value` on `industry`: a restricted industry (crypto, gambling, finance, health, weight loss, political, dating, adult, weapons, tobacco). Connect your own ad account instead. - 400 `invalid_field_value` on `registrationDocumentKey`: sent with `entityType: individual`, or not an upload of this workspace that is in place (a PDF, JPEG or PNG of at most 10 MB). - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 `usage_billing_required`: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and `switchBilling` was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. `details.action` explains the required next step and `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Applies for ad accounts by Zernio: Meta and Google ad accounts Zernio opens and pays for, funded from your balance. Media spend is passed through at the amount the platforms bill, with no Zernio spend fee.  One application per business: an agency, or a platform for its customers, applies once for each business it advertises for. Each is verified on its own; one Zernio approved opens more ad accounts without applying again.  No email verification code is sent. A clean application (tax id confirmed, funded usage balance or active auto-recharge, unrestricted industry) is approved at once; any other waits for Zernio's review (`pending`).  Ad accounts by Zernio are paid from the usage balance, so the workspace must be on usage-based billing. Send `switchBilling: true` to switch a per-seat workspace in the same request, with the rules and permission of `POST /v1/billing/upgrade-to-metronome`.  - Only `legalName`, `website`, and `vatId` (tax ID) are required. - When omitted, `entityType`, `country`, `industry`, `contactName`, and `contactEmail` are derived automatically from the VAT ID, website, and workspace. - Consent is implied under the Terms of Service; documents are requested later via PATCH only if Google advertiser verification asks.  ### Errors  - 400 `missing_required_field` on `vatId`: a tax ID (VAT ID or EIN) is required. - 400 `missing_required_field` on `country`: `country` was omitted and could not be inferred from `vatId`, address, website ccTLD or workspace billing. - 400 `invalid_field_value` on `country`: sanctioned/blocked country (Cuba, Iran, North Korea, Russia). - 402 `payment_method_required`: `switchBilling` needs a card first. Nothing changed; `details.switch` and `details.pricing` say so. - 409 `invalid_resource_state` (`details.reason: enrollment_exists`, with `details.enrollmentId`): the same business (same tax id, else same legal name and country) already applied or is approved. - 409 `invalid_resource_state` (`details.reason: application_not_approved`, with `details.enrollmentId`): rejected before. In a workspace with an approved business, only re-applying for a rejected business fails here; other businesses apply independently. Re-applications go through support. - 409 `usage_billing_required`: the workspace has a conflicting subscription (for example an active per-seat or Shopify plan) and `switchBilling` was not sent. Workspaces without a conflicting subscription are switched to usage-based billing automatically. `details.action` explains the required next step and `details.pricing` compares the plan with usage-based billing.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Examples
 
@@ -1677,7 +1677,7 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::AdAccountsApi.new
-create_managed_ads_enrollment_request = Zernio::CreateManagedAdsEnrollmentRequest.new({legal_name: 'legal_name_example', website: 'website_example', industry: 'ecommerce', country: 'country_example', contact_name: 'contact_name_example', contact_email: 'contact_email_example', accept_fee: false}) # CreateManagedAdsEnrollmentRequest | 
+create_managed_ads_enrollment_request = Zernio::CreateManagedAdsEnrollmentRequest.new({legal_name: 'legal_name_example', website: 'website_example', vat_id: 'vat_id_example'}) # CreateManagedAdsEnrollmentRequest | 
 
 begin
   # Apply for ad accounts by Zernio
@@ -6687,11 +6687,11 @@ end
 
 ## resend_managed_ads_verification
 
-> <UpdateManagedAdsEnrollment200Response> resend_managed_ads_verification(opts)
+> <ResendManagedAdsVerification200Response> resend_managed_ads_verification(opts)
 
-Resend the contact email code
+Deprecated no-op; email verification codes are no longer sent
 
-Sends a new confirmation code to the application's contact email. The previous code stops working.  ### Errors  - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): several businesses qualify; send `enrollmentId`. `details.enrollments` lists them. - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `rate_limited`: once a minute, and at most 5 emails per application (then contact support).  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated compatibility no-op. Email verification codes are no longer required or sent; accepts and ignores any body, mutates nothing, and returns `{ deprecated: true, sent: false, message }`.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Examples
 
@@ -6706,11 +6706,11 @@ end
 
 api_instance = Zernio::AdAccountsApi.new
 opts = {
-  resend_managed_ads_verification_request: Zernio::ResendManagedAdsVerificationRequest.new # ResendManagedAdsVerificationRequest | 
+  request_body: { key: 3.56} # Hash<String, Object> | 
 }
 
 begin
-  # Resend the contact email code
+  # Deprecated no-op; email verification codes are no longer sent
   result = api_instance.resend_managed_ads_verification(opts)
   p result
 rescue Zernio::ApiError => e
@@ -6722,15 +6722,15 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> resend_managed_ads_verification_with_http_info(opts)
+> <Array(<ResendManagedAdsVerification200Response>, Integer, Hash)> resend_managed_ads_verification_with_http_info(opts)
 
 ```ruby
 begin
-  # Resend the contact email code
+  # Deprecated no-op; email verification codes are no longer sent
   data, status_code, headers = api_instance.resend_managed_ads_verification_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateManagedAdsEnrollment200Response>
+  p data # => <ResendManagedAdsVerification200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling AdAccountsApi->resend_managed_ads_verification_with_http_info: #{e}"
 end
@@ -6740,11 +6740,11 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **resend_managed_ads_verification_request** | [**ResendManagedAdsVerificationRequest**](ResendManagedAdsVerificationRequest.md) |  | [optional] |
+| **request_body** | [**Hash&lt;String, Object&gt;**](Object.md) |  | [optional] |
 
 ### Return type
 
-[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+[**ResendManagedAdsVerification200Response**](ResendManagedAdsVerification200Response.md)
 
 ### Authorization
 
@@ -7886,11 +7886,11 @@ end
 
 ## verify_managed_ads_contact_email
 
-> <UpdateManagedAdsEnrollment200Response> verify_managed_ads_contact_email(verify_managed_ads_contact_email_request)
+> <VerifyManagedAdsContactEmail200Response> verify_managed_ads_contact_email(opts)
 
-Confirm the application's contact email
+Deprecated no-op; email verification codes are no longer required
 
-Confirms the application's contact email with the 6-digit code emailed to it. A clean application is approved in the same call; otherwise it waits for Zernio's review (`pending`).  ### Errors  - 400 `invalid_field_value` on `code`: the code is wrong or expired. Ask for a new one with `POST /v1/ads/managed/enrollment/resend-verification`. - 400 `missing_required_field` on `enrollmentId` (`details.reason: enrollment_required`): several businesses qualify; send `enrollmentId`. `details.enrollments` lists them. - 409 `invalid_resource_state`: no contact email is waiting to be confirmed. - 429 `too_many_attempts`: too many wrong codes. Ask for a new one.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
+Deprecated compatibility no-op. Email verification codes are no longer required or verified; accepts and ignores any body, mutates nothing, and returns `{ deprecated: true, sent: false, message }`.  Answers 404 unless ad accounts by Zernio are enabled for your workspace. Needs an owner or billing admin with access to every profile, through a full-access key or a signed-in session. 
 
 ### Examples
 
@@ -7904,11 +7904,13 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::AdAccountsApi.new
-verify_managed_ads_contact_email_request = Zernio::VerifyManagedAdsContactEmailRequest.new({code: 'code_example'}) # VerifyManagedAdsContactEmailRequest | 
+opts = {
+  request_body: { key: 3.56} # Hash<String, Object> | 
+}
 
 begin
-  # Confirm the application's contact email
-  result = api_instance.verify_managed_ads_contact_email(verify_managed_ads_contact_email_request)
+  # Deprecated no-op; email verification codes are no longer required
+  result = api_instance.verify_managed_ads_contact_email(opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling AdAccountsApi->verify_managed_ads_contact_email: #{e}"
@@ -7919,15 +7921,15 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<UpdateManagedAdsEnrollment200Response>, Integer, Hash)> verify_managed_ads_contact_email_with_http_info(verify_managed_ads_contact_email_request)
+> <Array(<VerifyManagedAdsContactEmail200Response>, Integer, Hash)> verify_managed_ads_contact_email_with_http_info(opts)
 
 ```ruby
 begin
-  # Confirm the application's contact email
-  data, status_code, headers = api_instance.verify_managed_ads_contact_email_with_http_info(verify_managed_ads_contact_email_request)
+  # Deprecated no-op; email verification codes are no longer required
+  data, status_code, headers = api_instance.verify_managed_ads_contact_email_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <UpdateManagedAdsEnrollment200Response>
+  p data # => <VerifyManagedAdsContactEmail200Response>
 rescue Zernio::ApiError => e
   puts "Error when calling AdAccountsApi->verify_managed_ads_contact_email_with_http_info: #{e}"
 end
@@ -7937,11 +7939,11 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **verify_managed_ads_contact_email_request** | [**VerifyManagedAdsContactEmailRequest**](VerifyManagedAdsContactEmailRequest.md) |  |  |
+| **request_body** | [**Hash&lt;String, Object&gt;**](Object.md) |  | [optional] |
 
 ### Return type
 
-[**UpdateManagedAdsEnrollment200Response**](UpdateManagedAdsEnrollment200Response.md)
+[**VerifyManagedAdsContactEmail200Response**](VerifyManagedAdsContactEmail200Response.md)
 
 ### Authorization
 

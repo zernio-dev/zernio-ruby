@@ -693,6 +693,7 @@ docs/ChangeCommerceProductStateRequest.md
 docs/ChangeCommerceProductTags200Response.md
 docs/ChangeCommerceProductTags200ResponseFailedInner.md
 docs/ChangeCommerceProductTagsRequest.md
+docs/ChangeManagedAdsContactEmail200Response.md
 docs/ChangeManagedAdsContactEmailRequest.md
 docs/ChangelogApi.md
 docs/ChannelPicker.md
@@ -3445,7 +3446,7 @@ docs/RequestSmsSenderIdLimitIncreaseRequest.md
 docs/RequestWhatsAppVerificationCode200Response.md
 docs/RequestWhatsAppVerificationCodeRequest.md
 docs/ResendBrandedCallingAuthorizerCode200Response.md
-docs/ResendManagedAdsVerificationRequest.md
+docs/ResendManagedAdsVerification200Response.md
 docs/ResendSmsRegistrationOtp200Response.md
 docs/ReserveImessageAvailableNumber200Response.md
 docs/ReserveRfPrediction201Response.md
@@ -4303,7 +4304,7 @@ docs/Verification.md
 docs/VerifyApi.md
 docs/VerifyCredential200Response.md
 docs/VerifyGohighlevelFunnelTrackingRequest.md
-docs/VerifyManagedAdsContactEmailRequest.md
+docs/VerifyManagedAdsContactEmail200Response.md
 docs/VerifyOrgConnectionRequest.md
 docs/VerifySmsRegistrationOtp200Response.md
 docs/VerifySmsRegistrationOtpRequest.md
@@ -5470,6 +5471,7 @@ lib/zernio-sdk/models/change_commerce_product_state_request.rb
 lib/zernio-sdk/models/change_commerce_product_tags200_response.rb
 lib/zernio-sdk/models/change_commerce_product_tags200_response_failed_inner.rb
 lib/zernio-sdk/models/change_commerce_product_tags_request.rb
+lib/zernio-sdk/models/change_managed_ads_contact_email200_response.rb
 lib/zernio-sdk/models/change_managed_ads_contact_email_request.rb
 lib/zernio-sdk/models/channel_picker.rb
 lib/zernio-sdk/models/channel_picker_channels_inner.rb
@@ -8175,7 +8177,7 @@ lib/zernio-sdk/models/request_sms_sender_id_limit_increase_request.rb
 lib/zernio-sdk/models/request_whats_app_verification_code200_response.rb
 lib/zernio-sdk/models/request_whats_app_verification_code_request.rb
 lib/zernio-sdk/models/resend_branded_calling_authorizer_code200_response.rb
-lib/zernio-sdk/models/resend_managed_ads_verification_request.rb
+lib/zernio-sdk/models/resend_managed_ads_verification200_response.rb
 lib/zernio-sdk/models/resend_sms_registration_otp200_response.rb
 lib/zernio-sdk/models/reserve_imessage_available_number200_response.rb
 lib/zernio-sdk/models/reserve_rf_prediction201_response.rb
@@ -9020,7 +9022,7 @@ lib/zernio-sdk/models/value_rule_set.rb
 lib/zernio-sdk/models/verification.rb
 lib/zernio-sdk/models/verify_credential200_response.rb
 lib/zernio-sdk/models/verify_gohighlevel_funnel_tracking_request.rb
-lib/zernio-sdk/models/verify_managed_ads_contact_email_request.rb
+lib/zernio-sdk/models/verify_managed_ads_contact_email200_response.rb
 lib/zernio-sdk/models/verify_org_connection_request.rb
 lib/zernio-sdk/models/verify_sms_registration_otp200_response.rb
 lib/zernio-sdk/models/verify_sms_registration_otp_request.rb
@@ -10170,6 +10172,7 @@ spec/models/change_commerce_product_state_request_spec.rb
 spec/models/change_commerce_product_tags200_response_failed_inner_spec.rb
 spec/models/change_commerce_product_tags200_response_spec.rb
 spec/models/change_commerce_product_tags_request_spec.rb
+spec/models/change_managed_ads_contact_email200_response_spec.rb
 spec/models/change_managed_ads_contact_email_request_spec.rb
 spec/models/channel_picker_channels_inner_spec.rb
 spec/models/channel_picker_spec.rb
@@ -12875,7 +12878,7 @@ spec/models/request_sms_sender_id_limit_increase_request_spec.rb
 spec/models/request_whats_app_verification_code200_response_spec.rb
 spec/models/request_whats_app_verification_code_request_spec.rb
 spec/models/resend_branded_calling_authorizer_code200_response_spec.rb
-spec/models/resend_managed_ads_verification_request_spec.rb
+spec/models/resend_managed_ads_verification200_response_spec.rb
 spec/models/resend_sms_registration_otp200_response_spec.rb
 spec/models/reserve_imessage_available_number200_response_spec.rb
 spec/models/reserve_rf_prediction201_response_spec.rb
@@ -13720,7 +13723,7 @@ spec/models/value_rule_spec.rb
 spec/models/verification_spec.rb
 spec/models/verify_credential200_response_spec.rb
 spec/models/verify_gohighlevel_funnel_tracking_request_spec.rb
-spec/models/verify_managed_ads_contact_email_request_spec.rb
+spec/models/verify_managed_ads_contact_email200_response_spec.rb
 spec/models/verify_org_connection_request_spec.rb
 spec/models/verify_sms_registration_otp200_response_spec.rb
 spec/models/verify_sms_registration_otp_request_spec.rb
