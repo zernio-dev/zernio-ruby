@@ -804,6 +804,18 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/accounts/{accountId}/spaces",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/spaces",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/accounts/{accountId}/destinations/validations",
     "idempotencyRequired": false,
@@ -5862,6 +5874,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/calls/tools",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/calls/browser-sessions",
     "idempotencyRequired": false,
@@ -5925,6 +5943,18 @@
     "method": "POST",
     "path": "/calls/{callId}/transfer",
     "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/calls/{callId}/product-lookup",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/calls/{callId}/checkout-links",
+    "idempotencyRequired": true,
     "cursor": null
   },
   {

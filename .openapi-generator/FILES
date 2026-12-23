@@ -741,6 +741,7 @@ docs/CommentAutomationLog.md
 docs/CommentAutomationLogPlatformError.md
 docs/CommentAutomationQuickReply.md
 docs/CommentAutomationRepeatPolicy.md
+docs/CommentAutomationSendCheckoutAction.md
 docs/CommentAutomationStats.md
 docs/CommentAutomationTemplate.md
 docs/CommentAutomationTemplateElement.md
@@ -771,6 +772,10 @@ docs/CommerceMarket.md
 docs/CommerceMenu.md
 docs/CommerceMenuItem.md
 docs/CommerceMenuItemInput.md
+docs/CommerceMessageRef.md
+docs/CommerceMessageRefOneOf.md
+docs/CommerceMessageRefOneOf1.md
+docs/CommerceMessageRefOneOf2.md
 docs/CommerceMetafield.md
 docs/CommerceMetaobject.md
 docs/CommerceMetaobjectDefinition.md
@@ -5521,6 +5526,7 @@ lib/zernio-sdk/models/comment_automation_log.rb
 lib/zernio-sdk/models/comment_automation_log_platform_error.rb
 lib/zernio-sdk/models/comment_automation_quick_reply.rb
 lib/zernio-sdk/models/comment_automation_repeat_policy.rb
+lib/zernio-sdk/models/comment_automation_send_checkout_action.rb
 lib/zernio-sdk/models/comment_automation_stats.rb
 lib/zernio-sdk/models/comment_automation_template.rb
 lib/zernio-sdk/models/comment_automation_template_element.rb
@@ -5548,6 +5554,10 @@ lib/zernio-sdk/models/commerce_market.rb
 lib/zernio-sdk/models/commerce_menu.rb
 lib/zernio-sdk/models/commerce_menu_item.rb
 lib/zernio-sdk/models/commerce_menu_item_input.rb
+lib/zernio-sdk/models/commerce_message_ref.rb
+lib/zernio-sdk/models/commerce_message_ref_one_of.rb
+lib/zernio-sdk/models/commerce_message_ref_one_of1.rb
+lib/zernio-sdk/models/commerce_message_ref_one_of2.rb
 lib/zernio-sdk/models/commerce_metafield.rb
 lib/zernio-sdk/models/commerce_metaobject.rb
 lib/zernio-sdk/models/commerce_metaobject_definition.rb
@@ -10225,6 +10235,7 @@ spec/models/comment_automation_log_platform_error_spec.rb
 spec/models/comment_automation_log_spec.rb
 spec/models/comment_automation_quick_reply_spec.rb
 spec/models/comment_automation_repeat_policy_spec.rb
+spec/models/comment_automation_send_checkout_action_spec.rb
 spec/models/comment_automation_stats_spec.rb
 spec/models/comment_automation_template_element_buttons_inner_spec.rb
 spec/models/comment_automation_template_element_spec.rb
@@ -10252,6 +10263,10 @@ spec/models/commerce_market_spec.rb
 spec/models/commerce_menu_item_input_spec.rb
 spec/models/commerce_menu_item_spec.rb
 spec/models/commerce_menu_spec.rb
+spec/models/commerce_message_ref_one_of1_spec.rb
+spec/models/commerce_message_ref_one_of2_spec.rb
+spec/models/commerce_message_ref_one_of_spec.rb
+spec/models/commerce_message_ref_spec.rb
 spec/models/commerce_metafield_spec.rb
 spec/models/commerce_metaobject_definition_fields_inner_spec.rb
 spec/models/commerce_metaobject_definition_spec.rb
