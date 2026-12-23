@@ -2617,6 +2617,36 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/conversion-value-rule-sets",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/conversion-value-rule-sets",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/conversion-value-rule-sets/{ruleSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/conversion-value-rule-sets/{ruleSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/conversion-value-rule-sets/{ruleSetId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/negative-keyword-lists",
     "idempotencyRequired": false,
     "cursor": "query"
@@ -2751,6 +2781,12 @@
     "method": "POST",
     "path": "/ad-accounts/{adAccountId}/messaging-ads/validations",
     "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/youtube-ads",
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
