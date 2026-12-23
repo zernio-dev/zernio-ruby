@@ -3366,6 +3366,12 @@
     "cursor": "query"
   },
   {
+    "method": "GET",
+    "path": "/metrics/apps",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/metrics/platform-queries/google-analytics",
     "idempotencyRequired": false,
