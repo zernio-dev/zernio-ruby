@@ -1554,6 +1554,12 @@
     "cursor": "query"
   },
   {
+    "method": "POST",
+    "path": "/ads/managed-onboardings",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ads/managed-ad-accounts/{managedAdAccountId}",
     "idempotencyRequired": false,
