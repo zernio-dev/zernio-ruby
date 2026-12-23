@@ -5344,6 +5344,7 @@ end
 
 api_instance = Zernio::AdAccountsApi.new
 opts = {
+  ad_id: 'ad_id_example', # String | Only the review for this ad (adId).
   account_id: 'account_id_example', # String | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
   enrollment_id: 'enrollment_id_example', # String | Only reviews for accounts belonging to this business (enrollmentId).
   status: 'pending', # String | Only reviews with this status.
@@ -5382,6 +5383,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **ad_id** | **String** | Only the review for this ad (adId). | [optional] |
 | **account_id** | **String** | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
 | **enrollment_id** | **String** | Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
 | **status** | **String** | Only reviews with this status. | [optional] |
