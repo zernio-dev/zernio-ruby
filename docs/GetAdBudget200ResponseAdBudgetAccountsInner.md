@@ -24,6 +24,7 @@
 | **currency** | **String** | Account billing currency (&#x60;USD&#x60;, &#x60;EUR&#x60;, or &#x60;GBP&#x60;). |  |
 | **platform_ad_account_id** | **String** |  |  |
 | **status** | [**ManagedAdAccountStatus**](ManagedAdAccountStatus.md) |  |  |
+| **replacement_status** | **String** | Progress of an automatic replacement for this account, when one was started. | [optional] |
 | **pause** | [**GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause**](GetAdBudget200ResponseAdBudgetAccountsInnerAllOfPause.md) |  |  |
 | **monthly_cap_cents** | **Integer** | Your own monthly cap on the account, in USD cents. Null when none. |  |
 | **spend_month_cents** | **Integer** | The account&#39;s media spend charged this calendar month (UTC), in USD cents. |  |
@@ -60,6 +61,7 @@ instance = Zernio::GetAdBudget200ResponseAdBudgetAccountsInner.new(
   currency: null,
   platform_ad_account_id: null,
   status: null,
+  replacement_status: null,
   pause: null,
   monthly_cap_cents: null,
   spend_month_cents: null,

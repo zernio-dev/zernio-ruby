@@ -9,6 +9,7 @@
 | **registration_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded company registration document. | [optional] |
 | **representative_id_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded photo ID (passport, ID card or driving licence) of the authorized representative. | [optional] |
 | **sector_licence_document_key** | **String** | The &#x60;documentKey&#x60; of an uploaded sector licence or network certification for regulated verticals (pharma, online gambling, financial products, political ads). Await Zernio staff approval before launching ads. | [optional] |
+| **replace_on_suspension** | **Boolean** | Whether a Meta or Google account closed for inactivity should be replaced automatically. | [optional] |
 
 ## Example
 
@@ -20,7 +21,8 @@ instance = Zernio::UpdateManagedAdsEnrollmentRequest.new(
   registered_address: null,
   registration_document_key: null,
   representative_id_document_key: null,
-  sector_licence_document_key: null
+  sector_licence_document_key: null,
+  replace_on_suspension: null
 )
 ```
 
