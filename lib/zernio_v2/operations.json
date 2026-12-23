@@ -2365,6 +2365,18 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/experiments",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/experiments/{experimentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}",
     "idempotencyRequired": false,
     "cursor": null
@@ -2420,6 +2432,12 @@
   {
     "method": "POST",
     "path": "/ad-accounts/{adAccountId}/keyword-historical-metrics",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/keyword-forecasts",
     "idempotencyRequired": false,
     "cursor": null
   },
