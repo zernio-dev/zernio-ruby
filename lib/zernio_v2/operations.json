@@ -2095,6 +2095,12 @@
   },
   {
     "method": "GET",
+    "path": "/ads/managed-changes/{changeId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ads/managed-capabilities",
     "idempotencyRequired": false,
     "cursor": null
