@@ -3095,6 +3095,7 @@ docs/MetaLeadFormPlatformData.md
 docs/MetaLeadFormPlatformDataContextCard.md
 docs/MetaLeadFormPlatformDataCustomDisclaimer.md
 docs/MetaLeadFormPlatformDataCustomDisclaimerCheckboxesInner.md
+docs/MetaLeadFormPrivacyPolicy.md
 docs/MetaLeadFormQuestionsInner.md
 docs/MetaLeadFormThankYouPage.md
 docs/MetaMessageExtensionsInner.md
@@ -7837,6 +7838,7 @@ lib/zernio-sdk/models/meta_lead_form_platform_data.rb
 lib/zernio-sdk/models/meta_lead_form_platform_data_context_card.rb
 lib/zernio-sdk/models/meta_lead_form_platform_data_custom_disclaimer.rb
 lib/zernio-sdk/models/meta_lead_form_platform_data_custom_disclaimer_checkboxes_inner.rb
+lib/zernio-sdk/models/meta_lead_form_privacy_policy.rb
 lib/zernio-sdk/models/meta_lead_form_questions_inner.rb
 lib/zernio-sdk/models/meta_lead_form_thank_you_page.rb
 lib/zernio-sdk/models/meta_message_extensions_inner.rb
@@ -12537,6 +12539,7 @@ spec/models/meta_lead_form_platform_data_context_card_spec.rb
 spec/models/meta_lead_form_platform_data_custom_disclaimer_checkboxes_inner_spec.rb
 spec/models/meta_lead_form_platform_data_custom_disclaimer_spec.rb
 spec/models/meta_lead_form_platform_data_spec.rb
+spec/models/meta_lead_form_privacy_policy_spec.rb
 spec/models/meta_lead_form_questions_inner_spec.rb
 spec/models/meta_lead_form_spec.rb
 spec/models/meta_lead_form_thank_you_page_spec.rb

@@ -13,6 +13,8 @@
 | **leads_count** | **Integer** |  | [optional] |
 | **organic_leads_count** | **Integer** |  | [optional] |
 | **expired_leads_count** | **Integer** | Leads Meta has aged out of the retention window. | [optional] |
+| **privacy_policy** | [**MetaLeadFormPrivacyPolicy**](MetaLeadFormPrivacyPolicy.md) |  | [optional] |
+| **custom_disclaimer** | **Object** | Only when &#x60;fields&#x60; asks for it by this name. The default answer has it inside &#x60;legal_content&#x60;. | [optional] |
 | **privacy_policy_url** | **String** |  | [optional] |
 | **follow_up_action_url** | **String** |  | [optional] |
 | **follow_up_action_text** | **String** |  | [optional] |
@@ -41,6 +43,8 @@ instance = Zernio::MetaLeadForm.new(
   leads_count: null,
   organic_leads_count: null,
   expired_leads_count: null,
+  privacy_policy: null,
+  custom_disclaimer: null,
   privacy_policy_url: null,
   follow_up_action_url: null,
   follow_up_action_text: null,

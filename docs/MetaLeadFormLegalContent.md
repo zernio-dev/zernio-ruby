@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **privacy_policy** | [**MetaLeadFormLegalContentPrivacyPolicy**](MetaLeadFormLegalContentPrivacyPolicy.md) |  | [optional] |
-| **custom_disclaimer** | **Object** | Set in Meta form builder only; there is no create parameter for it. | [optional] |
+| **custom_disclaimer** | **Object** | The disclaimer set on create with &#x60;platformSpecificData.customDisclaimer&#x60;, or in the Meta form builder. | [optional] |
 
 ## Example
 
