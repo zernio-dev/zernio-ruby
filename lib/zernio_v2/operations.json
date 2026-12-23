@@ -3259,6 +3259,18 @@
   },
   {
     "method": "GET",
+    "path": "/campaigns/{campaignId}/exclusions",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/exclusions",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/campaigns/{campaignId}/negative-keyword-lists",
     "idempotencyRequired": false,
     "cursor": null
