@@ -3289,6 +3289,18 @@
   },
   {
     "method": "GET",
+    "path": "/campaigns/{campaignId}/location-bid-adjustments",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/location-bid-adjustments",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/campaigns/{campaignId}/bidding",
     "idempotencyRequired": false,
     "cursor": null
