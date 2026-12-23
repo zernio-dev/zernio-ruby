@@ -7087,6 +7087,18 @@
   },
   {
     "method": "GET",
+    "path": "/workspaces/{workspaceId}/managed-ads-white-label",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/workspaces/{workspaceId}/managed-ads-white-label",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/workspaces/{workspaceId}/notification-settings",
     "idempotencyRequired": false,
     "cursor": null
