@@ -2094,6 +2094,12 @@
     "cursor": null
   },
   {
+    "method": "DELETE",
+    "path": "/ads/managed-accounts/{managedAdAccountId}/page",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ads/managed-accounts/{managedAdAccountId}/merchant-center",
     "idempotencyRequired": false,
