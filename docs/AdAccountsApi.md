@@ -2713,7 +2713,7 @@ end
 
 ## get_ad_budget
 
-> <GetAdBudget200Response> get_ad_budget
+> <GetAdBudget200Response> get_ad_budget(opts)
 
 Get the ad budget of ad accounts by Zernio
 
@@ -2731,10 +2731,18 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::AdAccountsApi.new
+opts = {
+  enrollment_id: 'enrollment_id_example', # String | Only accounts belonging to this business (enrollmentId).
+  account_id: 'account_id_example', # String | Only this account (matches managedAdAccountId or the connected ads accountId).
+  profile_id: 'profile_id_example', # String | Only accounts in this profile.
+  status: Zernio::ManagedAdAccountStatus::REQUESTED, # ManagedAdAccountStatus | Only accounts with this lifecycle status.
+  limit: 56, # Integer | 
+  cursor: 'cursor_example' # String | Opaque cursor from the previous response's pagination.nextCursor.
+}
 
 begin
   # Get the ad budget of ad accounts by Zernio
-  result = api_instance.get_ad_budget
+  result = api_instance.get_ad_budget(opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling AdAccountsApi->get_ad_budget: #{e}"
@@ -2745,12 +2753,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetAdBudget200Response>, Integer, Hash)> get_ad_budget_with_http_info
+> <Array(<GetAdBudget200Response>, Integer, Hash)> get_ad_budget_with_http_info(opts)
 
 ```ruby
 begin
   # Get the ad budget of ad accounts by Zernio
-  data, status_code, headers = api_instance.get_ad_budget_with_http_info
+  data, status_code, headers = api_instance.get_ad_budget_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetAdBudget200Response>
@@ -2761,7 +2769,14 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **enrollment_id** | **String** | Only accounts belonging to this business (enrollmentId). | [optional] |
+| **account_id** | **String** | Only this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profile_id** | **String** | Only accounts in this profile. | [optional] |
+| **status** | [**ManagedAdAccountStatus**](.md) | Only accounts with this lifecycle status. | [optional] |
+| **limit** | **Integer** |  | [optional][default to 50] |
+| **cursor** | **String** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -2960,7 +2975,11 @@ api_instance = Zernio::AdAccountsApi.new
 from = Time.parse('2013-10-20T19:20:30+01:00') # Time | Start, included (ISO 8601).
 to = Time.parse('2013-10-20T19:20:30+01:00') # Time | End, excluded (ISO 8601). After `from`.
 opts = {
-  currency: 'usd' # String | 
+  currency: 'usd', # String | 
+  enrollment_id: 'enrollment_id_example', # String | Only charges for accounts belonging to this business (enrollmentId).
+  account_id: 'account_id_example', # String | Only charges for this account (matches managedAdAccountId or the connected ads accountId).
+  limit: 56, # Integer | 
+  cursor: 'cursor_example' # String | Opaque cursor from the previous response's pagination.nextCursor.
 }
 
 begin
@@ -2997,6 +3016,10 @@ end
 | **from** | **Time** | Start, included (ISO 8601). |  |
 | **to** | **Time** | End, excluded (ISO 8601). After &#x60;from&#x60;. |  |
 | **currency** | **String** |  | [optional][default to &#39;usd&#39;] |
+| **enrollment_id** | **String** | Only charges for accounts belonging to this business (enrollmentId). | [optional] |
+| **account_id** | **String** | Only charges for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **limit** | **Integer** |  | [optional][default to 50] |
+| **cursor** | **String** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -3449,7 +3472,7 @@ This endpoint does not need any parameter.
 
 ## get_managed_ads_enrollment
 
-> <GetManagedAdsEnrollment200Response> get_managed_ads_enrollment
+> <GetManagedAdsEnrollment200Response> get_managed_ads_enrollment(opts)
 
 Get the application for ad accounts by Zernio
 
@@ -3467,10 +3490,18 @@ Zernio.configure do |config|
 end
 
 api_instance = Zernio::AdAccountsApi.new
+opts = {
+  enrollment_id: 'enrollment_id_example', # String | Only this business (enrollmentId).
+  account_id: 'account_id_example', # String | Only the business owning this account (matches managedAdAccountId or the connected ads accountId).
+  profile_id: 'profile_id_example', # String | Only businesses linked to this profile.
+  status: 'awaiting_email_verification', # String | Only businesses with this application status.
+  limit: 56, # Integer | 
+  cursor: 'cursor_example' # String | Opaque cursor from the previous response's pagination.nextCursor.
+}
 
 begin
   # Get the application for ad accounts by Zernio
-  result = api_instance.get_managed_ads_enrollment
+  result = api_instance.get_managed_ads_enrollment(opts)
   p result
 rescue Zernio::ApiError => e
   puts "Error when calling AdAccountsApi->get_managed_ads_enrollment: #{e}"
@@ -3481,12 +3512,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetManagedAdsEnrollment200Response>, Integer, Hash)> get_managed_ads_enrollment_with_http_info
+> <Array(<GetManagedAdsEnrollment200Response>, Integer, Hash)> get_managed_ads_enrollment_with_http_info(opts)
 
 ```ruby
 begin
   # Get the application for ad accounts by Zernio
-  data, status_code, headers = api_instance.get_managed_ads_enrollment_with_http_info
+  data, status_code, headers = api_instance.get_managed_ads_enrollment_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetManagedAdsEnrollment200Response>
@@ -3497,7 +3528,14 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **enrollment_id** | **String** | Only this business (enrollmentId). | [optional] |
+| **account_id** | **String** | Only the business owning this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **profile_id** | **String** | Only businesses linked to this profile. | [optional] |
+| **status** | **String** | Only businesses with this application status. | [optional] |
+| **limit** | **Integer** |  | [optional][default to 50] |
+| **cursor** | **String** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 
@@ -5306,7 +5344,11 @@ end
 
 api_instance = Zernio::AdAccountsApi.new
 opts = {
-  limit: 56 # Integer | 
+  account_id: 'account_id_example', # String | Only reviews for this account (matches managedAdAccountId or the connected ads accountId).
+  enrollment_id: 'enrollment_id_example', # String | Only reviews for accounts belonging to this business (enrollmentId).
+  status: 'pending', # String | Only reviews with this status.
+  limit: 56, # Integer | 
+  cursor: 'cursor_example' # String | Opaque cursor from the previous response's pagination.nextCursor.
 }
 
 begin
@@ -5340,7 +5382,11 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **account_id** | **String** | Only reviews for this account (matches managedAdAccountId or the connected ads accountId). | [optional] |
+| **enrollment_id** | **String** | Only reviews for accounts belonging to this business (enrollmentId). | [optional] |
+| **status** | **String** | Only reviews with this status. | [optional] |
 | **limit** | **Integer** |  | [optional][default to 50] |
+| **cursor** | **String** | Opaque cursor from the previous response&#39;s pagination.nextCursor. | [optional] |
 
 ### Return type
 

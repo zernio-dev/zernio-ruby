@@ -28,6 +28,7 @@
 | **live_daily_budget_cents** | **Integer** | Google: the sum of the daily budgets that can deliver now on your accounts by Zernio, in cents before the fee, as they run on Google. The runway counts at least this plus the fee a day. 0 when none are known (Meta, or not synced yet). | [optional] |
 | **enrollment** | [**GetAdBudget200ResponseAdBudgetEnrollment**](GetAdBudget200ResponseAdBudgetEnrollment.md) |  |  |
 | **accounts** | [**Array&lt;GetAdBudget200ResponseAdBudgetAccountsInner&gt;**](GetAdBudget200ResponseAdBudgetAccountsInner.md) |  |  |
+| **pagination** | [**GetManagedAdsEnrollment200ResponsePagination**](GetManagedAdsEnrollment200ResponsePagination.md) |  | [optional] |
 
 ## Example
 
@@ -58,7 +59,8 @@ instance = Zernio::GetAdBudget200ResponseAdBudget.new(
   first_ad_runs_above_cents: null,
   live_daily_budget_cents: null,
   enrollment: null,
-  accounts: null
+  accounts: null,
+  pagination: null
 )
 ```
 

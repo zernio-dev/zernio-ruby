@@ -15,6 +15,7 @@
 | **owed_currency** | **String** | Only with &#x60;currency: usd&#x60;. | [optional] |
 | **owed_cents** | **Integer** | Only with &#x60;currency: usd&#x60;: what the balance is below zero now. | [optional] |
 | **owed_explanation** | **String** | Only with &#x60;currency: usd&#x60;: the sentence to show while something is owed. | [optional] |
+| **pagination** | [**GetManagedAdsEnrollment200ResponsePagination**](GetManagedAdsEnrollment200ResponsePagination.md) |  | [optional] |
 
 ## Example
 
@@ -32,7 +33,8 @@ instance = Zernio::GetAdSpendStatement200Response.new(
   businesses: null,
   owed_currency: null,
   owed_cents: null,
-  owed_explanation: null
+  owed_explanation: null,
+  pagination: null
 )
 ```
 
