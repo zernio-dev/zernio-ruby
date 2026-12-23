@@ -2557,6 +2557,18 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/exclusions",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/exclusions",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/seasonality-adjustments",
     "idempotencyRequired": false,
     "cursor": "query"
