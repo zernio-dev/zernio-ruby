@@ -4494,6 +4494,12 @@
     "cursor": null
   },
   {
+    "method": "PATCH",
+    "path": "/phone-numbers/sip-trunks/{sipTrunkId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "DELETE",
     "path": "/phone-numbers/sip-trunks/{sipTrunkId}",
     "idempotencyRequired": false,
