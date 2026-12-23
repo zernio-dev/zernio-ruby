@@ -4518,6 +4518,7 @@ docs/WebhookPayloadManagedAdsAccount.md
 docs/WebhookPayloadManagedAdsAd.md
 docs/WebhookPayloadManagedAdsApplication.md
 docs/WebhookPayloadManagedAdsBalance.md
+docs/WebhookPayloadManagedAdsDailyBudgetLimit.md
 docs/WebhookPayloadManagedAdsReview.md
 docs/WebhookPayloadManagedAdsVerification.md
 docs/WebhookPayloadManagedAdsWorkspace.md
@@ -9235,6 +9236,7 @@ lib/zernio-sdk/models/webhook_payload_managed_ads_account.rb
 lib/zernio-sdk/models/webhook_payload_managed_ads_ad.rb
 lib/zernio-sdk/models/webhook_payload_managed_ads_application.rb
 lib/zernio-sdk/models/webhook_payload_managed_ads_balance.rb
+lib/zernio-sdk/models/webhook_payload_managed_ads_daily_budget_limit.rb
 lib/zernio-sdk/models/webhook_payload_managed_ads_review.rb
 lib/zernio-sdk/models/webhook_payload_managed_ads_verification.rb
 lib/zernio-sdk/models/webhook_payload_managed_ads_workspace.rb
@@ -13935,6 +13937,7 @@ spec/models/webhook_payload_managed_ads_account_spec.rb
 spec/models/webhook_payload_managed_ads_ad_spec.rb
 spec/models/webhook_payload_managed_ads_application_spec.rb
 spec/models/webhook_payload_managed_ads_balance_spec.rb
+spec/models/webhook_payload_managed_ads_daily_budget_limit_spec.rb
 spec/models/webhook_payload_managed_ads_review_spec.rb
 spec/models/webhook_payload_managed_ads_spec.rb
 spec/models/webhook_payload_managed_ads_verification_spec.rb

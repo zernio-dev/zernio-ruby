@@ -18,6 +18,14 @@
 | **reason** | **String** | What happened and what to do, in a sentence for people. |  |
 | **application** | [**WebhookPayloadManagedAdsApplication**](WebhookPayloadManagedAdsApplication.md) |  | [optional] |
 | **account** | [**WebhookPayloadManagedAdsAccount**](WebhookPayloadManagedAdsAccount.md) |  | [optional] |
+| **failure_reason** | **String** | managed_ads.account.failed only: customer-safe reason code for why the account could not be opened. | [optional] |
+| **closes_unused_at** | **Time** | managed_ads.account.unused_warned only: when Zernio closes the account if no campaign starts and Keep is not used. | [optional] |
+| **close_reason** | **String** | managed_ads.account.settling and managed_ads.account.closed only. | [optional] |
+| **settling_since** | **Time** | managed_ads.account.settling only: when settling started. | [optional] |
+| **settled** | **Boolean** | managed_ads.account.closed only: true once final settlement ran; false when an unopened request closed directly. | [optional] |
+| **final_spend_cents** | **Integer** | managed_ads.account.closed only: final media spend charged on the account in US cents. | [optional] |
+| **final_fee_cents** | **Integer** | managed_ads.account.closed only: final Zernio fee charged on the account in US cents. | [optional] |
+| **daily_budget_limit** | [**WebhookPayloadManagedAdsDailyBudgetLimit**](WebhookPayloadManagedAdsDailyBudgetLimit.md) |  | [optional] |
 | **pause_reason** | **String** | managed_ads.account.paused only. | [optional] |
 | **pause_reasons** | **Array&lt;String&gt;** | managed_ads.account.paused only: every reason that applied. | [optional] |
 | **resumed_from** | **String** | managed_ads.account.resumed only. | [optional] |
@@ -48,6 +56,14 @@ instance = Zernio::WebhookPayloadManagedAds.new(
   reason: null,
   application: null,
   account: null,
+  failure_reason: null,
+  closes_unused_at: null,
+  close_reason: null,
+  settling_since: null,
+  settled: null,
+  final_spend_cents: null,
+  final_fee_cents: null,
+  daily_budget_limit: null,
   pause_reason: null,
   pause_reasons: null,
   resumed_from: null,
