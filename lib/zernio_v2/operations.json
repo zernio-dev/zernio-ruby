@@ -2563,6 +2563,42 @@
   },
   {
     "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/customizers",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/customizers",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/customizers/{customizerId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/customizers/{customizerId}/values",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/customizers/{customizerId}/values",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/customizers/{customizerId}/values/{valueId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/labels",
     "idempotencyRequired": false,
     "cursor": "query"
