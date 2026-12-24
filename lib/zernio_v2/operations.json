@@ -3433,6 +3433,18 @@
   },
   {
     "method": "GET",
+    "path": "/campaigns/{campaignId}/brand-lists",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/campaigns/{campaignId}/brand-lists",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/campaigns/{campaignId}/exclusions",
     "idempotencyRequired": false,
     "cursor": "query"
