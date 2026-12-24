@@ -2376,9 +2376,45 @@
     "cursor": "query"
   },
   {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/experiments",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/ad-accounts/{adAccountId}/experiments/{experimentId}",
     "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/experiments/{experimentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/experiments/{experimentId}/errors",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/experiments/{experimentId}/start",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/experiments/{experimentId}/end",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/experiments/{experimentId}/apply",
+    "idempotencyRequired": true,
     "cursor": null
   },
   {
