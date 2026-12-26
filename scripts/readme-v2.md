@@ -1,12 +1,6 @@
 ## API v2
 
-The gem also ships a client for API v2 (`https://api.zernio.com/v2`) as `Zernio::V2` (same as `ZernioV2`). It uses the same API key as v1, and v1 keeps working unchanged.
-
-### Install
-
-```bash
-gem install zernio-sdk
-```
+Use API v2 (`https://api.zernio.com/v2`) as `Zernio::V2` (same as `ZernioV2`). It uses the same API key as v1, and v1 keeps working unchanged.
 
 `require 'zernio-sdk'` loads both clients; `require 'zernio/v2'` loads only v2.
 
