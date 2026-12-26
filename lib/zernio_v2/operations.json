@@ -1375,6 +1375,12 @@
   },
   {
     "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/listing/media",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/accounts/{accountId}/apps/{appId}/product-page-tests",
     "idempotencyRequired": false,
     "cursor": null
