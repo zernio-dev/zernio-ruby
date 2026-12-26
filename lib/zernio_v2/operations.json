@@ -1363,36 +1363,6 @@
   },
   {
     "method": "GET",
-    "path": "/accounts/{accountId}/apps/{appId}/listing",
-    "idempotencyRequired": false,
-    "cursor": null
-  },
-  {
-    "method": "PATCH",
-    "path": "/accounts/{accountId}/apps/{appId}/listing",
-    "idempotencyRequired": false,
-    "cursor": null
-  },
-  {
-    "method": "GET",
-    "path": "/accounts/{accountId}/apps/{appId}/listing/media",
-    "idempotencyRequired": false,
-    "cursor": null
-  },
-  {
-    "method": "GET",
-    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests",
-    "idempotencyRequired": false,
-    "cursor": null
-  },
-  {
-    "method": "GET",
-    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}",
-    "idempotencyRequired": false,
-    "cursor": null
-  },
-  {
-    "method": "GET",
     "path": "/accounts/{accountId}/locations/{locationId}",
     "idempotencyRequired": false,
     "cursor": null
