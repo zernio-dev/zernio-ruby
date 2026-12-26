@@ -529,6 +529,12 @@
   },
   {
     "method": "GET",
+    "path": "/external-posts",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
     "path": "/accounts/{accountId}/posts/{postId}/reactions",
     "idempotencyRequired": false,
     "cursor": "query"
@@ -1357,6 +1363,18 @@
   },
   {
     "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/listing",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/listing",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/accounts/{accountId}/locations/{locationId}",
     "idempotencyRequired": false,
     "cursor": null
@@ -1538,6 +1556,12 @@
   {
     "method": "POST",
     "path": "/ads/managed-businesses/{enrollmentId}/info-answer",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-businesses/{enrollmentId}/verify-dns",
     "idempotencyRequired": false,
     "cursor": null
   },
@@ -2113,6 +2137,84 @@
   },
   {
     "method": "GET",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/page",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/page",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/page",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/app-authorizations/{appId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-reviews/{adId}/rechecks",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-reviews/{adId}/disputes",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/page/checks",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/page/instagram-refreshes",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/page/portfolios",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/checks",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/conversion-links",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ads/managed-accounts/{managedAdAccountId}/page",
     "idempotencyRequired": false,
     "cursor": null
@@ -2139,24 +2241,6 @@
     "method": "POST",
     "path": "/ads/managed-accounts/{managedAdAccountId}/merchant-center",
     "idempotencyRequired": true,
-    "cursor": null
-  },
-  {
-    "method": "GET",
-    "path": "/ad-accounts/{adAccountId}/app-authorizations/{appId}",
-    "idempotencyRequired": false,
-    "cursor": null
-  },
-  {
-    "method": "POST",
-    "path": "/ads/managed-reviews/{adId}/rechecks",
-    "idempotencyRequired": true,
-    "cursor": null
-  },
-  {
-    "method": "POST",
-    "path": "/ads/managed-reviews/{adId}/disputes",
-    "idempotencyRequired": false,
     "cursor": null
   },
   {
@@ -2512,6 +2596,30 @@
     "path": "/ad-accounts/{adAccountId}/apple-product-pages",
     "idempotencyRequired": false,
     "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/ad-accounts/{adAccountId}/apple-budget-orders",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "POST",
+    "path": "/ad-accounts/{adAccountId}/apple-budget-orders",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/ad-accounts/{adAccountId}/apple-budget-orders/{budgetOrderId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/ad-accounts/{adAccountId}/apple-budget-orders/{budgetOrderId}",
+    "idempotencyRequired": false,
+    "cursor": null
   },
   {
     "method": "GET",
@@ -4390,6 +4498,12 @@
     "path": "/channels/whatsapp/{accountId}/templates/{templateId}",
     "idempotencyRequired": false,
     "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/channels/whatsapp/{accountId}/template-library",
+    "idempotencyRequired": false,
+    "cursor": "query"
   },
   {
     "method": "GET",

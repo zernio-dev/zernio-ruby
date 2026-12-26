@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **code** | **Integer** | WhatsApp Cloud API error code. Null on Facebook and Instagram. | [optional] |
-| **subcode** | **Integer** | Meta error subcode (Facebook and Instagram). Null on WhatsApp. | [optional] |
+| **subcode** | **Integer** | Meta error subcode. On WhatsApp usually null, except 2593184 with code 10. | [optional] |
 | **message** | **String** |  | [optional] |
 | **first_seen_at** | **Time** |  | [optional] |
 | **last_seen_at** | **Time** |  | [optional] |
