@@ -133,7 +133,7 @@ jobs:
           with open('scripts/readme-v2.md', 'r') as f:
               v2_section = f.read()
           # Replace the generated v1 introduction and getting started example.
-          content = '# zernio-sdk\n\nUse [API v2](https://api.zernio.com/v2) for new integrations.\n\n' + content[content.index('## Installation'):]
+          content = '# zernio-sdk\n\nUse [API v2](#api-v2) for new integrations.\n\n' + content[content.index('## Installation'):]
           marker = '## Documentation for API Endpoints' if '## Documentation for API Endpoints' in content else '## API v1 endpoints'
           start = re.search(r'^## (Getting Started|API v2)$', content, re.MULTILINE).start()
           content = content[:start].rstrip() + '\n\n' + v2_section.rstrip() + '\n\n## API v1 endpoints\n' + content.split(marker + '\n', 1)[1]
