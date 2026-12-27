@@ -6,9 +6,9 @@
 | ---- | ---- | ----------- | ----- |
 | **meta_minutes** | **Integer** |  | [optional] |
 | **meta_cost_usd** | **Float** | Estimated Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio. | [optional] |
-| **telnyx_cost_usd** | **Float** |  | [optional] |
-| **recording_cost_usd** | **Float** |  | [optional] |
-| **billable_cost_usd** | **Float** | Estimated amount Zernio bills you &#x3D; Telnyx leg + recording (excludes Meta). | [optional] |
+| **telnyx_cost_usd** | **Float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] |
+| **recording_cost_usd** | **Float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] |
+| **billable_cost_usd** | **Float** | Estimated Zernio charge for the requested minutes. Meta bills its fees separately. | [optional] |
 | **total_cost_usd** | **Float** | Estimated full cost incl. the Meta portion you pay directly. Display only. | [optional] |
 
 ## Example
