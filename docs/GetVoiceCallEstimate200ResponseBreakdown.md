@@ -4,9 +4,9 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **telnyx_cost_usd** | **Float** | Raw Telnyx cost: carrierCostUSD plus callControlCostUSD. | [optional] |
-| **carrier_cost_usd** | **Float** | Raw carrier cost of the legs, without call control. | [optional] |
-| **call_control_cost_usd** | **Float** | Voice API call-control fee, part of telnyxCostUSD. 0 on trunk calls. | [optional] |
+| **telnyx_cost_usd** | **Float** | Connection subtotal for reference. Use billableCostUSD for the quoted charge. | [optional] |
+| **carrier_cost_usd** | **Float** | Routing component of the connection subtotal, excluding call control. | [optional] |
+| **call_control_cost_usd** | **Float** | Call control component of the connection subtotal. Zero on SIP trunks. | [optional] |
 | **recording_cost_usd** | **Float** |  | [optional] |
 | **transcription_cost_usd** | **Float** |  | [optional] |
 | **branded_call_usd** | **Float** | Branded Calling surcharge, 0 unless &#x60;from&#x60; is a verified branded number calling a US destination. | [optional] |
