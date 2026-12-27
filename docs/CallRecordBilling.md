@@ -7,10 +7,10 @@
 | **meta_minutes** | **Float** |  | [optional] |
 | **telnyx_seconds** | **Float** |  | [optional] |
 | **transcription_seconds** | **Float** |  | [optional] |
-| **transcription_cost_usd** | **Float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] |
+| **transcription_cost_usd** | **Float** | Your price for transcription. | [optional] |
 | **meta_cost_usd** | **Float** | WhatsApp channel only. Meta per-minute charge, billed by Meta directly to your WABA. Display only; not billed by Zernio. | [optional] |
-| **telnyx_cost_usd** | **Float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] |
-| **recording_cost_usd** | **Float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] |
+| **telnyx_cost_usd** | **Float** | Your price for the connection. | [optional] |
+| **recording_cost_usd** | **Float** | Your price for recording. | [optional] |
 | **billable_cost_usd** | **Float** | The amount Zernio charges you. Meta bills its fees separately. | [optional] |
 | **total_cost_usd** | **Float** | Full cost incl. any Meta portion you pay directly. Display only. | [optional] |
 | **currency** | **String** |  | [optional] |

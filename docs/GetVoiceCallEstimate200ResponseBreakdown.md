@@ -4,11 +4,11 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **telnyx_cost_usd** | **Float** | Connection subtotal for reference. Use billableCostUSD for the quoted charge. | [optional] |
-| **carrier_cost_usd** | **Float** | Routing component of the connection subtotal, excluding call control. | [optional] |
-| **call_control_cost_usd** | **Float** | Call control component of the connection subtotal. Zero on SIP trunks. | [optional] |
-| **recording_cost_usd** | **Float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] |
-| **transcription_cost_usd** | **Float** | Component amount. Read billableCostUSD for the Zernio charge. | [optional] |
+| **telnyx_cost_usd** | **Float** | Your connection subtotal, including routing and call control. Count it once. | [optional] |
+| **carrier_cost_usd** | **Float** | Your routing charge, included in telnyxCostUSD. | [optional] |
+| **call_control_cost_usd** | **Float** | Your call control charge, included in telnyxCostUSD. Zero on SIP trunks. | [optional] |
+| **recording_cost_usd** | **Float** | Your price for recording. | [optional] |
+| **transcription_cost_usd** | **Float** | Your price for transcription. | [optional] |
 | **branded_call_usd** | **Float** | Branded Calling surcharge, 0 unless &#x60;from&#x60; is a verified branded number calling a US destination. | [optional] |
 | **billable_cost_usd** | **Float** | What Zernio bills for the call. | [optional] |
 | **total_cost_usd** | **Float** | Equals billableCostUSD (no separate Meta bill on PSTN); kept for shape parity with the WhatsApp estimate. | [optional] |

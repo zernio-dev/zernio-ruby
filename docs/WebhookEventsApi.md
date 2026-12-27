@@ -7753,7 +7753,7 @@ nil (empty response body)
 
 Ad account opened event
 
-Google or Meta created an ad account Zernio owns for the business. It runs ads once `managed_ads.account.ready` fires.  ### When it fires  Once per ad account, when the network returns its id (`platformAdAccountId`). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+Google or Meta created an ad account Zernio owns for the business. Billing may still be in progress.  ### When it fires  Once per ad account, when the network returns its id (`platformAdAccountId`). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
 
 ### Examples
 
@@ -7889,7 +7889,7 @@ nil (empty response body)
 
 Ad account ready event
 
-An ad account by Zernio can run ads: it is connected (`accountId`), billing is set up, and on Google no advertiser verification waits on the business.  ### When it fires  Once per ad account, from whichever of those steps finishes last (often `managed_ads.verification.verified` on Google). Each event comes from the one place its state changes, and is sent once per state.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
+The ad account is connected (`accountId`) and billing is set up. Google may still request advertiser verification.  ### When it fires  Once per account when the connection and billing are ready and no known verification request blocks opening. If the business needs to take action later, we send `managed_ads.verification.action_needed`.  ### Deduplication  The event `id` follows the ad account. Deduplicate on it. 
 
 ### Examples
 
