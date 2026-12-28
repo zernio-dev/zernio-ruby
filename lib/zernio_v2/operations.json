@@ -846,6 +846,12 @@
     "cursor": null
   },
   {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/destinations/{destinationId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/accounts/{accountId}/business-agent/faqs",
     "idempotencyRequired": false,
