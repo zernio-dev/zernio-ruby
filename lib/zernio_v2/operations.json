@@ -3990,6 +3990,12 @@
     "cursor": null
   },
   {
+    "method": "GET",
+    "path": "/metrics/attribution",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
     "method": "POST",
     "path": "/metrics/platform-queries/google-analytics",
     "idempotencyRequired": false,
