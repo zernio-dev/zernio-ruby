@@ -1369,6 +1369,228 @@
   },
   {
     "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/listing",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/listing",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/listing/media",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/listing/media",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/review-summaries",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/listing/locales",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/apps/{appId}/listing/locales/{locale}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/versions",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/versions",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/analytics",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}/builds",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}/submission",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}/submission",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}/phased-release",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}/phased-release",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/versions/{versionId}/phased-release",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}/treatments",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}/treatments/{treatmentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}/treatments/{treatmentId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}/treatments/{treatmentId}/locales",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "DELETE",
+    "path": "/accounts/{accountId}/apps/{appId}/product-page-tests/{testId}/treatments/{treatmentId}/locales/{locale}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/product-pages",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/product-pages/{pageId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/product-pages/{pageId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/search-keywords",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/listing/search-keywords",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/product-pages/{pageId}/search-keywords",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/in-app-events",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/apps/{appId}/in-app-events",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "GET",
+    "path": "/accounts/{accountId}/apps/{appId}/in-app-events/{eventId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/accounts/{accountId}/apps/{appId}/in-app-events/{eventId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/accounts/{accountId}/locations/{locationId}",
     "idempotencyRequired": false,
     "cursor": null
