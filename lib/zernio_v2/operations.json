@@ -7687,6 +7687,12 @@
   },
   {
     "method": "GET",
+    "path": "/feedback/{feedbackId}",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/connected-apps",
     "idempotencyRequired": false,
     "cursor": null
