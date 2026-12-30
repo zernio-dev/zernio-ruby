@@ -2383,6 +2383,18 @@
   },
   {
     "method": "GET",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/ads/managed-ad-accounts/{managedAdAccountId}/merchant-center/connection",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/ad-accounts/{adAccountId}/app-authorizations/{appId}",
     "idempotencyRequired": false,
     "cursor": null
