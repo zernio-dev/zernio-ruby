@@ -4633,6 +4633,30 @@
   },
   {
     "method": "GET",
+    "path": "/channels/reddit/{accountId}/posts",
+    "idempotencyRequired": false,
+    "cursor": "query"
+  },
+  {
+    "method": "GET",
+    "path": "/channels/reddit/{accountId}/posts/{postId}/comments",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/channels/reddit/{accountId}/votes",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "PATCH",
+    "path": "/channels/reddit/{accountId}/posts/{postId}/flair",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "GET",
     "path": "/channels/x/{accountId}/search",
     "idempotencyRequired": false,
     "cursor": "query"
