@@ -13,6 +13,7 @@
 | **name** | **String** | The ad&#39;s name. |  |
 | **platform** | **String** |  |  |
 | **managed_ad_account_id** | **String** |  |  |
+| **pause_reason** | **String** | Set when a vehicle ad is paused for something you fix in Merchant Center: &#x60;merchant_link_gone&#x60;, &#x60;vehicle_store_changed&#x60;, &#x60;vehicle_store_unreadable&#x60; or &#x60;vehicle_store_empty&#x60;. Null for any other pause and stage. | [optional] |
 | **can_edit** | **Boolean** | Whether customer edits to reviewed fields are allowed on this ad. | [optional] |
 | **created_at** | **Time** |  |  |
 | **decided_at** | **Time** |  |  |
@@ -35,6 +36,7 @@ instance = Zernio::ListManagedAdReviews200ResponseReviewsInner.new(
   name: null,
   platform: null,
   managed_ad_account_id: null,
+  pause_reason: null,
   can_edit: null,
   created_at: null,
   decided_at: null,
