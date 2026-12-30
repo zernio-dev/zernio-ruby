@@ -5778,6 +5778,18 @@
     "cursor": null
   },
   {
+    "method": "POST",
+    "path": "/comments/{commentId}/reports",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
+    "method": "POST",
+    "path": "/accounts/{accountId}/posts/{postId}/reports",
+    "idempotencyRequired": true,
+    "cursor": null
+  },
+  {
     "method": "GET",
     "path": "/mentions",
     "idempotencyRequired": false,
