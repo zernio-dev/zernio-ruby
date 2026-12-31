@@ -6,6 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **error** | **String** |  | [optional] |
 | **code** | **String** |  | [optional] |
+| **retryable** | **Boolean** | Always true for this response. | [optional] |
 
 ## Example
 
@@ -14,7 +15,8 @@ require 'zernio-sdk'
 
 instance = Zernio::PurchasePhoneNumber503Response.new(
   error: null,
-  code: null
+  code: null,
+  retryable: null
 )
 ```
 
