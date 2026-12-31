@@ -12,7 +12,7 @@
 | **pricing_type** | **String** | Set when dimensions includes PRICING_TYPE. |  |
 | **pricing_category** | **String** | Set when dimensions includes PRICING_CATEGORY. |  |
 | **volume** | **Integer** | Messages delivered. |  |
-| **cost** | **Float** | Approximate charge, in the currency given by &#x60;currency&#x60;. |  |
+| **cost** | **Float** | Approximate charge, in the currency given by &#x60;currency&#x60;. Null when Meta withholds it. |  |
 
 ## Example
 
