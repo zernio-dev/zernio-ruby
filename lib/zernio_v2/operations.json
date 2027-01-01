@@ -1255,6 +1255,12 @@
   },
   {
     "method": "POST",
+    "path": "/accounts/{accountId}/catalog-access",
+    "idempotencyRequired": false,
+    "cursor": null
+  },
+  {
+    "method": "POST",
     "path": "/files/picker-sessions",
     "idempotencyRequired": false,
     "cursor": null
