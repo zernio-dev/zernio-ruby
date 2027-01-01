@@ -4,6 +4,8 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **pin_metric** | **String** | Pinterest counting unit. Unknown counts zero until Pinterest confirms the type. | [optional] |
+| **impressions** | [**CampaignSubmissionImpressions**](CampaignSubmissionImpressions.md) |  | [optional] |
 | **id** | **String** |  |  |
 | **campaign_id** | **String** |  |  |
 | **participant_id** | **String** |  |  |
@@ -53,6 +55,8 @@
 require 'zernio-sdk'
 
 instance = Zernio::CampaignSubmission.new(
+  pin_metric: null,
+  impressions: null,
   id: null,
   campaign_id: null,
   participant_id: null,

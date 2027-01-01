@@ -673,6 +673,7 @@ docs/CampaignSubmissionCounts.md
 docs/CampaignSubmissionDetail.md
 docs/CampaignSubmissionDetailAllOfSamples.md
 docs/CampaignSubmissionFlag.md
+docs/CampaignSubmissionImpressions.md
 docs/CampaignSubmissionPost.md
 docs/CampaignSubmissionWindow.md
 docs/CancelBroadcast200Response.md
@@ -5478,6 +5479,7 @@ lib/zernio-sdk/models/campaign_submission_counts.rb
 lib/zernio-sdk/models/campaign_submission_detail.rb
 lib/zernio-sdk/models/campaign_submission_detail_all_of_samples.rb
 lib/zernio-sdk/models/campaign_submission_flag.rb
+lib/zernio-sdk/models/campaign_submission_impressions.rb
 lib/zernio-sdk/models/campaign_submission_post.rb
 lib/zernio-sdk/models/campaign_submission_window.rb
 lib/zernio-sdk/models/cancel_broadcast200_response.rb
@@ -10205,6 +10207,7 @@ spec/models/campaign_submission_counts_spec.rb
 spec/models/campaign_submission_detail_all_of_samples_spec.rb
 spec/models/campaign_submission_detail_spec.rb
 spec/models/campaign_submission_flag_spec.rb
+spec/models/campaign_submission_impressions_spec.rb
 spec/models/campaign_submission_post_spec.rb
 spec/models/campaign_submission_spec.rb
 spec/models/campaign_submission_window_spec.rb

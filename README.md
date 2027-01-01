@@ -2274,6 +2274,7 @@ Class | Method | HTTP request | Description
  - [Zernio::CampaignSubmissionDetail](docs/CampaignSubmissionDetail.md)
  - [Zernio::CampaignSubmissionDetailAllOfSamples](docs/CampaignSubmissionDetailAllOfSamples.md)
  - [Zernio::CampaignSubmissionFlag](docs/CampaignSubmissionFlag.md)
+ - [Zernio::CampaignSubmissionImpressions](docs/CampaignSubmissionImpressions.md)
  - [Zernio::CampaignSubmissionPost](docs/CampaignSubmissionPost.md)
  - [Zernio::CampaignSubmissionWindow](docs/CampaignSubmissionWindow.md)
  - [Zernio::CancelBroadcast200Response](docs/CancelBroadcast200Response.md)

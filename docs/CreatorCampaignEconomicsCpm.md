@@ -4,6 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
+| **count_pin_impressions** | **Boolean** | Count image and carousel pin impressions at the video view rate. Applies to view CPM, post bonuses and pool shares. Defaults to false. | [optional] |
 | **type** | **String** |  |  |
 | **metric** | **String** | What the rate pays on. &#x60;engagements&#x60; counts the &#x60;engagementTypes&#x60; as each platform reports them, and &#x60;minViewsToEarn&#x60; then applies to engagements. Fixed once the campaign leaves draft. | [optional][default to &#39;views&#39;] |
 | **engagement_types** | **Array&lt;String&gt;** | With &#x60;metric: engagements&#x60;, the engagements that count. Missing means all four, and sending it on a views campaign answers 400. YouTube reports likes and comments only, Facebook and Threads have no saves, and Pinterest reports saves only. | [optional] |
@@ -19,6 +20,7 @@
 require 'zernio-sdk'
 
 instance = Zernio::CreatorCampaignEconomicsCpm.new(
+  count_pin_impressions: null,
   type: null,
   metric: null,
   engagement_types: null,
