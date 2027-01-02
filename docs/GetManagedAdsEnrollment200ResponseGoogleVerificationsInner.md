@@ -14,7 +14,7 @@
 | **missing_details** | **Array&lt;String&gt;** | With &#x60;handled&#x60;: what the application still lacks for Google to verify the business. Send it with &#x60;PATCH /v1/ads/managed/enrollment&#x60;, as &#x60;registeredAddress&#x60; and &#x60;registrationDocumentKey&#x60;. Absent when nothing is missing. | [optional] |
 | **link** | **String** | With &#x60;verify_with_google&#x60;: Google&#39;s verification page. | [optional] |
 | **needs** | **Array&lt;String&gt;** | With &#x60;documents_needed&#x60;: the documents still missing. | [optional] |
-| **deadline** | **Time** | With &#x60;documents_needed&#x60; or &#x60;verify_with_google&#x60;: Google&#39;s deadline. | [optional] |
+| **deadline** | **Time** | Google&#39;s deadline while the verification is not finished. Null when there is none. | [optional] |
 
 ## Example
 
