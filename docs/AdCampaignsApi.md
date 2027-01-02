@@ -1159,7 +1159,7 @@ end
 
 Dismiss an ads alert
 
-Hides an alert from `GET /v1/ads/alerts` for 30 days for the calling user. If the problem is still there after that, the alert comes back. 
+Hides an alert from `GET /v1/ads/alerts` for 30 days for the calling user. If the problem is still there after that, the alert comes back. It also comes back earlier when a warning to check billing or the ad account turns into a confirmed problem. 
 
 ### Examples
 
