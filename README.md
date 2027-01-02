@@ -4478,6 +4478,7 @@ Class | Method | HTTP request | Description
  - [Zernio::ListLogs200ResponsePagination](docs/ListLogs200ResponsePagination.md)
  - [Zernio::ListManagedAdReviews200Response](docs/ListManagedAdReviews200Response.md)
  - [Zernio::ListManagedAdReviews200ResponseReviewsInner](docs/ListManagedAdReviews200ResponseReviewsInner.md)
+ - [Zernio::ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner](docs/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner.md)
  - [Zernio::ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange](docs/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md)
  - [Zernio::ListMetaBusinessUsers200Response](docs/ListMetaBusinessUsers200Response.md)
  - [Zernio::ListMetaBusinesses200Response](docs/ListMetaBusinesses200Response.md)

@@ -2909,6 +2909,7 @@ docs/ListLogs200ResponseLogsInner.md
 docs/ListLogs200ResponsePagination.md
 docs/ListManagedAdReviews200Response.md
 docs/ListManagedAdReviews200ResponseReviewsInner.md
+docs/ListManagedAdReviews200ResponseReviewsInnerAllOfNetworkIssuesInner.md
 docs/ListManagedAdReviews200ResponseReviewsInnerAllOfPendingChange.md
 docs/ListMetaBusinessUsers200Response.md
 docs/ListMetaBusinesses200Response.md
@@ -7684,6 +7685,7 @@ lib/zernio-sdk/models/list_logs200_response_logs_inner.rb
 lib/zernio-sdk/models/list_logs200_response_pagination.rb
 lib/zernio-sdk/models/list_managed_ad_reviews200_response.rb
 lib/zernio-sdk/models/list_managed_ad_reviews200_response_reviews_inner.rb
+lib/zernio-sdk/models/list_managed_ad_reviews200_response_reviews_inner_all_of_network_issues_inner.rb
 lib/zernio-sdk/models/list_managed_ad_reviews200_response_reviews_inner_all_of_pending_change.rb
 lib/zernio-sdk/models/list_meta_business_users200_response.rb
 lib/zernio-sdk/models/list_meta_businesses200_response.rb
@@ -12411,6 +12413,7 @@ spec/models/list_local_services_leads200_response_spec.rb
 spec/models/list_logs200_response_logs_inner_spec.rb
 spec/models/list_logs200_response_pagination_spec.rb
 spec/models/list_logs200_response_spec.rb
+spec/models/list_managed_ad_reviews200_response_reviews_inner_all_of_network_issues_inner_spec.rb
 spec/models/list_managed_ad_reviews200_response_reviews_inner_all_of_pending_change_spec.rb
 spec/models/list_managed_ad_reviews200_response_reviews_inner_spec.rb
 spec/models/list_managed_ad_reviews200_response_spec.rb
